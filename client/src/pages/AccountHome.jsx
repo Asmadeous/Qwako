@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { differenceInCalendarDays, format, parseISO } from 'date-fns';
-import { ChevronRight, Plus } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
-import { buttonVariants } from '@/components/ui/button';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom } from '@/utils/axios';
 import { formatPrice, formatPriceCompact } from '@/utils/currency';
@@ -112,18 +111,6 @@ const OwnerOverview = ({ owner }) => {
     <div className="pb-16">
       <header className="mx-4 mb-8 flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-3xl font-normal tracking-[-0.035em] md:text-[2.75rem] md:leading-[1.1]">Overview</h1>
-        {owner && (
-          <div className="flex flex-wrap gap-2">
-            <Link to="/account/reservations/new" className={buttonVariants({ variant: 'outline' })}>
-              <Plus aria-hidden className="size-4" />
-              New booking
-            </Link>
-            <Link to="/account/places/new" className={cn(buttonVariants(), '!bg-gold !text-ink hover:!bg-gold/85')}>
-              <Plus aria-hidden className="size-4" />
-              Add a home
-            </Link>
-          </div>
-        )}
       </header>
 
       {error && (

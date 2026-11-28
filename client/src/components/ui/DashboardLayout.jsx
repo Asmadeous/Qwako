@@ -34,6 +34,7 @@ import { useNotifications } from '@/providers/NotificationsProvider';
 import { useAuth } from '../../../hooks';
 import { cn } from '@/lib/utils';
 import { isOwner, isTeam } from '@/utils/roles';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Dialog, DialogContent, DialogTitle } from './dialog';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 
@@ -69,6 +70,8 @@ const PERSONAL_LINKS = [
 
 const linksFor = (user) =>
   isOwner(user) ? OWNER_LINKS : isTeam(user) ? OWNER_LINKS.filter((link) => !link.ownerOnly) : GUEST_LINKS;
+
+const dashboardName = (user) => (isOwner(user) ? 'Administrator dashboard' : isTeam(user) ? 'Team dashboard' : 'Your account');
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -189,13 +192,13 @@ const PageLinks = ({ links, collapsed = false, onPick }) => (
             cn(
               'flex h-11 items-center gap-3 rounded-xl text-sm transition-colors',
               collapsed ? 'justify-center' : 'px-3',
-              isActive ? 'bg-paper font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)]' : 'text-ink/60 hover:bg-ink/[0.04] hover:text-ink',
+              isActive ? 'bg-paper font-semibold text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)]' : 'font-medium text-ink/85 hover:bg-ink/[0.05] hover:text-ink',
             )
           }
         >
           {({ isActive }) => (
             <>
-              <Icon aria-hidden strokeWidth={1.75} className={cn('size-[18px] shrink-0', isActive && 'text-gold')} />
+              <Icon aria-hidden strokeWidth={2} className={cn('size-[18px] shrink-0', isActive && 'text-gold')} />
               {!collapsed && <span className="truncate">{label}</span>}
             </>
           )}
@@ -241,43 +244,58 @@ export const DashboardHeader = () => {
     else toast.error(response.message);
   };
 
-  const team = isTeam(user);
-
   return (
     <header className="sticky top-0 z-30 bg-sand/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center gap-3 px-5 md:px-8">
-        <Link to="/account" className="flex min-h-11 shrink-0 items-center" aria-label="TG-Homes dashboard">
-          <img data-site-logo src="/brand/tg-homes-horizontal-light.svg" alt="" width="179" height="40" className="h-10 w-auto" />
-        </Link>
-        <span className="ml-2 hidden rounded-full bg-paper px-3 py-1.5 text-xs font-medium text-ink/60 lg:inline">
-          {isOwner(user) ? 'Owner dashboard' : team ? 'Team dashboard' : 'Your account'}
-        </span>
-
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            className="hidden h-11 w-72 items-center gap-2 rounded-full border border-ink/10 bg-paper px-4 text-sm text-ink/50 transition-colors hover:border-ink/25 md:flex"
-          >
-            <Search aria-hidden className="size-4" />
-            <span className="grow text-left">Search here</span>
-            <kbd className="font-sans text-xs text-ink/60">{isMac ? '⌘' : 'Ctrl+'}K</kbd>
-          </button>
-          <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className={cn(iconButton, 'md:hidden')}>
-            <Search aria-hidden strokeWidth={1.75} className="size-5" />
-          </button>
-          <Popover open={pagesOpen} onOpenChange={setPagesOpen}>
-            <PopoverTrigger asChild>
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center gap-3 px-5 md:grid md:grid-cols-[1fr_auto_1fr] md:px-8">
+        <div className="flex min-w-0 items-center gap-2 justify-self-start">
+          <DialogPrimitive.Root open={pagesOpen} onOpenChange={setPagesOpen}>
+            <DialogPrimitive.Trigger asChild>
               <button type="button" aria-label="Dashboard pages" className={cn(iconButton, 'lg:hidden')}>
                 <Menu aria-hidden strokeWidth={1.75} className="size-5" />
               </button>
-            </PopoverTrigger>
-            <PopoverContent align="end" sideOffset={8} className="w-64 rounded-2xl border-ink/10 p-2 shadow-lg">
-              <nav aria-label="Dashboard pages">
-                <PageLinks links={linksFor(user)} onPick={() => setPagesOpen(false)} />
-              </nav>
-            </PopoverContent>
-          </Popover>
+            </DialogPrimitive.Trigger>
+            <DialogPrimitive.Portal>
+              <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 lg:hidden" />
+              <DialogPrimitive.Content
+                aria-describedby={undefined}
+                className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col rounded-r-[28px] bg-sand p-4 text-ink shadow-xl duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full lg:hidden"
+              >
+                <DialogPrimitive.Title className="sr-only">Dashboard pages</DialogPrimitive.Title>
+                <div className="mb-4 flex items-center justify-between gap-2 pl-2">
+                  <Link to="/account" onClick={() => setPagesOpen(false)} className="flex min-h-11 items-center" aria-label="TG-Homes dashboard">
+                    <img src="/brand/tg-homes-horizontal-light.svg" alt="" className="h-9 w-auto" />
+                  </Link>
+                  <DialogPrimitive.Close
+                    aria-label="Close the menu"
+                    className="grid size-9 shrink-0 place-items-center rounded-full border border-ink/10 bg-paper text-ink/75 transition-colors hover:border-ink/25 hover:text-ink"
+                  >
+                    <PanelLeftClose aria-hidden strokeWidth={2} className="size-[18px]" />
+                  </DialogPrimitive.Close>
+                </div>
+                <nav aria-label="Dashboard pages" className="min-h-0 grow overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <PageLinks links={linksFor(user)} onPick={() => setPagesOpen(false)} />
+                </nav>
+                <p className="mt-3 shrink-0 truncate rounded-full bg-paper px-3 py-2 text-center text-xs font-semibold text-ink/75">
+                  {dashboardName(user)}
+                </p>
+              </DialogPrimitive.Content>
+            </DialogPrimitive.Portal>
+          </DialogPrimitive.Root>
+        </div>
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          className="hidden h-11 w-72 items-center gap-2 rounded-full border border-ink/10 bg-paper px-4 text-sm text-ink/50 transition-colors hover:border-ink/25 md:flex lg:w-96"
+        >
+          <Search aria-hidden className="size-4" />
+          <span className="grow text-left">Search here</span>
+          <kbd className="font-sans text-xs text-ink/60">{isMac ? '⌘' : 'Ctrl+'}K</kbd>
+        </button>
+
+        <div className="ml-auto flex items-center gap-2 md:col-start-3 md:ml-0 md:justify-self-end">
+          <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className={cn(iconButton, 'md:hidden')}>
+            <Search aria-hidden strokeWidth={1.75} className="size-5" />
+          </button>
           <Link
             to="/account/notifications"
             aria-label={unread ? `Notifications, ${unread} new` : 'Notifications'}
@@ -393,29 +411,35 @@ const DashboardLayout = () => {
           collapsed ? 'w-14' : 'w-56',
         )}
       >
-        <nav aria-label="Dashboard" className="min-h-0 grow overflow-y-auto">
+        <div className={cn('mb-4 flex shrink-0 items-center gap-2', collapsed ? 'justify-center' : 'justify-between pl-3')}>
+          {!collapsed && (
+            <Link to="/account" className="flex min-h-11 min-w-0 items-center" aria-label="TG-Homes dashboard">
+              <img data-site-logo src="/brand/tg-homes-horizontal-light.svg" alt="" className="h-9 w-auto" />
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={toggle}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'}
+            title={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'}
+            className="grid size-9 place-items-center rounded-full border border-ink/10 bg-paper text-ink/75 transition-colors hover:border-ink/25 hover:text-ink"
+          >
+            {collapsed ? (
+              <PanelLeftOpen aria-hidden strokeWidth={2} className="size-[18px]" />
+            ) : (
+              <PanelLeftClose aria-hidden strokeWidth={2} className="size-[18px]" />
+            )}
+          </button>
+        </div>
+        <nav aria-label="Dashboard" className="min-h-0 grow overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <PageLinks links={links} collapsed={collapsed} />
         </nav>
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'}
-          title={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'}
-          className={cn(
-            'mt-3 flex h-11 shrink-0 items-center gap-3 rounded-xl text-sm text-ink/55 transition-colors hover:bg-ink/[0.04] hover:text-ink',
-            collapsed ? 'justify-center' : 'px-3',
-          )}
-        >
-          {collapsed ? (
-            <PanelLeftOpen aria-hidden strokeWidth={1.75} className="size-[18px]" />
-          ) : (
-            <>
-              <PanelLeftClose aria-hidden strokeWidth={1.75} className="size-[18px]" />
-              Collapse
-            </>
-          )}
-        </button>
+        {!collapsed && (
+          <p className="mt-3 shrink-0 truncate rounded-full bg-paper px-3 py-2 text-center text-xs font-semibold text-ink/75">
+            {dashboardName(user)}
+          </p>
+        )}
       </aside>
       <div className="min-w-0 grow">
         {user && !user.email_verified && <VerifyBanner email={user.email} />}
