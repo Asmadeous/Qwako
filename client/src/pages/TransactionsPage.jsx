@@ -3,6 +3,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
 import { Download, Search, X } from 'lucide-react';
 
+import { ErrorNote } from '@/components/ui/PageStates';
 import AccountNav from '@/components/ui/AccountNav';
 import Pagination from '@/components/ui/Pagination';
 import { Button } from '@/components/ui/button';
@@ -549,12 +550,7 @@ const TransactionsList = ({ endpoint, owner }) => {
       </form>
 
       {error && (
-        <p
-          role="alert"
-          className="mt-4 rounded-2xl bg-red-800/10 p-4 text-sm text-red-900"
-        >
-          {error}
-        </p>
+        <ErrorNote className="mx-0 mt-4">{error}</ErrorNote>
       )}
 
       {!data && loading && (
@@ -753,12 +749,7 @@ const OwnerTransactions = () => {
 
       <div className="mx-4 grid grid-cols-1 gap-4">
         {error && (
-          <p
-            role="alert"
-            className="rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900"
-          >
-            {error}
-          </p>
+          <ErrorNote className="mx-0">{error}</ErrorNote>
         )}
 
         {!data && !error && (

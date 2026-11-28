@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
 import { toast } from 'react-toastify';
-import { CalendarClock, ChevronLeft, Mail, MessageSquare, Pencil, Phone, Plus, Trash2, Users } from 'lucide-react';
+import { CalendarClock, ChevronLeft, Mail, MessageSquare, Pencil, Phone, Plus, Trash2, Undo2, Users } from 'lucide-react';
+import { ErrorNote } from '@/components/ui/PageStates';
 
 import AccountNav from '@/components/ui/AccountNav';
 import { useAuth } from '../../hooks';
@@ -155,10 +156,10 @@ const OwnerBookingPage = () => {
         </Link>
 
         {!booking ? (
-          <div role="alert" className="mt-4 rounded-[28px] bg-paper p-6">
-            <p className="text-2xl font-light tracking-tight">We couldn't load that booking.</p>
-            <p className="mt-1 text-sm text-ink/70">{loadError}</p>
-          </div>
+          <ErrorNote className="mx-0 mt-4">
+            <p className="font-medium">We couldn't load that booking.</p>
+            {loadError && <p className="text-sm text-ink/70">{loadError}</p>}
+          </ErrorNote>
         ) : (
           <>
             {booking.status === 'requested' && (
@@ -181,11 +182,14 @@ const OwnerBookingPage = () => {
             )}
 
             {refundsDue.map((payment) => (
-              <section key={payment.id} className="mt-2 mb-4 rounded-[28px] bg-red-50 p-5 text-red-950 sm:p-6 md:max-w-3xl">
-                <h3 className="text-2xl font-normal tracking-tight">
+              <section key={payment.id} className="mt-2 mb-4 rounded-[28px] bg-paper p-5 ring-2 ring-gold sm:p-6 md:max-w-3xl">
+                <h3 className="flex items-center gap-3 text-2xl font-normal tracking-tight">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold/20">
+                    <Undo2 aria-hidden strokeWidth={1.75} className="size-5" />
+                  </span>
                   Refund due: {formatPrice(payment.refund_cents ?? payment.amount_cents, payment.currency)}
                 </h3>
-                <p className="mt-1 text-sm">
+                <p className="mt-3 text-sm text-ink/75">
                   {['cancelled_by_owner', 'cancelled_by_guest', 'declined'].includes(booking.status)
                     ? 'The guest paid, and this booking was cancelled or declined.'
                     : booking.status === 'confirmed'

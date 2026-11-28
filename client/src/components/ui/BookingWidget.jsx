@@ -9,6 +9,7 @@ import DatePickerWithRange from './DatePickerWithRange';
 import { formatPrice } from '@/utils/currency';
 import { Button } from '@/components/ui/button';
 import { checkField } from '@/components/ui/AuthLayout';
+import { ErrorNote } from '@/components/ui/PageStates';
 
 const toISODate = (date) => format(date, 'yyyy-MM-dd');
 
@@ -213,14 +214,14 @@ const BookingWidget = ({ place }) => {
       )}
 
       {formError && (
-        <div role="alert" className="mt-4 rounded-xl border border-red-700/40 bg-red-50 p-3 text-sm text-red-800">
+        <ErrorNote className="mx-0 mt-4 bg-sand/70 text-sm">
           <p>{formError}</p>
           {dateErrors
             .filter((message) => message !== formError)
             .map((message) => (
               <p key={message}>{message}</p>
             ))}
-        </div>
+        </ErrorNote>
       )}
 
       {nights > 0 && (

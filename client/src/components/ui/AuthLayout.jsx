@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react';
 
 import useFetch from '@/utils/useFetch';
+import { ErrorNote } from '@/components/ui/PageStates';
 
 const PHOTO = '/listings/githii-farm-house/01-garden.jpg';
 
@@ -41,7 +42,7 @@ const LatestReview = () => {
 // Shared frame for the sign-in, sign-up and password pages. On a laptop: a
 // photo of the homes on the left, the form on the right. On a phone: just the
 // form, with the logo above it. `footer` is the "New here? / Already have an
-// account?" switch: top right on a laptop, under the form on a phone.
+// account?" switch, under the form.
 const AuthLayout = ({ title, intro, footer, children }) => (
   <div className="grid min-h-dvh text-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
     <aside className="relative m-3 hidden overflow-hidden rounded-[28px] bg-teal text-white lg:sticky lg:top-3 lg:flex lg:h-[calc(100dvh-1.5rem)] lg:flex-col">
@@ -72,7 +73,7 @@ const AuthLayout = ({ title, intro, footer, children }) => (
     </aside>
 
     <div className="flex min-w-0 flex-col px-5 py-5 sm:px-10 lg:py-8">
-      <div className="flex min-h-11 items-center justify-between gap-4">
+      <div className="flex min-h-11 items-center">
         <Link
           to="/"
           className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink/70 transition-colors hover:text-ink"
@@ -80,7 +81,6 @@ const AuthLayout = ({ title, intro, footer, children }) => (
           <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" />
           Back to home
         </Link>
-        {footer && <p className="hidden text-sm text-ink/65 sm:block">{footer}</p>}
       </div>
 
       <div className="mx-auto flex w-full max-w-[400px] grow flex-col justify-center py-10">
@@ -90,7 +90,7 @@ const AuthLayout = ({ title, intro, footer, children }) => (
         <h1 className="text-balance text-[2rem] font-semibold leading-tight tracking-tight text-ink">{title}</h1>
         {intro && <div className="mt-2 text-pretty text-base text-ink/65">{intro}</div>}
         <div className="mt-8">{children}</div>
-        {footer && <p className="mt-8 text-center text-sm text-ink/65 sm:hidden">{footer}</p>}
+        {footer && <p className="mt-6 text-center text-sm text-ink/65">{footer}</p>}
       </div>
 
       <nav aria-label="Legal" className="flex justify-center gap-5 text-xs text-ink/55">
@@ -117,15 +117,7 @@ export const AuthSubmit = ({ busy, busyText, children }) => (
   </button>
 );
 
-export const FormError = ({ children }) =>
-  children ? (
-    <p
-      role="alert"
-      className="mb-6 rounded-xl border border-red-700/30 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
-    >
-      {children}
-    </p>
-  ) : null;
+export const FormError = ({ children }) => (children ? <ErrorNote className="mx-0 mb-6">{children}</ErrorNote> : null);
 
 const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Same rule as the server: digits, spaces, brackets and dashes, optional leading +.

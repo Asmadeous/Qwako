@@ -9,6 +9,7 @@ import {
 } from '@/utils/currency';
 import { useAuth } from '../../hooks';
 
+import { ErrorNote } from '@/components/ui/PageStates';
 import AccountNav from '@/components/ui/AccountNav';
 import CategoryPicker from '@/components/ui/CategoryPicker';
 import Perks from '@/components/ui/Perks';
@@ -234,12 +235,7 @@ const PlacesFormPage = () => {
         className="mx-4 max-w-5xl [&_input]:!my-0 [&_textarea]:!my-0"
       >
         {formError && (
-          <p
-            role="alert"
-            className="mb-4 rounded-[28px] bg-red-50 p-5 text-sm text-red-800"
-          >
-            {formError}
-          </p>
+          <ErrorNote className="mx-0 mb-4">{formError}</ErrorNote>
         )}
 
         {section(

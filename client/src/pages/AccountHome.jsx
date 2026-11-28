@@ -6,6 +6,7 @@ import { ChevronRight } from 'lucide-react';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom } from '@/utils/axios';
 import { formatPrice, formatPriceCompact } from '@/utils/currency';
+import { ErrorNote } from '@/components/ui/PageStates';
 import { Card, Gauge, MirrorBars, PillLink, Toggle } from '@/components/ui/DashCards';
 import { cn } from '@/lib/utils';
 import { isOwner, isTeam } from '@/utils/roles';
@@ -113,9 +114,7 @@ const OwnerOverview = ({ owner }) => {
       </header>
 
       {error && (
-        <p role="alert" className="mx-4 mb-6 rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900">
-          {error}
-        </p>
+        <ErrorNote className="mb-6">{error}</ErrorNote>
       )}
 
       <div className="mx-4 grid gap-4 md:grid-cols-2 xl:grid-cols-12 [&>*]:min-w-0">

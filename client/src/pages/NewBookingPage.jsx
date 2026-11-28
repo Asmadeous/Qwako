@@ -236,9 +236,7 @@ const NewBookingPage = () => {
           </fieldset>
 
           {error && (
-            <p role="alert" className="rounded-[28px] bg-red-50 p-5 text-sm text-red-900">
-              {error}
-            </p>
+            <ErrorNote className="mx-0">{error}</ErrorNote>
           )}
           <div>
             <Button type="submit" disabled={busy}>

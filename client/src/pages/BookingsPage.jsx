@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { ViewTabs } from '@/components/ui/PageStates';
+import { ErrorNote, ViewTabs } from '@/components/ui/PageStates';
 
 import AccountNav from '@/components/ui/AccountNav';
 import PlaceImg from '@/components/ui/PlaceImg';
@@ -19,14 +19,14 @@ const BookingsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const view = ['upcoming', 'past', 'cancelled'].includes(searchParams.get('view')) ? searchParams.get('view') : 'upcoming';
   const [page, setPage] = usePageParam();
-  const { data, error, loading } = useFetch('/bookings', { view, page });
+  const { data, error, loading, reload } = useFetch('/bookings', { view, page });
 
   if (loading && !data) return <Spinner />;
   if (error) {
     return (
       <div>
         <AccountNav />
-        <p role="alert" className="mx-4">We could not load your bookings. Please try again.</p>
+        <ErrorNote onRetry={reload}>We couldn't load your bookings.</ErrorNote>
       </div>
     );
   }

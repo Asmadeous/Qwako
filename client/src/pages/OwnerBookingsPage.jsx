@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
-import { Plus, Search } from 'lucide-react';
+import { ArrowRight, Plus, Search, Undo2 } from 'lucide-react';
 
+import { ErrorNote } from '@/components/ui/PageStates';
 import AccountNav from '@/components/ui/AccountNav';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom } from '@/utils/axios';
@@ -186,12 +187,23 @@ const OwnerBookingsPage = () => {
         </div>
 
         {owner && refundsDue > 0 && view !== 'refunds' && (
-          <p role="status" className="mt-5 rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900">
-            {refundsDue === 1 ? 'One booking has' : `${refundsDue} bookings have`} a refund due.{' '}
-            <button type="button" className="font-medium underline underline-offset-4" onClick={() => updateParams({ view: 'refunds' })}>
-              See refunds due
+          <div role="status" className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[28px] bg-paper p-3 pr-4 sm:p-4">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold/20 text-ink">
+              <Undo2 aria-hidden strokeWidth={1.75} className="size-5" />
+            </span>
+            <p className="min-w-0 grow text-[15px]">
+              <span className="tabular font-semibold">{refundsDue}</span>{' '}
+              {refundsDue === 1 ? 'booking has a refund due' : 'bookings have a refund due'}
+            </p>
+            <button
+              type="button"
+              onClick={() => updateParams({ view: 'refunds' })}
+              className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-sand transition-colors hover:bg-ink/90"
+            >
+              See refunds
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
             </button>
-          </p>
+          </div>
         )}
 
         <div className={`mt-6 hidden gap-x-6 px-4 pb-2 text-xs text-ink/55 xl:grid ${COLUMNS[owner]}`} aria-hidden>
@@ -209,12 +221,9 @@ const OwnerBookingsPage = () => {
             ))}
           </ul>
         ) : error ? (
-          <div role="alert" className="mt-6 rounded-[28px] bg-paper p-5 sm:p-6">
-            <p>{error}</p>
-            <Button className="mt-3" onClick={() => setAttempt((n) => n + 1)}>
-              Try again
-            </Button>
-          </div>
+          <ErrorNote className="mx-0 mt-6" onRetry={() => setAttempt((n) => n + 1)}>
+            {error}
+          </ErrorNote>
         ) : bookings.length === 0 ? (
           <div className="mt-6 rounded-[28px] bg-paper p-8 text-center">
             <p className="text-ink/55">{q ? `No bookings match "${q}".` : viewInfo.empty}</p>

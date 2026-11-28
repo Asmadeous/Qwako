@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { AlertCircle, RotateCcw } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -16,11 +17,21 @@ export const ListSkeleton = ({ rows = 4 }) => (
   </div>
 );
 
-export const ErrorNote = ({ children, onRetry }) => (
-  <div role="alert" className="mx-4 rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900">
-    <p>{children}</p>
+// Something went wrong: the one look for every error box. A paper card with a
+// red alert icon, and a "Try again" pill when the page can retry.
+export const ErrorNote = ({ children, onRetry, className }) => (
+  <div role="alert" className={cn('mx-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[28px] bg-paper p-3 pr-4 sm:p-4', className)}>
+    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-red-100 text-red-700">
+      <AlertCircle aria-hidden strokeWidth={1.75} className="size-5" />
+    </span>
+    <div className="min-w-0 grow basis-48 text-[15px] text-ink">{children}</div>
     {onRetry && (
-      <button type="button" onClick={onRetry} className="mt-2 min-h-9 font-semibold underline underline-offset-4">
+      <button
+        type="button"
+        onClick={onRetry}
+        className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-ink/15 bg-sand/60 px-4 text-sm font-medium text-ink transition-colors hover:bg-sand"
+      >
+        <RotateCcw aria-hidden className="size-4" />
         Try again
       </button>
     )}
