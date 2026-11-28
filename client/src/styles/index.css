@@ -71,6 +71,83 @@
     --gray-900: 14 60 70;
   }
 
+  /* Dark mode is for the screen only: printed receipts stay dark-on-white. */
+  @media screen {
+    /* Dark dashboard (the switch in its top bar; html.dark is set only on
+       dashboard pages). Deep teal page and cards, linen text, gold as is.
+       Ink turns linen, so ink buttons become light with dark text. */
+    .dash.dark {
+      color-scheme: dark;
+      --background: 191 59% 9%;
+      --foreground: 41 37% 88%;
+      --card: 191 52% 13%;
+      --card-foreground: 41 37% 88%;
+      --popover: 191 52% 13%;
+      --popover-foreground: 41 37% 88%;
+      --primary: 41 37% 88%;
+      --primary-foreground: 191 59% 9%;
+      --secondary: 191 40% 18%;
+      --secondary-foreground: 41 37% 88%;
+      --muted: 191 40% 18%;
+      --muted-foreground: 40 15% 65%;
+      --accent: 191 40% 18%;
+      --accent-foreground: 41 37% 88%;
+      --border: 191 30% 24%;
+      --input: 191 30% 24%;
+      --ring: 41 37% 88%;
+
+      --sand: 9 30 35;
+      --paper: 16 43 50;
+      --ink: 237 230 214;
+      --brand: 237 230 214;
+      --text: 237 230 214;
+      --gray-50: 16 43 50;
+      --gray-100: 22 48 55;
+      --gray-200: 36 60 65;
+      --gray-300: 55 76 79;
+      --gray-400: 89 105 104;
+      --gray-500: 131 141 136;
+      --gray-600: 167 171 162;
+      --gray-700: 199 198 186;
+      --gray-800: 222 217 203;
+      --gray-900: 237 230 214;
+      --text-gray-50: 9 30 35;
+      --text-gray-100: 16 36 40;
+      --text-gray-200: 30 49 52;
+      --text-gray-300: 49 65 66;
+      --text-gray-400: 85 96 94;
+      --text-gray-500: 128 134 128;
+      --text-gray-600: 165 167 157;
+      --text-gray-700: 198 196 183;
+      --text-gray-800: 221 216 202;
+      --text-gray-900: 237 230 214;
+    }
+
+    /* Error reds, readable on dark (any shade or opacity of red-700 to 900). */
+    .dash.dark :is([class*='text-red-7'], [class*='text-red-8'], [class*='text-red-9']) {
+      color: rgb(252 165 165);
+    }
+
+    /* Gold badges and counts keep dark text, as in light mode. */
+    .dash.dark .bg-gold,
+    .dash.dark .bg-gold .text-ink {
+      color: rgb(var(--text-gray-50));
+    }
+
+    /* Gold buttons ("Browse homes", "Save") use !text-ink, so they need !important. */
+    .dash.dark [class~='!bg-gold'] {
+      color: rgb(var(--text-gray-50)) !important;
+    }
+
+    .dash.dark :is(.bg-red-50, .bg-red-100) {
+      background-color: rgb(127 29 29 / 0.35);
+    }
+
+    .dash.dark .text-emerald-700 {
+      color: rgb(110 231 183);
+    }
+  }
+
   /* Lighter, tighter type in the dashboard. */
   .dash :is(h1, h2, h3, h4):not(.font-light, .font-normal) {
     font-weight: 500;

@@ -16,6 +16,7 @@ import {
   Mail,
   Menu,
   MessageSquare,
+  Moon,
   Newspaper,
   Luggage,
   PanelLeftClose,
@@ -23,6 +24,7 @@ import {
   Search,
   Settings,
   Star,
+  Sun,
   User as UserRound,
   Users,
   UserCog,
@@ -33,6 +35,7 @@ import { useNotifications } from '@/providers/NotificationsProvider';
 
 import { useAuth } from '../../../hooks';
 import { cn } from '@/lib/utils';
+import { setDashboardTheme, useDashboardTheme } from '@/utils/theme';
 import { isOwner, isTeam } from '@/utils/roles';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Dialog, DialogContent, DialogTitle } from './dialog';
@@ -224,6 +227,9 @@ export const DashboardHeader = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [pagesOpen, setPagesOpen] = useState(false);
+  const dark = useDashboardTheme() === 'dark';
+  // The brand kit's logo for dark backgrounds: linen in place of teal.
+  const logo = dark ? '/brand/tg-homes-horizontal-dark.svg' : '/brand/tg-homes-horizontal-light.svg';
 
   useEffect(() => {
     const onKey = (event) => {
@@ -255,7 +261,7 @@ export const DashboardHeader = () => {
               </button>
             </DialogPrimitive.Trigger>
             <DialogPrimitive.Portal>
-              <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 lg:hidden" />
+              <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/40 dark:bg-black/60 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 lg:hidden" />
               <DialogPrimitive.Content
                 aria-describedby={undefined}
                 className="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col rounded-r-[28px] bg-sand p-4 text-ink shadow-xl duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full lg:hidden"
@@ -263,7 +269,7 @@ export const DashboardHeader = () => {
                 <DialogPrimitive.Title className="sr-only">Dashboard pages</DialogPrimitive.Title>
                 <div className="mb-4 flex items-center justify-between gap-2 pl-2">
                   <Link to="/account" onClick={() => setPagesOpen(false)} className="flex min-h-11 items-center" aria-label="TG-Homes dashboard">
-                    <img src="/brand/tg-homes-horizontal-light.svg" alt="" className="h-9 w-auto" />
+                    <img src={logo} alt="" className="h-9 w-auto" />
                   </Link>
                   <DialogPrimitive.Close
                     aria-label="Close the menu"
@@ -283,7 +289,7 @@ export const DashboardHeader = () => {
           </DialogPrimitive.Root>
           {/* On a phone the logo is in the side menu instead. */}
           <Link to="/account" className="hidden min-h-11 shrink-0 items-center lg:flex" aria-label="TG-Homes dashboard">
-            <img data-site-logo src="/brand/tg-homes-horizontal-light.svg" alt="" className="h-10 w-auto" />
+            <img data-site-logo src={logo} alt="" className="h-10 w-auto" />
           </Link>
         </div>
         <button
@@ -299,6 +305,15 @@ export const DashboardHeader = () => {
         <div className="ml-auto flex items-center gap-2 md:col-start-3 md:ml-0 md:justify-self-end">
           <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className={cn(iconButton, 'md:hidden')}>
             <Search aria-hidden strokeWidth={1.75} className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setDashboardTheme(dark ? 'light' : 'dark')}
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={dark ? 'Light mode' : 'Dark mode'}
+            className={iconButton}
+          >
+            {dark ? <Sun aria-hidden strokeWidth={1.75} className="size-5" /> : <Moon aria-hidden strokeWidth={1.75} className="size-5" />}
           </button>
           <Link
             to="/account/notifications"

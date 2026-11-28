@@ -5,6 +5,7 @@ import { Header } from './Header';
 import { DashboardHeader } from './DashboardLayout';
 import SiteFooter from '@/pages/home/SiteFooter';
 import { setNoIndex } from '@/utils/seo';
+import { useDashboardTheme } from '@/utils/theme';
 
 const APP_PAGES = /^\/(account|login|register|forgot-password|reset-password)(\/|$)/;
 const DASHBOARD = /^\/account(\/|$)/;
@@ -15,12 +16,17 @@ const Layout = () => {
   const { pathname } = useLocation();
   const dashboard = DASHBOARD.test(pathname);
   const signIn = SIGN_IN.test(pathname);
+  const theme = useDashboardTheme();
 
   // The dashboard has its own palette (.dash in index.css). It goes on <html>
   // so dialogs and toasts, which render outside this tree, match it.
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('dash', dashboard);
-  }, [dashboard]);
+    // Dark mode is for the dashboard only; the public site stays light.
+    document.documentElement.classList.toggle('dark', dashboard && theme === 'dark');
+    // The home page sits outside this layout: leaving for it must undo both.
+    return () => document.documentElement.classList.remove('dash', 'dark');
+  }, [dashboard, theme]);
 
   // Account and sign-in pages stay out of search results.
   const appPage = APP_PAGES.test(pathname);
