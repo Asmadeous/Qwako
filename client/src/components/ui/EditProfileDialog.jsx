@@ -116,7 +116,7 @@ const EditProfileDialog = () => {
                 ref={uploadRef}
                 onChange={handlePictureChange}
               />
-              <Upload height={50} width={50} color="#4e4646" />
+              <Upload height={50} width={50} color="#0E3C46" />
             </div>
 
             {/* Display user avatar based on picture state */}

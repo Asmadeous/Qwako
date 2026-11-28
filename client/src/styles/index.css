@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* Sand and ink, matching the home page */
+    /* The logo colours: linen (sand), teal (ink) and gold. */
     --background: 41 37% 88%;
     --foreground: 20 6% 15%;
 
@@ -14,7 +14,7 @@
     --popover: 41 47% 94%;
     --popover-foreground: 20 6% 15%;
 
-    --primary: 20 6% 15%;
+    --primary: 191 67% 16%;
     --primary-foreground: 41 37% 88%;
 
     --secondary: 40 32% 84%;
@@ -29,31 +29,46 @@
     --destructive: 0 65% 38%;
     --destructive-foreground: 41 47% 94%;
 
-    --border: 37 22% 72%;
-    --input: 37 22% 72%;
-    --ring: 20 6% 15%;
+    --border: 190 14% 76%;
+    --input: 190 14% 76%;
+    --ring: 191 67% 16%;
 
     --radius: 1rem;
 
-    /* Tailwind's sand, ink, paper, gray, brand and gold colours, as R G B. */
+    /* Tailwind's sand, ink, paper, gray, brand and gold colours, as R G B.
+       Ink is the logo's teal (buttons, dark panels, borders); sand is its
+       linen; gold is its roofs. Text stays dark: --text and --text-gray-*. */
+    --text: 42 39 37;
+    --text-gray-50: 247 243 234;
+    --text-gray-100: 241 235 223;
+    --text-gray-200: 228 220 203;
+    --text-gray-300: 211 200 179;
+    --text-gray-400: 179 168 144;
+    --text-gray-500: 140 130 112;
+    --text-gray-600: 107 99 85;
+    --text-gray-700: 77 71 63;
+    --text-gray-800: 56 51 46;
+    --text-gray-900: 42 39 37;
     --sand: 237 230 214;
-    --ink: 42 39 37;
+    --ink: 14 60 70;
     --paper: 247 243 234;
-    --brand: 42 39 37;
+    --brand: 14 60 70;
     /* The roof colour from the logo: the dashboard's highlight. */
     --gold: 204 158 103;
+    /* The logo's teal (#0E3C46). */
+    --teal: 14 60 70;
     --btn: var(--ink);
     --btn-fg: var(--sand);
     --gray-50: 247 243 234;
-    --gray-100: 241 235 223;
-    --gray-200: 228 220 203;
-    --gray-300: 211 200 179;
-    --gray-400: 179 168 144;
-    --gray-500: 140 130 112;
-    --gray-600: 107 99 85;
-    --gray-700: 77 71 63;
-    --gray-800: 56 51 46;
-    --gray-900: 42 39 37;
+    --gray-100: 240 238 229;
+    --gray-200: 225 226 219;
+    --gray-300: 206 211 205;
+    --gray-400: 170 182 180;
+    --gray-500: 125 147 148;
+    --gray-600: 88 118 122;
+    --gray-700: 54 91 98;
+    --gray-800: 30 72 81;
+    --gray-900: 14 60 70;
   }
 
   /* Lighter, tighter type in the dashboard. */

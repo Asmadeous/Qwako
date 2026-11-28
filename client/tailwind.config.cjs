@@ -20,6 +20,14 @@ module.exports = {
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
+      // Text keeps its own dark colour and greys (--text, --text-gray-*);
+      // backgrounds, borders and rings use the logo colours below.
+      textColor: {
+        ink: 'rgb(var(--text) / <alpha-value>)',
+        gray: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((n) => [n, `rgb(var(--text-gray-${n}) / <alpha-value>)`]),
+        ),
+      },
       colors: {
         // Read from CSS variables (see :root in index.css).
         sand: 'rgb(var(--sand) / <alpha-value>)',
@@ -28,6 +36,8 @@ module.exports = {
         // The dashboard's one accent colour.
         brand: 'rgb(var(--brand) / <alpha-value>)',
         gold: 'rgb(var(--gold) / <alpha-value>)',
+        // The logo's teal.
+        teal: 'rgb(var(--teal) / <alpha-value>)',
         // Warm greys so inner pages match the sand and ink of the home page.
         gray: Object.fromEntries(
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((n) => [n, `rgb(var(--gray-${n}) / <alpha-value>)`]),
@@ -38,7 +48,7 @@ module.exports = {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         primary: {
-          DEFAULT: '#2A2725',
+          DEFAULT: '#0E3C46',
           foreground: 'hsl(var(--primary-foreground))',
         },
         secondary: {
