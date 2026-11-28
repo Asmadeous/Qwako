@@ -212,11 +212,6 @@ const NewsletterPage = () => {
   return (
     <div className="pb-16">
       <AccountNav
-        description={
-          audience
-            ? `${plural(audience.total, 'person', 'people')} will get the next newsletter: ${audience.sign_ups} from the website sign-up and ${plural(audience.guests, 'guest')} who turned on offers and news.`
-            : 'Write to everyone who asked for news and offers.'
-        }
         actions={
           !editing && (
             <Button onClick={() => { setFieldErrors({}); setEditing({ subject: '', body: '' }); }}>

@@ -32,7 +32,6 @@ const MessagesPage = () => {
   return (
     <div className="pb-16">
       <AccountNav
-        description="Questions about a home or a booking, and the owner's replies."
         actions={
           <Button onClick={() => setWriting(true)}>
             <PenSquare aria-hidden className="size-4" />

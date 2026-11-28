@@ -299,7 +299,6 @@ const InboxPage = () => {
   return (
     <div className="pb-16">
       <AccountNav
-        description="Guests' questions and messages about their bookings, and the contact form."
         actions={
           <Button onClick={() => setWriting(true)}>
             <PenSquare aria-hidden className="size-4" />

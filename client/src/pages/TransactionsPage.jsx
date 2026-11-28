@@ -720,7 +720,6 @@ const OwnerTransactions = () => {
   return (
     <div className="pb-16">
       <AccountNav
-        description="Every payment and refund, with a summary of the year and what each home earns."
         actions={
           data && (
             <div className="flex items-center gap-2 text-sm text-ink/60">
@@ -804,7 +803,7 @@ const OwnerTransactions = () => {
 
 const GuestTransactions = () => (
   <div className="pb-16">
-    <AccountNav description="Your payments and refunds across every booking. Open one for its receipt." />
+    <AccountNav />
     <div className="mx-4">
       <TransactionsList endpoint="/transactions" />
     </div>

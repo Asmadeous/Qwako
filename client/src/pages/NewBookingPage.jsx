@@ -90,7 +90,7 @@ const NewBookingPage = () => {
 
   return (
     <div className="pb-24">
-      <AccountNav description="For stays booked by phone or in person. The dates are taken off the website straight away." />
+      <AccountNav />
       <div className="mx-4">
         <Link to="/account/reservations" className="-ml-1 inline-flex min-h-11 items-center gap-1 text-sm text-ink/70 hover:text-ink">
           <ChevronLeft aria-hidden className="size-4" />

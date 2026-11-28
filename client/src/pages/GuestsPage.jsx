@@ -263,7 +263,6 @@ const GuestsPage = () => {
   return (
     <div className="pb-16">
       <AccountNav
-        description={owner ? "People with a guest account, what they've booked and spent." : "People with a guest account and what they've booked."}
         actions={
           <Button onClick={() => setAdding(true)}>
             <UserPlus aria-hidden className="size-4" />

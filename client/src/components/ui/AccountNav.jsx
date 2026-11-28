@@ -31,17 +31,14 @@ const titleFor = (pathname) => {
 
 // Heading for a dashboard page; the menu itself lives in DashboardLayout.
 // `actions` sit on the right, for example an "Add a home" button.
-const AccountNav = ({ actions, description }) => {
+const AccountNav = ({ actions }) => {
   const { pathname } = useLocation();
 
   return (
     <header className="mx-4 mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 className="text-balance text-3xl font-normal tracking-[-0.035em] md:text-[2.75rem] md:leading-[1.1]">
-          {titleFor(pathname)}
-        </h1>
-        {description && <p className="mt-2 text-pretty text-ink/55">{description}</p>}
-      </div>
+      <h1 className="text-balance text-3xl font-normal tracking-[-0.035em] md:text-[2.75rem] md:leading-[1.1]">
+        {titleFor(pathname)}
+      </h1>
       {actions}
     </header>
   );

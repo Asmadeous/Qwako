@@ -33,7 +33,6 @@ const NotificationsPage = () => {
   return (
     <div className="pb-16">
       <AccountNav
-        description="Bookings, payments, refunds and messages."
         actions={
           data?.unread > 0 && (
             <Button variant="outline" onClick={markAll}>

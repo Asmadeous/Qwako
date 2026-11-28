@@ -27,7 +27,7 @@ const ActivityPage = () => {
 
   return (
     <div className="pb-16">
-      <AccountNav description="Every change your team made: homes, bookings, refunds, blocked dates and team members." />
+      <AccountNav />
       {loading && <ListSkeleton />}
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
       {data &&

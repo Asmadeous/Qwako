@@ -9,7 +9,7 @@ const SavedPage = () => {
 
   return (
     <div className="pb-16">
-      <AccountNav description="Homes you saved with the heart. Tap the heart again to remove one." />
+      <AccountNav />
       {loading && <ListSkeleton />}
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
       {data &&

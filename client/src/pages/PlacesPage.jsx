@@ -37,12 +37,10 @@ const PlacesPage = () => {
   if (!auth.user) return <Navigate to="/login" />;
   if (!isAdmin) return <Navigate to="/account" />;
   if (loading && !result) return <Spinner />;
-  const total = result?.total ?? 0;
 
   return (
     <div>
       <AccountNav
-        description={`${total} ${total === 1 ? 'home' : 'homes'}. Open one to edit its details, photos and prices.`}
         actions={
           <Link className={buttonVariants()} to="/account/places/new">
             <Plus aria-hidden className="size-4" />

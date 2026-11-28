@@ -8,7 +8,6 @@ import { Card } from '@/components/ui/DashCards';
 import PlaceImg from '@/components/ui/PlaceImg';
 import { ErrorNote, Skeleton } from '@/components/ui/PageStates';
 import { buttonVariants } from '@/components/ui/button';
-import { useAuth } from '../../hooks';
 import { useNotifications } from '@/providers/NotificationsProvider';
 import { useSaved } from '@/providers/SavedProvider';
 import { bookingStatusLabel } from '@/utils/bookingStatus';
@@ -25,7 +24,6 @@ const countdown = (iso) => {
 
 // The guest's home page: their next booking first, then what needs doing.
 const GuestOverview = () => {
-  const { user } = useAuth();
   const { savedIds } = useSaved();
   const notifications = useNotifications();
   const bookings = useFetch('/bookings');
@@ -43,7 +41,7 @@ const GuestOverview = () => {
 
   return (
     <div className="pb-16">
-      <AccountNav description={`Welcome back, ${user.name.split(' ')[0]}.`} />
+      <AccountNav />
       {bookings.error && <ErrorNote onRetry={bookings.reload}>{bookings.error}</ErrorNote>}
 
       <div className="mx-4 grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">

@@ -103,7 +103,6 @@ const OwnerOverview = ({ owner }) => {
   ].filter(Boolean);
 
   const thisYear = new Date().getFullYear();
-  const shownYear = finances?.year ?? thisYear;
   const loading = <span className="text-ink/30">…</span>;
   const homesTotal = byHome.reduce((n, h) => n + h.net_cents, 0) || 1;
 
@@ -124,7 +123,6 @@ const OwnerOverview = ({ owner }) => {
           <section className="grid grid-cols-[minmax(0,1fr)] gap-8 rounded-[28px] bg-paper p-5 sm:p-8 md:col-span-2 xl:col-span-12 xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
             <div className="flex flex-col">
               <h2 className="text-lg font-normal leading-tight">Received this year</h2>
-              <p className="mt-1 text-sm text-ink/50">Payments in, refunds out, in {shownYear}.</p>
               {!finances ? (
                 <Skeleton className="mt-8 h-16 w-48" />
               ) : (
@@ -197,7 +195,6 @@ const OwnerOverview = ({ owner }) => {
 
         <Card
           title="Occupancy"
-          kicker="Nights booked"
           action={<PillLink to="/account/calendar">Calendar</PillLink>}
           className={owner ? 'xl:col-span-4' : 'xl:col-span-6'}
         >
@@ -253,13 +250,13 @@ const OwnerOverview = ({ owner }) => {
 
         {owner && (
           <div className="grid gap-4 md:col-span-2 md:grid-cols-2 xl:col-span-4 xl:grid-cols-1">
-            <Card title="Booked ahead" kicker="Confirmed stays to come" action={<PillLink to="/account/reservations">Bookings</PillLink>}>
+            <Card title="Booked ahead" action={<PillLink to="/account/reservations">Bookings</PillLink>}>
               <Figure
                 value={finances ? money(main?.booked_ahead_cents ?? 0) : loading}
                 note={finances && `${main?.booked_ahead_count ?? 0} confirmed ${main?.booked_ahead_count === 1 ? 'stay' : 'stays'}`}
               />
             </Card>
-            <Card title="Refunds due" kicker="Owed to guests" action={<PillLink to="/account/reservations?view=refunds">Refunds</PillLink>}>
+            <Card title="Refunds due" action={<PillLink to="/account/reservations?view=refunds">Refunds</PillLink>}>
               <Figure
                 value={finances ? money(main?.refunds_due_cents ?? 0) : loading}
                 note={finances && (refundsDue ? `${refundsDue} to pay back` : 'Nothing owed')}
@@ -270,7 +267,6 @@ const OwnerOverview = ({ owner }) => {
 
         <Card
           title="Next arrivals"
-          kicker="Upcoming stays"
           action={<PillLink to="/account/reservations">All bookings</PillLink>}
           className={owner ? 'md:col-span-2 xl:col-span-5' : 'md:col-span-2 xl:col-span-8'}
         >
@@ -326,7 +322,6 @@ const OwnerOverview = ({ owner }) => {
         {owner && (
           <Card
             title="Money by home"
-            kicker={`Received in ${shownYear}, after refunds`}
             action={<PillLink to="/account/transactions">Transactions</PillLink>}
             className="xl:col-span-4"
           >
@@ -365,7 +360,6 @@ const OwnerOverview = ({ owner }) => {
 
         <Card
           title="Needs your attention"
-          kicker="To do"
           action={
             todos.length > 0 && (
               <span className="tabular grid size-8 place-items-center rounded-full bg-gold text-sm font-medium text-ink">

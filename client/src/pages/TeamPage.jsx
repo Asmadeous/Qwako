@@ -86,7 +86,7 @@ const TeamPage = () => {
 
   return (
     <div className="pb-16">
-      <AccountNav description="Owners can do everything. Staff run bookings, the calendar, guests and messages, but can't see money or delete anything. Changes are recorded in the activity log." />
+      <AccountNav />
       {loading && !data && <ListSkeleton rows={3} />}
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
       {data && (

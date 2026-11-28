@@ -245,7 +245,7 @@ const CalendarPage = () => {
 
   return (
     <div className="pb-16">
-      <AccountNav description="Every home for the month. Tap a stay to open it; tap two free nights to block them; tap a block to change or reopen it." />
+      <AccountNav />
 
       {loading && !data && <ListSkeleton rows={6} />}
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
@@ -287,7 +287,6 @@ const CalendarPage = () => {
                 {format(first, 'MMMM yyyy')}
               </span>
             }
-            kicker="Tap a free night to start blocking"
             className="min-w-0"
             action={
               <div className="flex items-center gap-1.5">
@@ -616,7 +615,6 @@ const CalendarPage = () => {
 
             <Card
               title="Blocked nights"
-              kicker="Closed to guests"
               className="lg:col-span-4"
             >
               {blocks.length === 0 ? (

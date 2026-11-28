@@ -113,13 +113,13 @@ const SettingsPage = () => {
       <AccountNav />
       <div>
         <div className="mx-4">
-          <Section title="Profile" description="Your name, photo and password.">
+          <Section title="Profile">
             <div>
               <EditProfileDialog />
             </div>
           </Section>
 
-          <Section title="Phone" description="So the owner can reach you about your stay. Only the owner's team sees it.">
+          <Section title="Phone">
             <form
               className="grid max-w-sm gap-2"
               onSubmit={(e) => {
@@ -183,7 +183,7 @@ const SettingsPage = () => {
             />
           </Section>
 
-          <Section title="Your data" description="Kenya's Data Protection Act 2019 lets you see and delete what we hold about you.">
+          <Section title="Your data">
             <a
               href={`${api.defaults.baseURL}/profile/export`}
               download

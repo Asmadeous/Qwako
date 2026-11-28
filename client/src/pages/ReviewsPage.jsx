@@ -131,7 +131,7 @@ const ReviewsPage = () => {
   const { data, error, loading, reload, setData } = useFetch('/admin/reviews', { page });
   return (
     <div className="pb-16">
-      <AccountNav description="What guests said after their stays. Replies show under the review on the home's page." />
+      <AccountNav />
       {loading && !data && <ListSkeleton />}
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
       {data &&
