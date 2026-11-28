@@ -42,14 +42,22 @@ export const Header = () => {
     >
       <div className="mx-auto flex max-w-screen-xl items-center justify-between gap-4 px-5 py-2 md:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center">
-          {/* The brand kit's side-by-side logo; the white one over the hero photo. */}
+          {/* The main logo; on a phone just its houses. White over the hero photo. */}
           <img
             src={overPhoto ? '/brand/tg-homes-horizontal-white.svg' : '/brand/tg-homes-horizontal-light.svg'}
             alt="TG-Homes"
             data-site-logo
             width="179"
             height="40"
-            className="h-10 w-auto"
+            className="hidden h-10 w-auto sm:block"
+          />
+          <img
+            src={overPhoto ? '/brand/tg-homes-icon-white.svg' : '/brand/tg-homes-icon-light.svg'}
+            alt="TG-Homes"
+            data-site-logo="mark"
+            width="100"
+            height="40"
+            className="h-10 w-auto sm:hidden"
           />
         </Link>
 

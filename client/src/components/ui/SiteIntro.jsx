@@ -39,21 +39,29 @@ const openIntro = () => {
   if (target) {
     const from = logo.getBoundingClientRect();
     const to = target.getBoundingClientRect();
+    // On a phone the header shows only the houses: land the houses on them and
+    // hide the name on the way. Where the houses sit in each brand-kit file:
+    const mark = target.dataset.siteLogo === 'mark';
+    const fromBox = mark ? { x: 100 / 2687.43, y: 100 / 600, h: 400 / 600 } : { x: 0, y: 0, h: 1 };
+    const toBox = mark ? { x: 60 / 1120, y: 60 / 448.21, h: 328.21 / 448.21 } : { x: 0, y: 0, h: 1 };
+    const scale = (to.height * toBox.h) / (from.height * fromBox.h);
+    const dx = to.left + to.width * toBox.x - from.left - scale * from.width * fromBox.x;
+    const dy = to.top + to.height * toBox.y - from.top - scale * from.height * fromBox.y;
+
     // Pin the logo where it is, then move and shrink it onto the header logo.
     logo.style.left = `${from.left}px`;
     logo.style.top = `${from.top}px`;
     logo.style.transform = 'none';
+    if (mark) logo.style.clipPath = 'inset(0 0% 0 0)'; // so the clip can animate
     logo.getBoundingClientRect();
-    logo.style.transition = `transform ${OPEN}ms cubic-bezier(0.76, 0, 0.24, 1)`;
-    logo.style.transform = `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
+    logo.style.transition = `transform ${OPEN}ms cubic-bezier(0.76, 0, 0.24, 1), clip-path ${OPEN}ms ease`;
+    logo.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+    if (mark) logo.style.clipPath = `inset(0 ${(1 - 1318.7 / 2687.43) * 100}% 0 0)`;
 
-    // Over a light page the header logo is the dark one: fade over to it on the way.
-    const white = logo.querySelector('img.white');
-    if (target.currentSrc && !target.currentSrc.endsWith(white.getAttribute('src'))) {
-      const swap = logo.querySelector('img.target');
-      swap.src = target.currentSrc;
-      swap.style.opacity = '1';
-      white.style.opacity = '0';
+    // Over the home page photo the header logo is the white one: fade over to it on the way.
+    if (target.getAttribute('src').includes('-white')) {
+      logo.querySelector('img.white').style.opacity = '1';
+      logo.querySelector('img.main').style.opacity = '0';
     }
   } else {
     logo.style.transition = 'opacity 0.5s ease';
