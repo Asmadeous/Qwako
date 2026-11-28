@@ -58,7 +58,7 @@ const CurrencySection = ({ summary, year }) => {
 
   return (
     <div className="grid min-w-0 gap-10">
-      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <dl className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         <Total
           label={`Received in ${year}`}
           value={money(summary.received_cents)}

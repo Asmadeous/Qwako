@@ -46,7 +46,7 @@ const GuestOverview = () => {
       <AccountNav description={`Welcome back, ${user.name.split(' ')[0]}.`} />
       {bookings.error && <ErrorNote onRetry={bookings.reload}>{bookings.error}</ErrorNote>}
 
-      <div className="mx-4 grid gap-4 lg:grid-cols-12">
+      <div className="mx-4 grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
         <section aria-labelledby="next-booking" className="rounded-[28px] bg-paper p-3 sm:p-4 lg:col-span-12">
           <h2 id="next-booking" className="sr-only">
             Your next booking

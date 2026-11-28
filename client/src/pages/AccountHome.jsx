@@ -119,9 +119,9 @@ const OwnerOverview = ({ owner }) => {
         </p>
       )}
 
-      <div className="mx-4 grid gap-4 lg:grid-cols-12">
+      <div className="mx-4 grid gap-4 md:grid-cols-2 xl:grid-cols-12 [&>*]:min-w-0">
         {owner && (
-          <section className="grid gap-8 rounded-[28px] bg-paper p-5 sm:p-8 lg:col-span-12 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          <section className="grid grid-cols-[minmax(0,1fr)] gap-8 rounded-[28px] bg-paper p-5 sm:p-8 md:col-span-2 xl:col-span-12 xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
             <div className="flex flex-col">
               <h2 className="text-lg font-normal leading-tight">Received this year</h2>
               <p className="mt-1 text-sm text-ink/50">Payments in, refunds out, in {shownYear}.</p>
@@ -199,7 +199,7 @@ const OwnerOverview = ({ owner }) => {
           title="Occupancy"
           kicker="Nights booked"
           action={<PillLink to="/account/calendar">Calendar</PillLink>}
-          className={owner ? 'lg:col-span-4' : 'lg:col-span-6'}
+          className={owner ? 'xl:col-span-4' : 'xl:col-span-6'}
         >
           {!today ? (
             <Skeleton className="h-32 w-full" />
@@ -216,7 +216,7 @@ const OwnerOverview = ({ owner }) => {
           )}
         </Card>
 
-        <Card title="Today" kicker={format(new Date(), 'EEEE d MMMM')} className={owner ? 'lg:col-span-4' : 'lg:col-span-6'}>
+        <Card title="Today" kicker={format(new Date(), 'EEEE d MMMM')} className={owner ? 'xl:col-span-4' : 'xl:col-span-6'}>
           {!today ? (
             <Skeleton className="h-32 w-full" />
           ) : (
@@ -252,7 +252,7 @@ const OwnerOverview = ({ owner }) => {
         </Card>
 
         {owner && (
-          <div className="grid gap-4 lg:col-span-4">
+          <div className="grid gap-4 md:col-span-2 md:grid-cols-2 xl:col-span-4 xl:grid-cols-1">
             <Card title="Booked ahead" kicker="Confirmed stays to come" action={<PillLink to="/account/reservations">Bookings</PillLink>}>
               <Figure
                 value={finances ? money(main?.booked_ahead_cents ?? 0) : loading}
@@ -272,7 +272,7 @@ const OwnerOverview = ({ owner }) => {
           title="Next arrivals"
           kicker="Upcoming stays"
           action={<PillLink to="/account/reservations">All bookings</PillLink>}
-          className={owner ? 'lg:col-span-5' : 'lg:col-span-8'}
+          className={owner ? 'md:col-span-2 xl:col-span-5' : 'md:col-span-2 xl:col-span-8'}
         >
           {!arrivals && !error ? (
             <div className="grid gap-2">
@@ -328,18 +328,18 @@ const OwnerOverview = ({ owner }) => {
             title="Money by home"
             kicker={`Received in ${shownYear}, after refunds`}
             action={<PillLink to="/account/transactions">Transactions</PillLink>}
-            className="lg:col-span-4"
+            className="xl:col-span-4"
           >
             {!finances ? (
               <Skeleton className="h-32 w-full" />
             ) : byHome.length ? (
-              <ul className="grid gap-4">
+              <ul className="grid grid-cols-[minmax(0,1fr)] gap-4">
                 {byHome.map((h) => {
                   const share = Math.round((h.net_cents / homesTotal) * 100);
                   return (
                     <li key={h.listing_id}>
                       <p className="flex items-baseline justify-between gap-3 text-sm">
-                        <span className="truncate" title={h.title}>
+                        <span className="min-w-0 truncate" title={h.title}>
                           {h.title}
                         </span>
                         <span className="tabular shrink-0">{money(h.net_cents)}</span>
@@ -373,7 +373,7 @@ const OwnerOverview = ({ owner }) => {
               </span>
             )
           }
-          className={owner ? 'lg:col-span-3' : 'lg:col-span-4'}
+          className={owner ? 'xl:col-span-3' : 'md:col-span-2 xl:col-span-4'}
         >
           {today && (homes || !owner) && todos.length === 0 && (
             <p className="text-sm text-ink/55">

@@ -28,8 +28,8 @@ const TONES = {
 
 // Staff rows have no Total column.
 const COLUMNS = {
-  true: 'md:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_7rem_9rem]',
-  false: 'md:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_9rem]',
+  true: 'xl:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_7rem_9rem]',
+  false: 'xl:grid-cols-[10rem_minmax(0,1.3fr)_minmax(0,1fr)_9rem]',
 };
 
 const shortDate = (iso) => format(parseISO(iso), 'd MMM');
@@ -47,7 +47,7 @@ const BookingRow = ({ booking, owner }) => {
     <li>
       <Link
         to={`/account/reservations/${booking.id}`}
-        className={`grid gap-x-6 gap-y-1 rounded-[22px] bg-paper p-4 transition-colors hover:bg-paper/70 md:items-center sm:px-5 ${COLUMNS[owner]}`}
+        className={`grid gap-x-6 gap-y-1 rounded-[22px] bg-paper p-4 transition-colors hover:bg-paper/70 sm:px-5 xl:items-center ${COLUMNS[owner]}`}
       >
         <span className="tabular text-sm">
           {dateRange(booking)}
@@ -64,8 +64,8 @@ const BookingRow = ({ booking, owner }) => {
           <span className="block truncate">{booking.guest.name}</span>
           <span className="block truncate text-ink/55">{booking.guest.email}</span>
         </span>
-        {owner && <span className="tabular text-sm md:text-right">{formatPrice(booking.total_cents, booking.currency)}</span>}
-        <span className="text-sm md:text-right">
+        {owner && <span className="tabular text-sm xl:text-right">{formatPrice(booking.total_cents, booking.currency)}</span>}
+        <span className="text-sm xl:text-right">
           <span className="block">{bookingStatusLabel(booking.status, { owner: true })}</span>
           {owner && <span className={`block ${TONES[payment.tone]}`}>{payment.label}</span>}
         </span>
@@ -194,7 +194,7 @@ const OwnerBookingsPage = () => {
           </p>
         )}
 
-        <div className={`mt-6 hidden gap-x-6 px-4 pb-2 text-xs text-ink/55 md:grid ${COLUMNS[owner]}`} aria-hidden>
+        <div className={`mt-6 hidden gap-x-6 px-4 pb-2 text-xs text-ink/55 xl:grid ${COLUMNS[owner]}`} aria-hidden>
           <span>Dates</span>
           <span>Home</span>
           <span>Guest</span>
@@ -203,7 +203,7 @@ const OwnerBookingsPage = () => {
         </div>
 
         {loading ? (
-          <ul aria-label="Loading bookings" className="mt-3 grid gap-3 md:mt-0">
+          <ul aria-label="Loading bookings" className="mt-3 grid gap-3 xl:mt-0">
             {[0, 1, 2].map((i) => (
               <li key={i} className="h-24 animate-pulse rounded-[22px] bg-ink/5 motion-reduce:animate-none" />
             ))}
@@ -226,7 +226,7 @@ const OwnerBookingsPage = () => {
           </div>
         ) : (
           <>
-            <ul className="mt-3 grid gap-3 md:mt-0">
+            <ul className="mt-3 grid gap-3 xl:mt-0">
               {bookings.map((booking) => (
                 <BookingRow key={booking.id} booking={booking} owner={owner} />
               ))}
