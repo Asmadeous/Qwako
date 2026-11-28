@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { useAuth } from '../../../hooks';
 import NewsletterSignup from '@/components/ui/NewsletterSignup';
+import { GA_ID, OPEN_COOKIE_SETTINGS } from '@/utils/analytics';
 
 const linkClass =
   'rounded-sm text-sand/80 transition-colors hover:text-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sand';
@@ -56,6 +57,15 @@ const SiteFooter = () => {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-sand/15 pt-6 text-sm text-sand/60">
           <span>© TG-Homes {new Date().getFullYear()}</span>
+          {GA_ID && (
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+              className={linkClass}
+            >
+              Cookie settings
+            </button>
+          )}
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

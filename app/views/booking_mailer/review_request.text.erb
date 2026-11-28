@@ -1,0 +1,12 @@
+Hello <%= @booking.guest.name %>,
+
+Thank you for staying at <%= @listing.title %>. We hope you enjoyed it.
+
+Would you tell us how it went? Your review helps other guests choose.
+
+Review your stay: <%= @url %>
+<% if @links[:google] %>Review us on Google: <%= @links[:google] %>
+<% end %><% if @links[:trustpilot] %>Review us on Trustpilot: <%= @links[:trustpilot] %>
+<% end %>
+Warm regards,
+TG-Homes

@@ -16,6 +16,7 @@ import { Stars } from '@/components/ui/StarRating';
 import { useAuth } from '../../hooks';
 import { formatDate, plural, PROPERTY_TYPES, POLICIES } from '@/utils/format';
 import { rememberViewed } from '@/utils/recentlyViewed';
+import { absoluteUrl, usePageMeta } from '@/utils/seo';
 
 const PlaceSkeleton = () => (
   <div aria-busy="true" className="animate-pulse px-4 pt-24 motion-reduce:animate-none md:pt-28">
@@ -26,6 +27,27 @@ const PlaceSkeleton = () => (
     <div className="mt-6 aspect-[4/3] rounded-2xl bg-ink/10 md:aspect-auto md:h-[min(62dvh,540px)]" />
   </div>
 );
+
+// What search engines read about a home (schema.org). Guest reviews are left
+// out: Google does not show a business's reviews of itself from its own site.
+const lodgingData = (place) => ({
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  name: place.title,
+  description: place.description,
+  url: absoluteUrl(window.location.pathname),
+  image: (place.photos ?? []).slice(0, 6).map(absoluteUrl),
+  address: place.address,
+  priceRange: `${formatPrice(place.nightly_price_cents, place.currency)} a night`,
+  ...(place.bedrooms > 0 ? { numberOfRooms: place.bedrooms } : {}),
+  ...(place.check_in_time ? { checkinTime: place.check_in_time } : {}),
+  ...(place.check_out_time ? { checkoutTime: place.check_out_time } : {}),
+  amenityFeature: (place.amenities ?? []).map((a) => ({
+    '@type': 'LocationFeatureSpecification',
+    name: a.name,
+    value: true,
+  })),
+});
 
 const PlacePage = () => {
   const { id } = useParams();
@@ -53,13 +75,15 @@ const PlacePage = () => {
   }, [id]);
 
   useEffect(() => {
-    if (!place) return undefined;
-    document.title = `${place.title} | TG Homes`;
-    rememberViewed(place);
-    return () => {
-      document.title = 'TG Homes';
-    };
+    if (place) rememberViewed(place);
   }, [place]);
+
+  usePageMeta({
+    title: place?.title,
+    description: place?.description,
+    image: place?.photos?.[0],
+    structuredData: place && lodgingData(place),
+  });
 
   // The phone booking bar steps aside while the booking box itself is on screen.
   useEffect(() => {

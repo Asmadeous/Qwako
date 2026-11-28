@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import DatePickerWithRange from '@/components/ui/DatePickerWithRange';
 import { api } from '@/utils/axios';
 import { formatDate, toISODate } from '@/utils/format';
+import { usePageMeta } from '@/utils/seo';
 
 const PAGE_SIZE = 12;
 
@@ -36,6 +37,7 @@ const IndexPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { places, loading, error } = usePlaces();
+  usePageMeta({ title: 'Homes', description: `Holiday homes across ${areaLabel(places)}, booked directly with the owner.` });
   const [searchParams, setSearchParams] = useSearchParams();
   const [filters, setFilters] = useState(() => ({ ...DEFAULT_FILTERS, guests: guestsFrom(searchParams), budget: budgetFrom(searchParams) }));
   const [dates, setDates] = useState(() => datesFrom(searchParams));

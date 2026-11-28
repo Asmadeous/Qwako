@@ -53,6 +53,7 @@ module JsonRenderers
         refunded_cents: booking.payments.select { |p| p.succeeded? && p.refunded_at }.sum { |p| p.refund_cents.to_i },
         reviewable: booking.reviewable? && booking.review.nil?,
         review: booking.review && review_json(booking.review),
+        review_links: booking.reviewable? ? ReviewLinks.all : {},
         conversation_id: booking.conversation&.id
       )
       json[:private_details] = private_listing_details(booking.listing) if booking.details_revealed?

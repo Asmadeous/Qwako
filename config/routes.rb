@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "sitemap.xml", to: "sitemaps#show", as: :sitemap, defaults: { format: :xml }
+  get "robots.txt", to: "sitemaps#robots", as: :robots, defaults: { format: :text }
+
   namespace :api do
     namespace :v1 do
       resources :registrations, only: :create

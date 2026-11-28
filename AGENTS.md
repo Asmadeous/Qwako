@@ -111,6 +111,15 @@ Backend (repository root):
   Paystack returns guests). Set the Paystack dashboard webhook URL to
   `<site>/api/v1/webhooks/paystack`. Without a key, Kenyan bookings show "We
   couldn't start the payment". Tests use a fake client and never call Paystack.
+- Search engines and reviews: Rails serves `/sitemap.xml` and `/robots.txt`
+  (Vercel and the Vite dev server pass both through). Pages set their own
+  title, description and schema.org data with `usePageMeta`
+  (`client/src/utils/seo.js`). Google Analytics 4 loads only when Vercel has
+  `VITE_GA_MEASUREMENT_ID` and the visitor allows analytics cookies. The day
+  after check-out, guests get a review request email linking to their booking
+  page and, when set on Render, `GOOGLE_REVIEW_URL` and `TRUSTPILOT_REVIEW_URL`;
+  `TRUSTPILOT_BCC` (Trustpilot's automatic feedback address) gets a copy.
+  `SEED_SAMPLE_REVIEWS` on Render seeds sample reviews for the demo site.
 - Email (password resets): in development, emails are written to
   `tmp/mails` instead of being sent. In production set `SMTP_ADDRESS`,
   `SMTP_PORT` (default 587), `SMTP_USERNAME`, `SMTP_PASSWORD` and `MAIL_FROM`

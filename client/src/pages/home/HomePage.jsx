@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
-
 import { Header } from '@/components/ui/Header';
+import { organizationData, usePageMeta } from '@/utils/seo';
 import Hero from './Hero';
 import Collage from './Collage';
 import About from './About';
@@ -18,12 +17,7 @@ import SiteFooter from './SiteFooter';
 import './home.css';
 
 const HomePage = () => {
-  useEffect(() => {
-    document.title = 'TG-Homes | Holiday homes in Kenya';
-    return () => {
-      document.title = 'TG-Homes';
-    };
-  }, []);
+  usePageMeta({ fullTitle: 'TG-Homes | Holiday homes in Kenya', structuredData: organizationData() });
 
   return (
     <main className="home bg-sand text-ink antialiased">

@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { DashboardHeader } from './DashboardLayout';
 import SiteFooter from '@/pages/home/SiteFooter';
+import { setNoIndex } from '@/utils/seo';
 
 const APP_PAGES = /^\/(account|login|register|forgot-password|reset-password)(\/|$)/;
 const DASHBOARD = /^\/account(\/|$)/;
@@ -17,6 +18,13 @@ const Layout = () => {
   useLayoutEffect(() => {
     document.documentElement.classList.toggle('dash', dashboard);
   }, [dashboard]);
+
+  // Account and sign-in pages stay out of search results.
+  const appPage = APP_PAGES.test(pathname);
+  useEffect(() => {
+    setNoIndex(appPage);
+    return () => setNoIndex(false);
+  }, [appPage]);
 
   // Each new page starts at the top; in-page anchors (/#featured) still scroll to their section.
   useEffect(() => {

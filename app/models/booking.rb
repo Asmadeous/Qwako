@@ -174,6 +174,19 @@ class Booking < ApplicationRecord
     false
   end
 
+  REVIEW_REQUEST_DAYS = 7 # stays that ended within this many days still get a review request
+
+  # Emails each guest whose stay has ended, once, asking for a review here and,
+  # where set, on Google and Trustpilot. Runs daily.
+  def self.send_review_requests!
+    today = Time.zone.today
+    confirmed.where(review_requested_at: nil, check_out: (today - REVIEW_REQUEST_DAYS)..today)
+      .where.missing(:review).find_each do |booking|
+        booking.update_column(:review_requested_at, Time.current)
+        BookingMailer.review_request(booking).deliver_later
+      end
+  end
+
   def reviewable?
     confirmed? && check_out <= Time.zone.today
   end

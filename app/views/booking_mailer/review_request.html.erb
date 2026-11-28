@@ -1,0 +1,7 @@
+<p>Hello <%= @booking.guest.name %>,</p>
+<p>Thank you for staying at <strong><%= @listing.title %></strong>. We hope you enjoyed it.</p>
+<p>Would you tell us how it went? Your review helps other guests choose.</p>
+<p><a href="<%= @url %>">Review your stay</a></p>
+<% if @links[:google] %><p><a href="<%= @links[:google] %>">Review us on Google</a></p><% end %>
+<% if @links[:trustpilot] %><p><a href="<%= @links[:trustpilot] %>">Review us on Trustpilot</a></p><% end %>
+<p>Warm regards,<br>TG-Homes</p>

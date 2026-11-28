@@ -8,11 +8,13 @@ import Pagination, { pageProps } from '@/components/ui/Pagination';
 import { formatDate } from '@/utils/format';
 import { listingPhotoProps } from '@/utils/images';
 import useFetch from '@/utils/useFetch';
+import { SITE_NAME, absoluteUrl, usePageMeta } from '@/utils/seo';
 import usePageParam from '@/utils/usePageParam';
 
 export const BlogPage = () => {
   const [page, setPage] = usePageParam();
   const { data, error, loading, reload } = useFetch('/posts', { page });
+  usePageMeta({ title: 'Blog', description: 'Stories from the homes, the places around them, and news from TG-Homes.' });
 
   return (
     <div className="mx-auto w-full max-w-screen-xl px-5 pt-28 pb-24 md:px-8">
@@ -54,6 +56,22 @@ export const BlogPostPage = () => {
   const { slug } = useParams();
   const { data, error, loading, reload, status } = useFetch(`/posts/${slug}`);
   const post = data?.post;
+  usePageMeta({
+    title: post?.title,
+    description: post?.excerpt,
+    image: post?.cover_url,
+    structuredData: post && {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt || undefined,
+      image: post.cover_url ? [absoluteUrl(post.cover_url)] : undefined,
+      datePublished: post.published_at,
+      author: post.author ? { '@type': 'Person', name: post.author } : undefined,
+      publisher: { '@type': 'Organization', name: SITE_NAME, logo: absoluteUrl('/android-chrome-512x512.png') },
+      mainEntityOfPage: absoluteUrl(window.location.pathname),
+    },
+  });
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 pt-28 pb-24">

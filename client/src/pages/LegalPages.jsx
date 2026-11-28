@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom';
 
 import { POLICIES } from '@/utils/format';
+import { usePageMeta } from '@/utils/seo';
+import { GA_ID } from '@/utils/analytics';
 
-const Page = ({ title, updated, children }) => (
-  <article className="mx-auto w-full max-w-3xl px-4 pt-24 pb-24 md:pt-28">
-    <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight">{title}</h1>
-    <p className="mt-3 text-sm text-ink/60">Last updated {updated}</p>
-    <div className="mt-10 grid gap-8 text-pretty leading-relaxed text-ink/85 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_ul]:mt-2 [&_ul]:grid [&_ul]:gap-1">
-      {children}
-    </div>
-  </article>
-);
+const Page = ({ title, updated, children }) => {
+  usePageMeta({ title });
+  return (
+    <article className="mx-auto w-full max-w-3xl px-4 pt-24 pb-24 md:pt-28">
+      <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight">{title}</h1>
+      <p className="mt-3 text-sm text-ink/60">Last updated {updated}</p>
+      <div className="mt-10 grid gap-8 text-pretty leading-relaxed text-ink/85 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-ink [&_li]:ml-5 [&_li]:list-disc [&_ul]:mt-2 [&_ul]:grid [&_ul]:gap-1">
+        {children}
+      </div>
+    </article>
+  );
+};
 
 export const PrivacyPage = () => (
   <Page title="Privacy notice" updated="13 Nov 2026">
@@ -37,10 +42,19 @@ export const PrivacyPage = () => (
     </section>
     <section>
       <h2>Cookies</h2>
-      <p className="mt-2">
-        We set one cookie, which keeps you signed in. There are no tracking or advertising cookies. The site also
-        remembers the homes you recently viewed on your own device.
-      </p>
+      {GA_ID ? (
+        <p className="mt-2">
+          We set one cookie, which keeps you signed in. If you allow it, Google Analytics also sets cookies so we can
+          count visits and see which pages are used; you can change this at any time with Cookie settings at the
+          bottom of the page. There are no advertising cookies. The site also remembers the homes you recently viewed
+          on your own device.
+        </p>
+      ) : (
+        <p className="mt-2">
+          We set one cookie, which keeps you signed in. There are no tracking or advertising cookies. The site also
+          remembers the homes you recently viewed on your own device.
+        </p>
+      )}
     </section>
     <section>
       <h2>Who we share it with</h2>
@@ -48,6 +62,7 @@ export const PrivacyPage = () => (
         <li>Paystack, to take payments and send refunds.</li>
         <li>Our email provider, to send booking emails.</li>
         <li>Our hosting providers (Render and Vercel), which store the site and its database.</li>
+        {GA_ID && <li>Google, for Google Analytics, only if you allow analytics cookies.</li>}
       </ul>
       <p className="mt-2">We never sell your data.</p>
     </section>

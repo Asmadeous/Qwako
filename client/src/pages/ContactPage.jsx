@@ -3,11 +3,13 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom, fieldErrorsFrom } from '@/utils/axios';
+import { usePageMeta } from '@/utils/seo';
 
 const field = 'h-11 rounded-xl border border-ink/25 bg-paper px-3 text-sm focus:border-ink focus:outline-none aria-[invalid=true]:border-red-700';
 
 // Anyone can write to the owner; it lands in the owner's inbox.
 const ContactPage = () => {
+  usePageMeta({ title: 'Contact us' });
   const { user } = useAuth();
   const [form, setForm] = useState({ name: user?.name ?? '', email: user?.email ?? '', phone: user?.phone ?? '', body: '' });
   const [errors, setErrors] = useState({});

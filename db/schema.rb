@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_27_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -93,6 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_000001) do
     t.datetime "requested_until"
     t.datetime "cancelled_at"
     t.string "cancel_reason"
+    t.datetime "review_requested_at"
     t.index ["guest_id"], name: "index_bookings_on_guest_id"
     t.index ["listing_id"], name: "index_bookings_on_listing_id"
     t.check_constraint "check_out > check_in", name: "bookings_dates_ordered"
