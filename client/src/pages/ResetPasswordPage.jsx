@@ -3,8 +3,7 @@ import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import AuthField from '@/components/ui/AuthField';
-import AuthLayout, { FormError } from '@/components/ui/AuthLayout';
-import { Button } from '@/components/ui/button';
+import AuthLayout, { AuthSubmit, FormError } from '@/components/ui/AuthLayout';
 import { api, errorMessageFrom } from '@/utils/axios';
 import { useAuth } from '../../hooks';
 
@@ -84,15 +83,9 @@ const ResetPasswordPage = () => {
             error={fieldError}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <Button
-            type="submit"
-            size="lg"
-            className="mt-4 w-full"
-            disabled={submitting}
-            aria-busy={submitting}
-          >
-            {submitting ? 'Saving...' : 'Save new password'}
-          </Button>
+          <AuthSubmit busy={submitting} busyText="Saving...">
+            Save new password
+          </AuthSubmit>
         </form>
       )}
     </AuthLayout>

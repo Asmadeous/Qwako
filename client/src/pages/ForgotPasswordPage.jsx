@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import AuthField from '@/components/ui/AuthField';
 import AuthLayout, {
+  AuthSubmit,
   FormError,
   authLinkClass,
 } from '@/components/ui/AuthLayout';
@@ -80,15 +81,9 @@ const ForgotPasswordPage = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <Button
-            type="submit"
-            size="lg"
-            className="mt-4 w-full"
-            disabled={submitting}
-            aria-busy={submitting}
-          >
-            {submitting ? 'Sending...' : 'Send reset link'}
-          </Button>
+          <AuthSubmit busy={submitting} busyText="Sending...">
+            Send reset link
+          </AuthSubmit>
         </form>
       )}
     </AuthLayout>

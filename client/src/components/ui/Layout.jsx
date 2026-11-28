@@ -8,10 +8,13 @@ import { setNoIndex } from '@/utils/seo';
 
 const APP_PAGES = /^\/(account|login|register|forgot-password|reset-password)(\/|$)/;
 const DASHBOARD = /^\/account(\/|$)/;
+// Sign-in pages fill the screen with their own frame (AuthLayout): no site header.
+const SIGN_IN = /^\/(login|register|forgot-password|reset-password)(\/|$)/;
 
 const Layout = () => {
   const { pathname } = useLocation();
   const dashboard = DASHBOARD.test(pathname);
+  const signIn = SIGN_IN.test(pathname);
 
   // The dashboard has its own palette (.dash in index.css). It goes on <html>
   // so dialogs and toasts, which render outside this tree, match it.
@@ -39,8 +42,15 @@ const Layout = () => {
       >
         Skip to content
       </a>
-      {dashboard ? <DashboardHeader /> : <Header />}
-      <main id="main" className={`mx-auto flex min-h-dvh flex-col px-1 md:px-4 ${dashboard ? 'max-w-[1440px]' : 'max-w-screen-xl'}`}>
+      {dashboard ? <DashboardHeader /> : !signIn && <Header />}
+      <main
+        id="main"
+        className={
+          signIn
+            ? 'flex min-h-dvh flex-col'
+            : `mx-auto flex min-h-dvh flex-col px-1 md:px-4 ${dashboard ? 'max-w-[1440px]' : 'max-w-screen-xl'}`
+        }
+      >
         <Outlet />
       </main>
       {/* The marketing footer belongs to browsing pages, not the dashboard or sign-in. */}

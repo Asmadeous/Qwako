@@ -5,6 +5,7 @@ import { Check } from 'lucide-react';
 
 import AuthField from '@/components/ui/AuthField';
 import AuthLayout, {
+  AuthSubmit,
   FormError,
   authLinkClass,
   checkField,
@@ -12,7 +13,6 @@ import AuthLayout, {
 import Spinner from '@/components/ui/Spinner';
 import ResendConfirmation from '@/components/ui/ResendConfirmation';
 import { useAuth } from '../../hooks';
-import { Button } from '@/components/ui/button';
 
 const FIELDS = ['name', 'email', 'phone', 'password'];
 const check = {
@@ -128,7 +128,7 @@ const RegisterPage = () => {
 
   return (
     <AuthLayout
-      title="Create an account"
+      title="Create your account"
       intro="Book homes directly with the owner. It takes a minute."
       footer={
         <>
@@ -214,15 +214,9 @@ const RegisterPage = () => {
           onChange={handleChange}
           onBlur={handleBlur}
         />
-        <Button
-          type="submit"
-          size="lg"
-          className="mt-2 w-full"
-          disabled={submitting}
-          aria-busy={submitting}
-        >
-          {submitting ? 'Creating account...' : 'Create account'}
-        </Button>
+        <AuthSubmit busy={submitting} busyText="Creating account...">
+          Create account
+        </AuthSubmit>
       </form>
       <GoogleButton />
     </AuthLayout>

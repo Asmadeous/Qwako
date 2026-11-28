@@ -1,7 +1,10 @@
 import { forwardRef, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
+
+// The icon inside each field, by its type; `icon` overrides it.
+const ICONS = { email: Mail, password: Lock, tel: Phone, text: User };
 
 // Labelled input for the sign-in, sign-up and password pages. Password fields
 // get a show/hide button. `hint` sits under the field until an error replaces it.
@@ -13,6 +16,7 @@ const AuthField = forwardRef(
       labelAside,
       hint,
       error,
+      icon,
       type = 'text',
       className,
       ...inputProps
@@ -21,6 +25,7 @@ const AuthField = forwardRef(
   ) => {
     const [shown, setShown] = useState(false);
     const isPassword = type === 'password';
+    const Icon = icon ?? ICONS[type];
     const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
 
     return (
@@ -32,6 +37,13 @@ const AuthField = forwardRef(
           {labelAside}
         </div>
         <div className="relative">
+          {Icon && (
+            <Icon
+              aria-hidden
+              strokeWidth={1.75}
+              className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-ink/45"
+            />
+          )}
           <input
             id={id}
             ref={ref}
@@ -39,7 +51,8 @@ const AuthField = forwardRef(
             aria-invalid={error ? 'true' : undefined}
             aria-describedby={describedBy}
             className={cn(
-              '!my-0 h-12 !rounded-xl !border-ink/30 !bg-white !text-base hover:!border-ink/50 focus:!border-ink',
+              '!my-0 h-12 !rounded-xl !border-teal/15 !bg-paper !text-base transition-shadow placeholder:text-ink/40 hover:!border-teal/30 focus:!border-gold focus:!ring-4 focus:!ring-gold/25',
+              Icon && '!pl-11',
               isPassword && '!pr-12',
               error && '!border-red-700 focus:!ring-red-700/15',
             )}
@@ -52,7 +65,7 @@ const AuthField = forwardRef(
               aria-label={shown ? 'Hide password' : 'Show password'}
               aria-pressed={shown}
               aria-controls={id}
-              className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-ink/60 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
+              className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-ink/60 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/30"
             >
               {shown ? (
                 <EyeOff aria-hidden className="size-5" />

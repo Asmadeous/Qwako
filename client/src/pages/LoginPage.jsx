@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 
 import AuthField from '@/components/ui/AuthField';
 import AuthLayout, {
+  AuthSubmit,
   FormError,
   authLinkClass,
   checkField,
@@ -13,7 +14,6 @@ import Spinner from '@/components/ui/Spinner';
 import ResendConfirmation from '@/components/ui/ResendConfirmation';
 import { useAuth } from '../../hooks';
 import { returnPathFrom } from '@/utils';
-import { Button } from '@/components/ui/button';
 
 const FIELDS = ['email', 'password'];
 const check = { email: checkField.email, password: checkField.password };
@@ -94,11 +94,11 @@ const LoginPage = () => {
 
   return (
     <AuthLayout
-      title="Sign in"
-      intro="Welcome back. Sign in to book a home or see your bookings."
+      title="Welcome back"
+      intro="Sign in to book a home or see your bookings."
       footer={
         <>
-          New to TG-Homes?{' '}
+          New here?{' '}
           <Link className={authLinkClass} to="/register" state={location.state}>
             Create an account
           </Link>
@@ -134,7 +134,7 @@ const LoginPage = () => {
           labelAside={
             <Link
               to="/forgot-password"
-              className="text-sm font-medium text-ink/75 underline decoration-ink/30 underline-offset-4 hover:text-ink hover:decoration-ink"
+              className="text-sm font-semibold text-ink/70 underline-offset-4 hover:text-ink hover:underline"
             >
               Forgot password?
             </Link>
@@ -148,15 +148,9 @@ const LoginPage = () => {
           onChange={handleChange}
           onBlur={handleBlur}
         />
-        <Button
-          type="submit"
-          size="lg"
-          className="mt-2 w-full"
-          disabled={submitting}
-          aria-busy={submitting}
-        >
-          {submitting ? 'Signing in...' : 'Sign in'}
-        </Button>
+        <AuthSubmit busy={submitting} busyText="Signing in...">
+          Sign in
+        </AuthSubmit>
       </form>
       <GoogleButton />
     </AuthLayout>
