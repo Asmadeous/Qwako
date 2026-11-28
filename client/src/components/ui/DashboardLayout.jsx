@@ -281,6 +281,10 @@ export const DashboardHeader = () => {
               </DialogPrimitive.Content>
             </DialogPrimitive.Portal>
           </DialogPrimitive.Root>
+          {/* On a phone the logo is in the side menu instead. */}
+          <Link to="/account" className="hidden min-h-11 shrink-0 items-center lg:flex" aria-label="TG-Homes dashboard">
+            <img data-site-logo src="/brand/tg-homes-horizontal-light.svg" alt="" className="h-10 w-auto" />
+          </Link>
         </div>
         <button
           type="button"
@@ -411,12 +415,7 @@ const DashboardLayout = () => {
           collapsed ? 'w-14' : 'w-56',
         )}
       >
-        <div className={cn('mb-4 flex shrink-0 items-center gap-2', collapsed ? 'justify-center' : 'justify-between pl-3')}>
-          {!collapsed && (
-            <Link to="/account" className="flex min-h-11 min-w-0 items-center" aria-label="TG-Homes dashboard">
-              <img data-site-logo src="/brand/tg-homes-horizontal-light.svg" alt="" className="h-9 w-auto" />
-            </Link>
-          )}
+        <div className={cn('mb-2 flex shrink-0', collapsed ? 'justify-center' : 'justify-end')}>
           <button
             type="button"
             onClick={toggle}
