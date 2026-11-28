@@ -14,9 +14,11 @@ const SavedPage = () => {
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
       {data &&
         (data.listings.length ? (
-          <div className="mx-4 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="mx-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {data.listings.map((place) => (
-              <PlaceCard key={place.id} place={place} saved onSavedChange={reload} />
+              <div key={place.id} className="rounded-[28px] bg-paper p-3 pb-5">
+                <PlaceCard place={place} saved onSavedChange={reload} />
+              </div>
             ))}
           </div>
         ) : (

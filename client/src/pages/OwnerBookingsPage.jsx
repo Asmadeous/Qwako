@@ -47,7 +47,7 @@ const BookingRow = ({ booking, owner }) => {
     <li>
       <Link
         to={`/account/reservations/${booking.id}`}
-        className={`grid gap-x-6 gap-y-1 rounded-2xl border border-ink/15 bg-paper p-4 transition-colors hover:border-ink/40 md:items-center ${COLUMNS[owner]}`}
+        className={`grid gap-x-6 gap-y-1 rounded-[22px] bg-paper p-4 transition-colors hover:bg-paper/70 md:items-center sm:px-5 ${COLUMNS[owner]}`}
       >
         <span className="tabular text-sm">
           {dateRange(booking)}
@@ -57,7 +57,7 @@ const BookingRow = ({ booking, owner }) => {
           </span>
         </span>
         <span className="min-w-0">
-          <span className="block font-semibold leading-snug">{booking.listing.title}</span>
+          <span className="block font-medium leading-snug">{booking.listing.title}</span>
           <span className="block truncate text-sm text-ink/55">{town}</span>
         </span>
         <span className="min-w-0 text-sm">
@@ -152,20 +152,20 @@ const OwnerBookingsPage = () => {
       />
       <div className="mx-4 pb-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label="Show bookings">
+          <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-ink/[0.05] p-1 [scrollbar-width:none]" role="group" aria-label="Show bookings">
             {views.map((v) => (
               <button
                 key={v.id}
                 type="button"
                 aria-pressed={view === v.id}
                 onClick={() => updateParams({ view: v.id === 'upcoming' ? '' : v.id })}
-                className={`inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm transition-colors ${
-                  view === v.id ? 'border-ink bg-ink text-sand' : 'border-ink/25 text-ink hover:border-ink/60'
+                className={`inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${
+                  view === v.id ? 'bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]' : 'text-ink/60 hover:text-ink'
                 }`}
               >
                 {v.label}
                 {v.id === 'refunds' && refundsDue > 0 && (
-                  <span className="tabular grid min-w-5 place-items-center rounded-full bg-red-700 px-1.5 text-[11px] text-white">
+                  <span className="tabular grid min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[11px] text-ink">
                     {refundsDue}
                   </span>
                 )}
@@ -180,7 +180,7 @@ const OwnerBookingsPage = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by guest or home"
-              className="!my-0 h-11 !rounded-full !pl-10"
+              className="!my-0 h-11 !rounded-full !border-transparent !bg-paper !pl-10 focus:!border-ink/30"
             />
           </label>
         </div>
@@ -188,7 +188,7 @@ const OwnerBookingsPage = () => {
         {owner && refundsDue > 0 && view !== 'refunds' && (
           <p role="status" className="mt-5 rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900">
             {refundsDue === 1 ? 'One booking has' : `${refundsDue} bookings have`} a refund due.{' '}
-            <button type="button" className="font-semibold underline underline-offset-4" onClick={() => updateParams({ view: 'refunds' })}>
+            <button type="button" className="font-medium underline underline-offset-4" onClick={() => updateParams({ view: 'refunds' })}>
               See refunds due
             </button>
           </p>
@@ -205,19 +205,19 @@ const OwnerBookingsPage = () => {
         {loading ? (
           <ul aria-label="Loading bookings" className="mt-3 grid gap-3 md:mt-0">
             {[0, 1, 2].map((i) => (
-              <li key={i} className="h-24 animate-pulse rounded-2xl bg-ink/5 motion-reduce:animate-none" />
+              <li key={i} className="h-24 animate-pulse rounded-[22px] bg-ink/5 motion-reduce:animate-none" />
             ))}
           </ul>
         ) : error ? (
-          <div role="alert" className="mt-6 rounded-2xl border border-ink/15 bg-paper p-5">
+          <div role="alert" className="mt-6 rounded-[28px] bg-paper p-5 sm:p-6">
             <p>{error}</p>
             <Button className="mt-3" onClick={() => setAttempt((n) => n + 1)}>
               Try again
             </Button>
           </div>
         ) : bookings.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-ink/25 p-8 text-center">
-            <p className="text-ink/70">{q ? `No bookings match "${q}".` : viewInfo.empty}</p>
+          <div className="mt-6 rounded-[28px] bg-paper p-8 text-center">
+            <p className="text-ink/55">{q ? `No bookings match "${q}".` : viewInfo.empty}</p>
             {q && (
               <button type="button" onClick={() => setQuery('')} className="mt-3 underline underline-offset-4">
                 Clear search

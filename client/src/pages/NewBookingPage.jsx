@@ -103,9 +103,9 @@ const NewBookingPage = () => {
         <ErrorNote>No home is listed yet. List a home before taking bookings.</ErrorNote>
       )}
       {home && (
-        <form onSubmit={submit} className="mx-4 mt-2 grid max-w-2xl gap-8">
-          <fieldset className="grid gap-4">
-            <legend className="mb-3 text-xl font-bold tracking-tight">The stay</legend>
+        <form onSubmit={submit} className="mx-4 mt-2 grid max-w-2xl gap-4">
+          <fieldset className="grid gap-4 rounded-[28px] bg-paper p-5 sm:p-6">
+            <legend className="float-left mb-1 w-full text-xl font-normal tracking-tight">The stay</legend>
             <label className="grid gap-1.5 text-sm font-medium">
               Home
               <select value={homeId} onChange={(e) => setHomeId(e.target.value)} className={field}>
@@ -139,9 +139,9 @@ const NewBookingPage = () => {
             )}
           </fieldset>
 
-          <fieldset className="grid gap-4">
-            <legend className="mb-3 text-xl font-bold tracking-tight">Guest</legend>
-            <div className="flex gap-2" role="radiogroup" aria-label="Guest">
+          <fieldset className="grid gap-4 rounded-[28px] bg-paper p-5 sm:p-6">
+            <legend className="float-left mb-1 w-full text-xl font-normal tracking-tight">Guest</legend>
+            <div className="flex w-fit gap-1 rounded-full bg-ink/[0.05] p-1" role="radiogroup" aria-label="Guest">
               {[
                 { id: 'existing', label: 'Existing guest' },
                 { id: 'new', label: 'New guest' },
@@ -152,7 +152,7 @@ const NewBookingPage = () => {
                   role="radio"
                   aria-checked={guestMode === option.id}
                   onClick={() => setGuestMode(option.id)}
-                  className={`h-10 rounded-full border px-4 text-sm ${guestMode === option.id ? 'border-ink bg-ink text-sand' : 'border-ink/25 hover:border-ink/60'}`}
+                  className={`h-9 rounded-full px-4 text-sm font-medium ${guestMode === option.id ? 'bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]' : 'text-ink/60 hover:text-ink'}`}
                 >
                   {option.label}
                 </button>
@@ -160,7 +160,7 @@ const NewBookingPage = () => {
             </div>
             {guestMode === 'existing' ? (
               guest ? (
-                <p className="flex flex-wrap items-center gap-3 rounded-xl border border-ink/15 bg-paper p-3 text-sm">
+                <p className="flex flex-wrap items-center gap-3 rounded-2xl bg-sand/60 p-3 text-sm">
                   <span className="grow">
                     <strong>{guest.name}</strong> <span className="text-ink/60">{guest.email}</span>
                   </span>
@@ -175,7 +175,7 @@ const NewBookingPage = () => {
                     <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or phone" className={field} />
                   </label>
                   {matches.length > 0 && (
-                    <ul className="divide-y divide-ink/10 rounded-xl border border-ink/15 bg-paper">
+                    <ul className="divide-y divide-ink/[0.08] rounded-2xl bg-sand/60">
                       {matches.map((m) => (
                         <li key={m.id}>
                           <button type="button" onClick={() => setGuest(m)} className="block min-h-11 w-full px-3 py-2 text-left text-sm hover:bg-ink/[0.04]">
@@ -215,8 +215,8 @@ const NewBookingPage = () => {
             )}
           </fieldset>
 
-          <fieldset className="grid gap-4">
-            <legend className="mb-3 text-xl font-bold tracking-tight">Money received (optional)</legend>
+          <fieldset className="grid gap-4 rounded-[28px] bg-paper p-5 sm:p-6">
+            <legend className="float-left mb-1 w-full text-xl font-normal tracking-tight">Money received (optional)</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5 text-sm font-medium">
                 Amount (Ksh)
@@ -236,7 +236,7 @@ const NewBookingPage = () => {
           </fieldset>
 
           {error && (
-            <p role="alert" className="rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900">
+            <p role="alert" className="rounded-[28px] bg-red-50 p-5 text-sm text-red-900">
               {error}
             </p>
           )}

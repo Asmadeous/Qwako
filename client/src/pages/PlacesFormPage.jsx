@@ -215,12 +215,12 @@ const PlacesFormPage = () => {
     </div>
   );
   const section = (title, hint, children) => (
-    <section className="grid gap-6 border-t border-ink/15 py-10 first-of-type:border-t-0 first-of-type:pt-2 md:grid-cols-[minmax(0,240px)_1fr] md:gap-12">
+    <section className="mb-4 grid gap-6 rounded-[28px] bg-paper p-5 sm:p-8 md:grid-cols-[minmax(0,240px)_1fr] md:gap-12">
       <div>
-        <h2 className="text-xl font-bold leading-tight tracking-tight">
+        <h2 className="text-xl font-normal leading-tight tracking-tight">
           {title}
         </h2>
-        {hint && <p className="mt-1 text-sm text-ink/60">{hint}</p>}
+        {hint && <p className="mt-1 text-sm text-ink/50">{hint}</p>}
       </div>
       <div className="grid gap-6">{children}</div>
     </section>
@@ -236,7 +236,7 @@ const PlacesFormPage = () => {
         {formError && (
           <p
             role="alert"
-            className="mb-6 rounded-xl border border-red-700/40 bg-red-50 p-3 text-sm text-red-800"
+            className="mb-4 rounded-[28px] bg-red-50 p-5 text-sm text-red-800"
           >
             {formError}
           </p>
@@ -558,8 +558,8 @@ const PlacesFormPage = () => {
           </div>,
         )}
 
-        <div className="sticky bottom-0 z-20 flex items-center gap-3 border-t border-ink/15 bg-sand pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
-          <Button type="submit" size="lg" disabled={saving} aria-busy={saving}>
+        <div className="sticky bottom-3 z-20 flex items-center gap-3 rounded-full bg-paper p-2 shadow-[0_8px_24px_rgb(0_0_0/0.08)] sm:w-fit">
+          <Button type="submit" size="lg" disabled={saving} aria-busy={saving} className="!bg-gold !text-ink hover:!bg-gold/85">
             {saving ? 'Saving...' : 'Save home'}
           </Button>
           <Link
@@ -572,8 +572,8 @@ const PlacesFormPage = () => {
       </form>
 
       {id && !loading && (
-        <section className="mx-4 mb-24 mt-12 max-w-3xl border-t border-ink/15 pt-6">
-          <h2 className="text-2xl font-bold tracking-tight">
+        <section className="mx-4 mb-24 mt-4 max-w-5xl rounded-[28px] bg-paper p-5 sm:p-8">
+          <h2 className="text-2xl font-normal tracking-tight">
             Delete this home
           </h2>
           {counts.upcoming > 0 ? (

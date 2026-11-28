@@ -36,11 +36,11 @@ const ReceiptPage = () => {
         </Button>
       </div>
 
-      <article className="mt-4 max-w-2xl rounded-3xl border border-ink/15 bg-paper p-6 md:p-10 print:border-0 print:p-0">
-        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-ink/15 pb-6">
+      <article className="mt-4 max-w-2xl rounded-[28px] bg-paper p-6 md:p-10 print:p-0">
+        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-ink/[0.08] pb-6">
           <div>
             <p className="text-lg font-extrabold tracking-tight">TG-Homes</p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight">Receipt</h1>
+            <h1 className="mt-1 text-3xl font-light tracking-tight">Receipt</h1>
           </div>
           <dl className="tabular text-right text-sm">
             <dt className="text-ink/60">Booking</dt>
@@ -50,8 +50,8 @@ const ReceiptPage = () => {
           </dl>
         </header>
 
-        <section className="grid gap-1 border-b border-ink/15 py-6 text-sm">
-          <p className="text-xl font-bold tracking-tight">{booking.listing.title}</p>
+        <section className="grid gap-1 border-b border-ink/[0.08] py-6 text-sm">
+          <p className="text-xl font-normal tracking-tight">{booking.listing.title}</p>
           <p className="text-ink/70">{booking.listing.address}</p>
           <p className="tabular mt-2">
             {formatDate(booking.check_in)} to {formatDate(booking.check_out)}, {booking.nights}{' '}
@@ -59,7 +59,7 @@ const ReceiptPage = () => {
           </p>
         </section>
 
-        <dl className="tabular grid gap-2 border-b border-ink/15 py-6 text-sm">
+        <dl className="tabular grid gap-2 border-b border-ink/[0.08] py-6 text-sm">
           <div className="flex justify-between">
             <dt>
               {money(booking.nightly_price_cents)} x {booking.nights} {booking.nights === 1 ? 'night' : 'nights'}
@@ -72,7 +72,7 @@ const ReceiptPage = () => {
               <dd>{money(booking.cleaning_charge_cents)}</dd>
             </div>
           )}
-          <div className="flex justify-between border-t border-ink/15 pt-2 text-base font-semibold">
+          <div className="flex justify-between border-t border-ink/[0.08] pt-2 text-base font-medium">
             <dt>Total</dt>
             <dd>{money(booking.total_cents)}</dd>
           </div>
@@ -80,7 +80,7 @@ const ReceiptPage = () => {
         </dl>
 
         <section className="py-6 text-sm">
-          <h2 className="font-semibold">Payments</h2>
+          <h2 className="font-medium">Payments</h2>
           {paid.length === 0 && <p className="mt-2 text-ink/70">Nothing has been paid on this booking.</p>}
           <ul className="mt-2 grid gap-2">
             {paid.map((p) => (
@@ -99,7 +99,7 @@ const ReceiptPage = () => {
             ))}
           </ul>
         </section>
-        <p className="border-t border-ink/15 pt-4 text-xs text-ink/60">
+        <p className="border-t border-ink/[0.08] pt-4 text-xs text-ink/60">
           Paid through Paystack. Cancellation policy: {booking.listing.cancellation_policy_text}
         </p>
       </article>

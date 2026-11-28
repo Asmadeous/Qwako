@@ -91,7 +91,7 @@ const Pagination = ({
                     'tabular',
                     pageButton,
                     n === page
-                      ? 'bg-ink font-semibold text-sand'
+                      ? 'bg-gold font-medium text-ink'
                       : 'hover:bg-ink/10',
                   )}
                 >

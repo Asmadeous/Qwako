@@ -136,7 +136,7 @@ export const BlogPostFormPage = () => {
   return (
     <div className="pb-16">
       <AccountNav description={form.published ? 'This post is live on the Blog page.' : 'Drafts are only visible here.'} />
-      <form onSubmit={(e) => { e.preventDefault(); save(); }} className="mx-4 grid max-w-3xl gap-5">
+      <form onSubmit={(e) => { e.preventDefault(); save(); }} className="mx-4 grid max-w-3xl gap-5 rounded-[28px] bg-paper p-5 sm:p-6">
         <label className="grid gap-1.5">
           <span className="text-sm font-medium">Title</span>
           <input value={form.title} onChange={set('title')} maxLength={150} required aria-invalid={fieldErrors.title ? 'true' : undefined} className={`${input} h-11`} />
@@ -185,7 +185,7 @@ export const BlogPostFormPage = () => {
           <textarea value={form.body} onChange={set('body')} rows={18} maxLength={50000} required aria-invalid={fieldErrors.body ? 'true' : undefined} className={`${input} resize-y py-2`} />
           {err('body')}
         </label>
-        {fieldErrors.base && <p role="alert" className="text-sm font-semibold text-red-800">{fieldErrors.base}</p>}
+        {fieldErrors.base && <p role="alert" className="text-sm font-medium text-red-800">{fieldErrors.base}</p>}
         <div className="flex flex-wrap gap-2">
           <Button type="submit" variant="outline" disabled={Boolean(busy)} aria-busy={busy === 'save'}>
             {busy === 'save' ? 'Saving...' : form.published ? 'Save changes' : 'Save draft'}

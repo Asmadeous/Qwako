@@ -124,9 +124,9 @@ const ConversationThread = ({ id, base, owner = false, backTo, backLabel, action
         <ChevronLeft aria-hidden className="size-4" />
         {backLabel}
       </Link>
-      <header className="mt-1 border-b border-ink/15 pb-4">
+      <header className="mt-1 rounded-[28px] bg-paper p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h2 className="text-balance text-2xl font-bold tracking-tight">{conversation.subject}</h2>
+          <h2 className="text-balance text-2xl font-normal tracking-tight">{conversation.subject}</h2>
           {actions}
         </div>
         {owner && (
@@ -150,8 +150,8 @@ const ConversationThread = ({ id, base, owner = false, backTo, backLabel, action
           <li key={m.id} className={cn('flex', mine(m) ? 'justify-end' : 'justify-start')}>
             <div
               className={cn(
-                'max-w-[85%] rounded-2xl px-4 py-3 text-sm md:max-w-[70%]',
-                mine(m) ? 'bg-ink text-sand' : 'border border-ink/15 bg-paper',
+                'max-w-[85%] rounded-[22px] px-4 py-3 text-sm md:max-w-[70%]',
+                mine(m) ? 'bg-ink text-sand' : 'bg-paper',
               )}
             >
               {m.files?.length > 0 && <MessageFiles files={m.files} mine={mine(m)} />}
@@ -165,7 +165,7 @@ const ConversationThread = ({ id, base, owner = false, backTo, backLabel, action
       </ol>
       <div ref={endRef} />
 
-      <form onSubmit={send} className="sticky bottom-3 grid gap-2 rounded-2xl border border-ink/20 bg-paper p-3 shadow-sm">
+      <form onSubmit={send} className="sticky bottom-3 grid gap-2 rounded-[28px] bg-paper p-3 shadow-[0_8px_24px_rgb(0_0_0/0.06)]">
         <label htmlFor="reply" className="sr-only">
           Reply
         </label>
@@ -179,7 +179,7 @@ const ConversationThread = ({ id, base, owner = false, backTo, backLabel, action
           rows={3}
           maxLength={4000}
           placeholder="Write a reply"
-          className="w-full resize-y rounded-xl border border-ink/20 bg-sand/40 px-3 py-2 text-sm focus:border-ink focus:outline-none"
+          className="w-full resize-y rounded-2xl border border-transparent bg-sand/60 px-3 py-2 text-sm focus:border-ink/30 focus:outline-none"
         />
         {files.length > 0 && (
           <ul aria-label="Files to send" className="flex flex-wrap gap-2">

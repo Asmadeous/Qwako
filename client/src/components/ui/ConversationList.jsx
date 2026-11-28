@@ -12,11 +12,11 @@ const ConversationList = ({ conversations, linkBase, owner = false }) => (
           to={`${linkBase}/${c.id}`}
           className="grid grid-cols-[0.75rem_minmax(0,1fr)_auto] items-start gap-3 py-4 transition-colors hover:bg-ink/[0.03]"
         >
-          <span className={cn('mt-2 size-2 rounded-full', c.unread ? 'bg-red-700' : 'bg-transparent')}>
+          <span className={cn('mt-2 size-2 rounded-full', c.unread ? 'bg-gold' : 'bg-transparent')}>
             {c.unread && <span className="sr-only">Unread</span>}
           </span>
           <span className="min-w-0">
-            <span className={cn('block truncate', c.unread ? 'font-bold' : 'font-medium')}>
+            <span className={cn('block truncate', c.unread ? 'font-medium' : 'text-ink/70')}>
               {owner ? `${c.guest.name}: ${c.subject}` : c.subject}
             </span>
             <span className="block truncate text-sm text-ink/65">{c.preview}</span>

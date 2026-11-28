@@ -130,18 +130,18 @@ const SingleBookedPlace = () => {
 
         {booking ? (
           <>
-            <div className="mt-2 grid gap-6 md:grid-cols-[minmax(0,1fr)_320px] md:items-start">
-              <div>
-                <p className="inline-flex rounded-full border border-ink/20 px-3 py-1 text-sm">
+            <div className="mt-2 grid gap-4 md:grid-cols-[minmax(0,1fr)_320px] md:items-start">
+              <div className="rounded-[28px] bg-paper p-5 sm:p-6">
+                <p className="inline-flex min-h-7 items-center rounded-full bg-gold px-3 text-xs font-medium text-ink">
                   {bookingStatusLabel(booking.status)}
                 </p>
-                <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight">
+                <h2 className="mt-3 text-3xl font-light leading-tight tracking-tight">
                   <Link to={`/place/${listing.id}`} className="hover:underline hover:decoration-ink/30 hover:underline-offset-4">
                     {listing.title}
                   </Link>
                 </h2>
                 <AddressLink className="mt-2 text-sm" placeAddress={listing.address} />
-                <div className="mt-5 grid gap-2 text-ink/85">
+                <div className="mt-5 grid gap-2 text-ink/70">
                   <BookingDates booking={booking} />
                   <p className="flex items-center gap-2">
                     <Users aria-hidden strokeWidth={1.5} className="size-4" />
@@ -185,8 +185,8 @@ const SingleBookedPlace = () => {
             <StatusSteps booking={booking} />
 
             {booking.status === 'pending_payment' && (
-              <section aria-live="polite" className="mt-6 rounded-2xl border border-ink/15 bg-paper p-5 md:max-w-xl">
-                <h3 className="font-bold tracking-tight text-2xl">
+              <section aria-live="polite" className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6 md:max-w-xl">
+                <h3 className="text-2xl font-normal tracking-tight">
                   {checking ? 'Checking your payment...' : 'Waiting for your payment'}
                 </h3>
                 <p className="mt-1 text-sm text-ink/70">
@@ -201,8 +201,8 @@ const SingleBookedPlace = () => {
             )}
 
             {booking.status === 'requested' && (
-              <section className="mt-6 rounded-2xl border border-ink/15 bg-paper p-5 md:max-w-xl">
-                <h3 className="font-bold tracking-tight text-2xl">Waiting for the owner</h3>
+              <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6 md:max-w-xl">
+                <h3 className="text-2xl font-normal tracking-tight">Waiting for the owner</h3>
                 <p className="mt-1 text-sm text-ink/70">
                   You've paid and the dates are held for you. The owner replies by{' '}
                   {formatDateTime(booking.requested_until)}. If they decline or don't reply, you get all your money back.
@@ -211,8 +211,8 @@ const SingleBookedPlace = () => {
             )}
 
             {booking.status === 'expired' && (
-              <section className="mt-6 rounded-2xl border border-ink/15 bg-paper p-5 md:max-w-xl">
-                <h3 className="font-bold tracking-tight text-2xl">The hold on these dates ended</h3>
+              <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6 md:max-w-xl">
+                <h3 className="text-2xl font-normal tracking-tight">The hold on these dates ended</h3>
                 <p className="mt-1 text-sm text-ink/70">
                   Payment didn't arrive within 15 minutes, so the dates were released. If you were charged, the owner
                   will confirm or refund it.
@@ -224,8 +224,8 @@ const SingleBookedPlace = () => {
             )}
 
             {['cancelled_by_guest', 'cancelled_by_owner', 'declined'].includes(booking.status) && (
-              <section className="mt-6 rounded-2xl border border-ink/15 bg-paper p-5 md:max-w-xl">
-                <h3 className="font-bold tracking-tight text-2xl">
+              <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6 md:max-w-xl">
+                <h3 className="text-2xl font-normal tracking-tight">
                   {booking.status === 'declined' ? 'The owner declined this request' : 'This booking was cancelled'}
                 </h3>
                 {booking.cancel_reason && <p className="mt-1 text-sm text-ink/70">Reason: {booking.cancel_reason}</p>}
@@ -245,22 +245,22 @@ const SingleBookedPlace = () => {
             )}
 
             {details && (
-              <section className="mt-10 grid gap-6 border-t border-ink/15 pt-6 md:grid-cols-2">
+              <section className="mt-4 grid gap-6 rounded-[28px] bg-paper p-5 sm:p-6 md:grid-cols-2">
                 <div>
-                  <h3 className="font-bold tracking-tight text-2xl">Getting in</h3>
+                  <h3 className="text-2xl font-normal tracking-tight">Getting in</h3>
                   <p className="mt-2 whitespace-pre-line text-ink/85">
                     {details.check_in_instructions || 'The owner will message you check-in details before you arrive.'}
                   </p>
                 </div>
                 {details.wifi_details && (
                   <div>
-                    <h3 className="font-bold tracking-tight text-2xl">Wifi</h3>
+                    <h3 className="text-2xl font-normal tracking-tight">Wifi</h3>
                     <p className="mt-2 whitespace-pre-line text-ink/85">{details.wifi_details}</p>
                   </div>
                 )}
                 {details.location && (
                   <div className="md:col-span-2">
-                    <h3 className="font-bold tracking-tight text-2xl">Finding the home</h3>
+                    <h3 className="text-2xl font-normal tracking-tight">Finding the home</h3>
                     <div className="mt-3">
                       <PinMap location={details.location} />
                     </div>
@@ -271,14 +271,38 @@ const SingleBookedPlace = () => {
 
             {booking.reviewable && <ReviewForm booking={booking} onDone={setBooking} />}
             {booking.review && (
-              <section className="mt-10 border-t border-ink/15 pt-6">
-                <h3 className="font-bold tracking-tight text-2xl">Your review</h3>
+              <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
+                <h3 className="text-2xl font-normal tracking-tight">Your review</h3>
                 <Stars value={booking.review.rating} className="mt-2" />
                 {booking.review.comment && <p className="mt-2 max-w-prose text-ink/85">{booking.review.comment}</p>}
                 {booking.review.owner_reply && (
-                  <p className="mt-3 max-w-prose border-l-2 border-ink/20 pl-3 text-sm text-ink/75">
+                  <p className="mt-3 max-w-prose border-l-2 border-gold pl-3 text-sm text-ink/75">
                     Owner's reply: {booking.review.owner_reply}
                   </p>
+                )}
+                {(booking.review_links?.google || booking.review_links?.trustpilot) && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {booking.review_links.google && (
+                      <a
+                        href={booking.review_links.google}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={buttonVariants({ variant: 'outline' })}
+                      >
+                        Review us on Google
+                      </a>
+                    )}
+                    {booking.review_links.trustpilot && (
+                      <a
+                        href={booking.review_links.trustpilot}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={buttonVariants({ variant: 'outline' })}
+                      >
+                        Review us on Trustpilot
+                      </a>
+                    )}
+                  </div>
                 )}
               </section>
             )}
@@ -288,8 +312,8 @@ const SingleBookedPlace = () => {
             </div>
 
             {booking.guest_can_cancel && (
-              <section className="mt-10 border-t border-ink/15 pt-6">
-                <h3 className="font-bold tracking-tight text-2xl">Cancel this booking</h3>
+              <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
+                <h3 className="text-2xl font-normal tracking-tight">Cancel this booking</h3>
                 <p className="mt-1 max-w-prose text-sm text-ink/70">
                   {listing.cancellation_policy_text} The dates are released straight away.
                 </p>
@@ -322,7 +346,7 @@ const SingleBookedPlace = () => {
                 {listing.title}, <BookingDates booking={booking} className="inline-flex" />
               </div>
               {booking.paid_cents > 0 && (
-                <p className="font-semibold text-ink">
+                <p className="font-medium text-ink">
                   {booking.cancel_refund_cents > 0
                     ? `You get ${formatPrice(booking.cancel_refund_cents, booking.currency)} back, to the M-Pesa number or card you paid with.`
                     : 'Under the cancellation policy, no refund is due if you cancel now.'}
@@ -335,7 +359,7 @@ const SingleBookedPlace = () => {
                   onChange={(e) => setCancelReason(e.target.value)}
                   maxLength={300}
                   rows={2}
-                  className="rounded-xl border border-ink/25 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                  className="rounded-2xl border border-transparent bg-sand/60 px-3 py-2 text-sm text-ink focus:border-ink/30 focus:outline-none"
                 />
               </label>
               <p>You can't undo this.</p>
@@ -361,8 +385,8 @@ const SingleBookedPlace = () => {
             />
           </>
         ) : (
-          <div className="mt-4 rounded-2xl border border-ink/15 px-6 py-14">
-            <h2 className="text-2xl font-bold tracking-tight">We couldn't find that booking.</h2>
+          <div className="mt-4 rounded-[28px] bg-paper px-6 py-14">
+            <h2 className="text-2xl font-light tracking-tight">We couldn't find that booking.</h2>
             <p className="mt-2 text-ink/70">It may belong to another account. Your bookings are listed on the bookings tab.</p>
             <Link to="/account/bookings" className={cn(buttonVariants(), 'mt-6')}>
               View your bookings
@@ -391,10 +415,10 @@ const StatusSteps = ({ booking }) => {
     { label: 'Check-out', done: confirmed && booking.check_out <= today },
   ];
   return (
-    <ol aria-label="Booking progress" className="mt-8 grid grid-cols-5 gap-1 md:max-w-xl">
+    <ol aria-label="Booking progress" className="mt-4 grid grid-cols-5 gap-1 rounded-[28px] bg-paper p-5 sm:p-6 md:max-w-xl">
       {steps.map((step) => (
         <li key={step.label} className="grid gap-1.5 text-xs font-medium">
-          <span className={cn('h-1.5 rounded-full', step.done ? 'bg-ink' : 'bg-ink/15')} />
+          <span className={cn('h-1.5 rounded-full', step.done ? 'bg-gold' : 'bg-ink/10')} />
           <span className={step.done ? 'text-ink' : 'text-ink/50'}>
             {step.label}
             <span className="sr-only">{step.done ? ', done' : ', not yet'}</span>
@@ -429,8 +453,8 @@ const ReviewForm = ({ booking, onDone }) => {
   };
 
   return (
-    <form onSubmit={submit} className="mt-10 border-t border-ink/15 pt-6 md:max-w-xl">
-      <h3 className="font-bold tracking-tight text-2xl">How was your stay?</h3>
+    <form onSubmit={submit} className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6 md:max-w-xl">
+      <h3 className="text-2xl font-normal tracking-tight">How was your stay?</h3>
       <p className="mt-1 text-sm text-ink/70">Your first name, rating and words appear on the home's page.</p>
       <div className="mt-3">
         <StarInput value={rating} onChange={setRating} />
@@ -442,11 +466,11 @@ const ReviewForm = ({ booking, onDone }) => {
           onChange={(e) => setComment(e.target.value)}
           maxLength={2000}
           rows={4}
-          className="rounded-xl border border-ink/25 bg-paper px-3 py-2 text-sm focus:border-ink focus:outline-none"
+          className="rounded-2xl border border-transparent bg-sand/60 px-3 py-2 text-sm focus:border-ink/30 focus:outline-none"
         />
       </label>
       {error && (
-        <p role="alert" className="mt-2 text-sm font-semibold text-red-800">
+        <p role="alert" className="mt-2 text-sm font-medium text-red-800">
           {error}
         </p>
       )}

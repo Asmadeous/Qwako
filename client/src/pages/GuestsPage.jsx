@@ -53,7 +53,7 @@ const GuestForm = ({ guest, open, onOpenChange, onSaved }) => {
     <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
       <DialogContent className="max-w-md">
         <form onSubmit={submit} className="grid gap-4">
-          <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">{guest ? `Edit ${guest.name}` : 'Add a guest'}</DialogTitle>
+          <DialogTitle className="text-3xl font-light leading-tight tracking-tight">{guest ? `Edit ${guest.name}` : 'Add a guest'}</DialogTitle>
           <DialogDescription className="text-sm text-ink/70">
             {guest
               ? 'If you change the email, they confirm the new address before signing in again.'
@@ -76,7 +76,7 @@ const GuestForm = ({ guest, open, onOpenChange, onSaved }) => {
             </label>
           ))}
           {error && (
-            <p role="alert" className="text-sm font-semibold text-red-800">
+            <p role="alert" className="text-sm font-medium text-red-800">
               {error}
             </p>
           )}
@@ -124,9 +124,9 @@ const GuestDetail = ({ id, owner }) => {
         <ChevronLeft aria-hidden className="size-4" />
         All guests
       </Link>
-      <section className="mt-2 rounded-3xl border border-ink/15 bg-paper p-6">
+      <section className="mt-2 rounded-[28px] bg-paper p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h2 className="text-3xl font-bold tracking-tight">{guest.name}</h2>
+          <h2 className="text-3xl font-light tracking-tight">{guest.name}</h2>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => setEditing(true)}>
               <Pencil aria-hidden className="size-4" />
@@ -142,26 +142,27 @@ const GuestDetail = ({ id, owner }) => {
         </div>
         <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-ink/60">Email</dt>
+            <dt className="text-xs text-ink/50">Email</dt>
             <dd className="mt-1 break-all">
               <a href={`mailto:${guest.email}`} className="underline underline-offset-4">{guest.email}</a>
               {!guest.email_verified && <span className="block text-xs text-ink/55">Not confirmed</span>}
             </dd>
           </div>
           <div>
-            <dt className="text-ink/60">Phone</dt>
+            <dt className="text-xs text-ink/50">Phone</dt>
             <dd className="mt-1">{guest.phone ? <a href={`tel:${guest.phone}`} className="underline underline-offset-4">{guest.phone}</a> : 'Not given'}</dd>
           </div>
           <div>
-            <dt className="text-ink/60">Guest since</dt>
+            <dt className="text-xs text-ink/50">Guest since</dt>
             <dd className="mt-1">{formatDate(guest.created_at)}</dd>
           </div>
         </dl>
         <p className="mt-4 text-sm text-ink/65">{guest.marketing_consent ? 'Agreed to offers and news.' : "Hasn't agreed to offers and news; don't send marketing."}</p>
       </section>
-      <h3 className="mt-8 text-xl font-bold tracking-tight">Bookings</h3>
+      <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
+      <h3 className="text-xl font-normal tracking-tight">Bookings</h3>
       {bookings.length ? (
-        <ul className="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+        <ul className="mt-3 divide-y divide-ink/[0.08]">
           {bookings.map((b) => (
             <li key={b.id}>
               <Link to={`/account/reservations/${b.id}`} className="grid gap-1 py-3 hover:bg-ink/[0.03] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
@@ -178,8 +179,9 @@ const GuestDetail = ({ id, owner }) => {
           ))}
         </ul>
       ) : (
-        <p className="mt-3 text-sm text-ink/70">No bookings.</p>
+        <p className="mt-3 text-sm text-ink/55">No bookings.</p>
       )}
+      </section>
       <GuestForm
         guest={guest}
         open={editing}
@@ -294,7 +296,7 @@ const GuestsPage = () => {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Name, email or phone"
-          className="h-11 grow rounded-full border border-ink/25 bg-paper px-4 text-sm focus:border-ink focus:outline-none"
+          className="h-11 grow rounded-full border border-transparent bg-paper px-4 text-sm focus:border-ink/30 focus:outline-none"
         />
         <Button type="submit">
           <Search aria-hidden className="size-4" />
@@ -307,16 +309,16 @@ const GuestsPage = () => {
         (rows.length ? (
           <div className="mx-4 overflow-x-auto rounded-[28px] bg-paper p-5 sm:p-6">
             <table className="w-full min-w-[40rem] text-left text-sm">
-              <thead className="border-b border-ink/15 text-ink/60">
+              <thead className="border-b border-ink/[0.08] text-xs text-ink/50">
                 <tr>
-                  <th scope="col" className="py-2 pr-4 font-medium">Guest</th>
-                  <th scope="col" className="py-2 pr-4 font-medium">Phone</th>
-                  <th scope="col" className="py-2 pr-4 text-right font-medium">Stays</th>
-                  {owner && <th scope="col" className="py-2 pr-4 text-right font-medium">Spent</th>}
-                  <th scope="col" className="py-2 font-medium">Latest stay</th>
+                  <th scope="col" className="py-2 pr-4 font-normal">Guest</th>
+                  <th scope="col" className="py-2 pr-4 font-normal">Phone</th>
+                  <th scope="col" className="py-2 pr-4 text-right font-normal">Stays</th>
+                  {owner && <th scope="col" className="py-2 pr-4 text-right font-normal">Spent</th>}
+                  <th scope="col" className="py-2 font-normal">Latest stay</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink/10">
+              <tbody className="divide-y divide-ink/[0.08]">
                 {rows.map((g) => (
                   <tr key={g.id}>
                     <td className="py-3 pr-4">

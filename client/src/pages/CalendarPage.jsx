@@ -352,7 +352,7 @@ const CalendarPage = () => {
                 <button
                   type="button"
                   onClick={() => setPick(null)}
-                  className="font-semibold underline underline-offset-4"
+                  className="font-medium underline underline-offset-4"
                 >
                   Cancel
                 </button>
@@ -393,7 +393,7 @@ const CalendarPage = () => {
                           className={cn(
                             'tabular mx-auto mt-0.5 grid size-6 place-items-center rounded-full text-xs',
                             isToday(d)
-                              ? 'bg-ink font-semibold text-sand'
+                              ? 'bg-gold font-medium text-ink'
                               : 'text-ink/80',
                           )}
                         >
@@ -692,7 +692,7 @@ const CalendarPage = () => {
         <DialogContent className="max-w-md">
           {unblock && (
             <form onSubmit={updateBlock} className="grid gap-4">
-              <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">
+              <DialogTitle className="text-3xl font-light leading-tight tracking-tight">
                 Blocked: {unblock.home.title}
               </DialogTitle>
               <DialogDescription className="text-sm text-ink/70">
@@ -745,7 +745,7 @@ const CalendarPage = () => {
                 </p>
               )}
               {actionError && (
-                <p role="alert" className="text-sm font-semibold text-red-800">
+                <p role="alert" className="text-sm font-medium text-red-800">
                   {actionError}
                 </p>
               )}

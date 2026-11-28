@@ -32,7 +32,7 @@ const StartConversationDialog = ({ open, onOpenChange, params, title, onSent }) 
     <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
       <DialogContent className="max-w-md">
         <form onSubmit={send} className="grid gap-4">
-          <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">{title}</DialogTitle>
+          <DialogTitle className="text-3xl font-light leading-tight tracking-tight">{title}</DialogTitle>
           <DialogDescription className="text-sm text-ink/70">
             The owner usually replies within a day. You'll get an email and a notification when they do.
           </DialogDescription>
@@ -47,7 +47,7 @@ const StartConversationDialog = ({ open, onOpenChange, params, title, onSent }) 
             />
           </label>
           {error && (
-            <p role="alert" className="text-sm font-semibold text-red-800">
+            <p role="alert" className="text-sm font-medium text-red-800">
               {error}
             </p>
           )}

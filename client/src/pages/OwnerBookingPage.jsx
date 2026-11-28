@@ -155,15 +155,15 @@ const OwnerBookingPage = () => {
         </Link>
 
         {!booking ? (
-          <div role="alert" className="mt-4 rounded-2xl border border-ink/15 bg-paper p-6">
-            <p className="font-bold tracking-tight text-2xl">We couldn't load that booking.</p>
+          <div role="alert" className="mt-4 rounded-[28px] bg-paper p-6">
+            <p className="text-2xl font-light tracking-tight">We couldn't load that booking.</p>
             <p className="mt-1 text-sm text-ink/70">{loadError}</p>
           </div>
         ) : (
           <>
             {booking.status === 'requested' && (
-              <section className="mt-2 mb-6 rounded-2xl border border-ink/25 bg-paper p-5 md:max-w-3xl">
-                <h3 className="font-bold tracking-tight text-2xl">{booking.guest.name} asks to stay</h3>
+              <section className="mt-2 mb-4 rounded-[28px] bg-paper p-5 ring-2 ring-gold sm:p-6 md:max-w-3xl">
+                <h3 className="text-2xl font-normal tracking-tight">{booking.guest.name} asks to stay</h3>
                 <p className="mt-1 text-sm text-ink/75">
                   They've paid and the dates are held. Answer by {when(booking.requested_until)}, or the request is
                   declined and they're refunded.
@@ -181,8 +181,8 @@ const OwnerBookingPage = () => {
             )}
 
             {refundsDue.map((payment) => (
-              <section key={payment.id} className="mt-2 mb-6 rounded-2xl border border-red-700/30 bg-red-50 p-5 text-red-950 md:max-w-3xl">
-                <h3 className="font-bold tracking-tight text-2xl">
+              <section key={payment.id} className="mt-2 mb-4 rounded-[28px] bg-red-50 p-5 text-red-950 sm:p-6 md:max-w-3xl">
+                <h3 className="text-2xl font-normal tracking-tight">
                   Refund due: {formatPrice(payment.refund_cents ?? payment.amount_cents, payment.currency)}
                 </h3>
                 <p className="mt-1 text-sm">
@@ -208,12 +208,12 @@ const OwnerBookingPage = () => {
               </section>
             ))}
 
-            <div className="mt-2 grid gap-6 md:grid-cols-[minmax(0,1fr)_320px] md:items-start">
-              <div>
-                <p className="inline-flex rounded-full border border-ink/20 px-3 py-1 text-sm">
+            <div className="mt-2 grid gap-4 md:grid-cols-[minmax(0,1fr)_320px] md:items-start">
+              <div className="rounded-[28px] bg-paper p-5 sm:p-6">
+                <p className="inline-flex min-h-7 items-center rounded-full bg-gold px-3 text-xs font-medium text-ink">
                   {bookingStatusLabel(booking.status, { owner: true })}
                 </p>
-                <h2 className="mt-2 text-3xl font-bold leading-tight tracking-tight">
+                <h2 className="mt-3 text-3xl font-light leading-tight tracking-tight">
                   <Link to={`/place/${booking.listing.id}`} className="hover:underline hover:decoration-ink/30 hover:underline-offset-4">
                     {booking.listing.title}
                   </Link>
@@ -269,8 +269,8 @@ const OwnerBookingPage = () => {
               )}
 
               <div className="md:col-start-1">
-                <section className="border-t border-ink/15 pt-6 md:mt-2">
-                  <h3 className="font-bold tracking-tight text-2xl">Guest</h3>
+                <section className="rounded-[28px] bg-paper p-5 sm:p-6">
+                  <h3 className="text-2xl font-normal tracking-tight">Guest</h3>
                   <Link to={`/account/guests/${booking.guest.id}`} className="mt-2 inline-block font-medium underline decoration-ink/30 underline-offset-4">
                     {booking.guest.name}
                   </Link>
@@ -294,9 +294,9 @@ const OwnerBookingPage = () => {
                 </section>
 
                 {owner && (
-                <section className="mt-8 border-t border-ink/15 pt-6">
+                <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="font-bold tracking-tight text-2xl">Payments</h3>
+                    <h3 className="text-2xl font-normal tracking-tight">Payments</h3>
                     {booking.can_record_payment && (
                       <Button
                         variant="outline"
@@ -319,15 +319,15 @@ const OwnerBookingPage = () => {
                   ) : (
                     <ul className="mt-3 grid gap-3">
                       {booking.payments.map((payment) => (
-                        <li key={payment.id} className="tabular grid gap-1 rounded-2xl border border-ink/15 p-4 text-sm sm:grid-cols-[1fr_auto]">
+                        <li key={payment.id} className="tabular grid gap-1 rounded-2xl bg-sand/60 p-4 text-sm sm:grid-cols-[1fr_auto]">
                           <span>
-                            <span className="font-semibold">{PAYMENT_STATUS[payment.status] ?? payment.status}</span>
+                            <span className="font-medium">{PAYMENT_STATUS[payment.status] ?? payment.status}</span>
                             {payment.status === 'succeeded' && ` by ${channelName(payment.channel)}`}
                             {payment.paid_at && <span className="text-ink/60">, {when(payment.paid_at)}</span>}
                             <span className="block text-xs text-ink/55">{payment.reference}</span>
                             {payment.refunded_at && <span className="block text-ink/70">Refunded {when(payment.refunded_at)}</span>}
                             {payment.refund_due && (
-                              <span className="block font-semibold text-red-800">
+                              <span className="block font-medium text-red-800">
                                 Refund due: {formatPrice(payment.refund_cents ?? payment.amount_cents, payment.currency)}
                               </span>
                             )}
@@ -353,8 +353,8 @@ const OwnerBookingPage = () => {
                 )}
 
                 {['confirmed', 'requested', 'pending_payment'].includes(booking.status) && (
-                <section className="mt-8 border-t border-ink/15 pt-6">
-                  <h3 className="font-bold tracking-tight text-2xl">
+                <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
+                  <h3 className="text-2xl font-normal tracking-tight">
                     {booking.status === 'confirmed' ? 'Check-in details the guest can see' : 'Check-in details the guest gets once confirmed'}
                   </h3>
                   <p className="mt-2 whitespace-pre-line text-sm text-ink/80">
@@ -372,8 +372,8 @@ const OwnerBookingPage = () => {
                 )}
 
                 {booking.can_cancel && (
-                  <section className="mt-8 border-t border-ink/15 pt-6">
-                    <h3 className="font-bold tracking-tight text-2xl">Cancel this booking</h3>
+                  <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
+                    <h3 className="text-2xl font-normal tracking-tight">Cancel this booking</h3>
                     <p className="mt-1 max-w-prose text-sm text-ink/70">
                       The dates open up for other guests straight away and the guest is told by email.
                       {paidTotal > 0 && ' The guest gets all their money back.'}
@@ -385,8 +385,8 @@ const OwnerBookingPage = () => {
                 )}
 
                 {booking.can_delete && (
-                  <section className="mt-8 border-t border-ink/15 pt-6">
-                    <h3 className="font-bold tracking-tight text-2xl">Delete this booking</h3>
+                  <section className="mt-4 rounded-[28px] bg-paper p-5 sm:p-6">
+                    <h3 className="text-2xl font-normal tracking-tight">Delete this booking</h3>
                     <p className="mt-1 max-w-prose text-sm text-ink/70">
                       Removes it from your records for good. Only bookings with no money taken can be deleted.
                     </p>
@@ -483,7 +483,7 @@ const OwnerBookingPage = () => {
             <Dialog open={messaging} onOpenChange={(next) => !busy && setMessaging(next)}>
               <DialogContent className="max-w-md">
                 <form onSubmit={startConversation} className="grid gap-4">
-                  <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">Message {booking.guest.name}</DialogTitle>
+                  <DialogTitle className="text-3xl font-light leading-tight tracking-tight">Message {booking.guest.name}</DialogTitle>
                   <DialogDescription className="text-sm text-ink/70">They get it by email and in their account.</DialogDescription>
                   <textarea
                     aria-label="Message"
@@ -494,7 +494,7 @@ const OwnerBookingPage = () => {
                     className="rounded-xl border border-ink/25 bg-paper px-3 py-2 text-sm focus:border-ink focus:outline-none"
                   />
                   {actionError && (
-                    <p role="alert" className="text-sm font-semibold text-red-800">
+                    <p role="alert" className="text-sm font-medium text-red-800">
                       {actionError}
                     </p>
                   )}
@@ -548,7 +548,7 @@ const OwnerBookingPage = () => {
             <Dialog open={confirm === 'guests'} onOpenChange={(next) => !busy && !next && setConfirm(null)}>
               <DialogContent className="max-w-sm">
                 <form onSubmit={changeGuests} className="grid gap-4">
-                  <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">Number of guests</DialogTitle>
+                  <DialogTitle className="text-3xl font-light leading-tight tracking-tight">Number of guests</DialogTitle>
                   <DialogDescription className="text-sm text-ink/70">
                     {booking.listing.title} takes up to {booking.listing.max_guests} guests. The price stays the same.
                   </DialogDescription>
@@ -564,7 +564,7 @@ const OwnerBookingPage = () => {
                     />
                   </label>
                   {actionError && (
-                    <p role="alert" className="text-sm font-semibold text-red-800">
+                    <p role="alert" className="text-sm font-medium text-red-800">
                       {actionError}
                     </p>
                   )}
@@ -583,7 +583,7 @@ const OwnerBookingPage = () => {
             <Dialog open={confirm === 'payment'} onOpenChange={(next) => !busy && !next && setConfirm(null)}>
               <DialogContent className="max-w-sm">
                 <form onSubmit={recordPayment} className="grid gap-4">
-                  <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">Record a payment</DialogTitle>
+                  <DialogTitle className="text-3xl font-light leading-tight tracking-tight">Record a payment</DialogTitle>
                   <DialogDescription className="text-sm text-ink/70">
                     Money {booking.guest.name} paid you outside the website. Still owed:{' '}
                     {formatPrice(Math.max(owed, 0), booking.currency)}.
@@ -603,7 +603,7 @@ const OwnerBookingPage = () => {
                     </select>
                   </label>
                   {actionError && (
-                    <p role="alert" className="text-sm font-semibold text-red-800">
+                    <p role="alert" className="text-sm font-medium text-red-800">
                       {actionError}
                     </p>
                   )}

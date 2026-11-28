@@ -96,7 +96,7 @@ const TeamPage = () => {
               <span>
                 <span className="block font-medium">
                   {m.name} {m.you && <span className="text-ink/55">(you)</span>}
-                  <span className="ml-2 rounded-full border border-ink/20 px-2 py-0.5 text-xs font-medium">{roleLabel(m.role)}</span>
+                  <span className="ml-2 rounded-full bg-ink/[0.05] px-2 py-0.5 text-xs font-medium text-ink/70">{roleLabel(m.role)}</span>
                 </span>
                 <span className="block text-sm text-ink/65">
                   {m.email}, since {formatDate(m.created_at)}
@@ -125,8 +125,8 @@ const TeamPage = () => {
       )}
       {data && <Pagination {...pageProps(data)} onPage={setPage} label="team members" className="mx-4" />}
 
-      <form onSubmit={add} className="mx-4 mt-10 grid max-w-xl gap-4 rounded-3xl border border-ink/15 bg-paper p-6">
-        <h2 className="text-xl font-bold tracking-tight">Add a team member</h2>
+      <form onSubmit={add} className="mx-4 mt-4 grid max-w-xl gap-4 rounded-[28px] bg-paper p-5 sm:p-6">
+        <h2 className="text-xl font-normal tracking-tight">Add a team member</h2>
         <label className="grid gap-1.5">
           <span className="text-sm font-medium">Name</span>
           <input value={name} onChange={(e) => setName(e.target.value)} required aria-invalid={fieldErrors.name ? 'true' : undefined} className={input} />
@@ -140,16 +140,16 @@ const TeamPage = () => {
         <fieldset className="grid gap-2">
           <legend className="mb-1.5 text-sm font-medium">Role</legend>
           {ROLES.map((r) => (
-            <label key={r.id} className="flex cursor-pointer gap-3 rounded-xl border border-ink/15 p-3 has-[:checked]:border-ink">
+            <label key={r.id} className="flex cursor-pointer gap-3 rounded-2xl bg-sand/60 p-3 ring-gold has-[:checked]:ring-2">
               <input type="radio" name="role" value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} className="mt-1" />
               <span>
-                <span className="block text-sm font-semibold">{r.label}</span>
+                <span className="block text-sm font-medium">{r.label}</span>
                 <span className="block text-sm text-ink/65">{r.help}</span>
               </span>
             </label>
           ))}
         </fieldset>
-        {fieldErrors.base && <p role="alert" className="text-sm font-semibold text-red-800">{fieldErrors.base}</p>}
+        {fieldErrors.base && <p role="alert" className="text-sm font-medium text-red-800">{fieldErrors.base}</p>}
         <Button type="submit" className="justify-self-start" disabled={adding} aria-busy={adding}>
           <UserPlus aria-hidden className="size-4" />
           {adding ? 'Adding...' : 'Add and send invite'}

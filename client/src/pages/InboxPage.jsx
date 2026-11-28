@@ -61,9 +61,9 @@ const ContactMessages = ({ owner }) => {
     <>
       <ul className="mx-4 grid gap-3">
         {data.contact_messages.map((c) => (
-          <li key={c.id} className={cn('rounded-2xl border p-4', c.handled_at ? 'border-ink/10 bg-paper opacity-70' : 'border-ink/25 bg-paper')}>
+          <li key={c.id} className={cn('rounded-[28px] bg-paper p-5 sm:p-6', c.handled_at && 'opacity-70')}>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="font-semibold">{c.name}</p>
+              <p className="font-medium">{c.name}</p>
               <p className="text-xs text-ink/55">{formatDateTime(c.created_at)}</p>
             </div>
             <p className="text-sm">
@@ -165,10 +165,10 @@ const NewConversationDialog = ({ open, onOpenChange }) => {
     <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
       <DialogContent className="max-w-md">
         <form onSubmit={submit} className="grid gap-4">
-          <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">New message</DialogTitle>
+          <DialogTitle className="text-3xl font-light leading-tight tracking-tight">New message</DialogTitle>
           <DialogDescription className="text-sm text-ink/70">The guest gets it by email and in their account.</DialogDescription>
           {guest ? (
-            <p className="flex items-center gap-3 rounded-xl border border-ink/15 bg-paper p-3 text-sm">
+            <p className="flex items-center gap-3 rounded-2xl bg-sand/60 p-3 text-sm">
               <span className="grow">
                 To <strong>{guest.name}</strong> <span className="text-ink/60">{guest.email}</span>
               </span>
@@ -183,7 +183,7 @@ const NewConversationDialog = ({ open, onOpenChange }) => {
                 <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Guest name, email or phone" className={field} />
               </label>
               {matches.length > 0 && (
-                <ul className="divide-y divide-ink/10 rounded-xl border border-ink/15 bg-paper">
+                <ul className="divide-y divide-ink/[0.08] rounded-2xl bg-sand/60">
                   {matches.map((m) => (
                     <li key={m.id}>
                       <button type="button" onClick={() => setGuest(m)} className="block min-h-11 w-full px-3 py-2 text-left text-sm hover:bg-ink/[0.04]">
@@ -211,7 +211,7 @@ const NewConversationDialog = ({ open, onOpenChange }) => {
             />
           </label>
           {error && (
-            <p role="alert" className="text-sm font-semibold text-red-800">
+            <p role="alert" className="text-sm font-medium text-red-800">
               {error}
             </p>
           )}

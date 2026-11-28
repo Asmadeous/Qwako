@@ -34,19 +34,19 @@ const MONTHS = [
 ];
 
 const Total = ({ label, value, note, tone }) => (
-  <div className="p-4 sm:p-5">
-    <dt className="text-sm font-medium text-ink/65">{label}</dt>
+  <div className="flex min-h-32 flex-col rounded-[28px] bg-paper p-5 sm:p-6">
+    <dt className="text-xs text-ink/50">{label}</dt>
     <dd
-      className={`tabular mt-2 text-2xl font-bold tracking-tight sm:text-3xl ${tone === 'alert' ? 'text-red-800' : ''}`}
+      className={`tabular mt-auto pt-4 text-3xl font-light tracking-tight sm:text-4xl ${tone === 'alert' ? 'text-red-800' : ''}`}
     >
       {value}
     </dd>
-    {note && <dd className="mt-1 text-sm text-ink/60">{note}</dd>}
+    {note && <dd className="mt-1 text-xs text-ink/50">{note}</dd>}
   </div>
 );
 
-const th = 'py-3 pr-4 text-left text-xs font-semibold text-ink/60';
-const thNum = 'py-3 pl-3 text-right text-xs font-semibold text-ink/60';
+const th = 'py-3 pr-4 text-left text-xs font-normal text-ink/50';
+const thNum = 'py-3 pl-3 text-right text-xs font-normal text-ink/50';
 const td = 'py-3 pr-4';
 const tdNum = 'tabular py-3 pl-3 text-right';
 
@@ -58,7 +58,7 @@ const CurrencySection = ({ summary, year }) => {
 
   return (
     <div className="grid min-w-0 gap-10">
-      <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-ink/15 bg-paper lg:grid-cols-4 lg:divide-x lg:divide-ink/10 [&>*:nth-child(-n+2)]:border-b [&>*:nth-child(odd)]:border-r [&>*]:border-ink/10 lg:[&>*]:!border-b-0 lg:[&>*]:!border-r-0">
+      <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Total
           label={`Received in ${year}`}
           value={money(summary.received_cents)}
@@ -84,7 +84,7 @@ const CurrencySection = ({ summary, year }) => {
 
       {summary.booked_ahead_count > 0 && (
         <p className="text-pretty text-ink/75">
-          <span className="font-semibold text-ink">
+          <span className="font-medium text-ink">
             {money(summary.booked_ahead_cents)}
           </span>{' '}
           more is booked across {summary.booked_ahead_count} confirmed{' '}
@@ -99,7 +99,7 @@ const CurrencySection = ({ summary, year }) => {
         >
           <h2
             id={`months-${summary.currency}`}
-            className="text-xl font-bold tracking-tight"
+            className="text-xl font-normal tracking-tight"
           >
             By month
           </h2>
@@ -109,9 +109,9 @@ const CurrencySection = ({ summary, year }) => {
             </p>
           ) : (
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full border-t border-ink/15 text-sm">
+              <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-ink/15">
+                  <tr className="border-b border-ink/[0.08]">
                     <th scope="col" className={th}>
                       Month
                     </th>
@@ -143,7 +143,7 @@ const CurrencySection = ({ summary, year }) => {
                       <td className={tdNum}>
                         {m.refunded_cents ? money(m.refunded_cents) : '-'}
                       </td>
-                      <td className={`${tdNum} font-semibold`}>
+                      <td className={`${tdNum} font-medium`}>
                         {money(m.net_cents)}
                       </td>
                     </tr>
@@ -160,7 +160,7 @@ const CurrencySection = ({ summary, year }) => {
         >
           <h2
             id={`homes-${summary.currency}`}
-            className="text-xl font-bold tracking-tight"
+            className="text-xl font-normal tracking-tight"
           >
             By home
           </h2>
@@ -170,9 +170,9 @@ const CurrencySection = ({ summary, year }) => {
             </p>
           ) : (
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full border-t border-ink/15 text-sm">
+              <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-ink/15">
+                  <tr className="border-b border-ink/[0.08]">
                     <th scope="col" className={th}>
                       Home
                     </th>
@@ -219,7 +219,7 @@ const CurrencySection = ({ summary, year }) => {
                       <td className={tdNum}>
                         {h.refunds_cents ? money(h.refunds_cents) : '-'}
                       </td>
-                      <td className={`${tdNum} font-semibold`}>
+                      <td className={`${tdNum} font-medium`}>
                         {money(h.net_cents)}
                       </td>
                     </tr>
@@ -252,7 +252,7 @@ const StateBadge = ({ row }) => {
   if (row.state === 'refunded') {
     return (
       <span className="inline-flex flex-col items-end">
-        <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-xs">
+        <span className="rounded-full bg-ink/[0.05] px-2.5 py-0.5 text-xs text-ink/70">
           Refunded
         </span>
         <span className="mt-0.5 text-[11px] text-ink/55">
@@ -272,7 +272,7 @@ const StateBadge = ({ row }) => {
     );
   }
   return (
-    <span className="rounded-full bg-ink px-2.5 py-0.5 text-xs text-sand">
+    <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-medium text-ink">
       Paid
     </span>
   );
@@ -565,7 +565,7 @@ const TransactionsList = ({ endpoint, owner }) => {
       )}
 
       {data && data.total === 0 && (
-        <div className="mt-4 rounded-2xl border border-dashed border-ink/20 p-8 text-center">
+        <div className="mt-4 rounded-2xl bg-ink/[0.04] p-8 text-center">
           <p className="font-medium">
             {filtered
               ? 'No transactions match these filters.'
@@ -589,7 +589,7 @@ const TransactionsList = ({ endpoint, owner }) => {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[48rem] text-sm">
               <thead>
-                <tr className="border-b border-ink/15">
+                <tr className="border-b border-ink/[0.08]">
                   <th scope="col" className={th}>
                     Paid on
                   </th>
@@ -672,7 +672,7 @@ const TransactionsList = ({ endpoint, owner }) => {
                         </Link>
                       )}
                     </td>
-                    <td className={`${tdNum} font-semibold`}>
+                    <td className={`${tdNum} font-medium`}>
                       {formatPrice(row.amount_cents, row.currency)}
                     </td>
                     <td className={`${tdNum} whitespace-nowrap`}>
@@ -769,17 +769,17 @@ const OwnerTransactions = () => {
         )}
 
         {data && data.currencies.length > 1 && (
-          <div role="group" aria-label="Currency" className="flex gap-2">
+          <div role="group" aria-label="Currency" className="inline-flex gap-1 rounded-full bg-ink/[0.05] p-1">
             {data.currencies.map((c) => (
               <button
                 key={c.currency}
                 type="button"
                 aria-pressed={summary?.currency === c.currency}
                 onClick={() => setCurrency(c.currency)}
-                className={`h-10 rounded-full px-4 text-sm font-medium ${
+                className={`h-8 rounded-full px-3 text-xs font-medium ${
                   summary?.currency === c.currency
-                    ? 'bg-ink text-sand'
-                    : 'border border-ink/20 hover:border-ink/50'
+                    ? 'bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]'
+                    : 'text-ink/60 hover:text-ink'
                 }`}
               >
                 {c.currency}

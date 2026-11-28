@@ -12,10 +12,10 @@ import { api, errorMessageFrom, fieldErrorsFrom } from '@/utils/axios';
 import { currentPushSubscription, pushSupported, turnOffPush, turnOnPush } from '@/utils/push';
 
 const Section = ({ title, children, description }) => (
-  <section className="grid gap-4 border-t border-ink/15 py-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-10">
+  <section className="mb-4 grid gap-4 rounded-[28px] bg-paper p-5 sm:p-8 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-10">
     <div>
-      <h2 className="text-xl font-bold tracking-tight">{title}</h2>
-      {description && <p className="mt-1 text-pretty text-sm text-ink/65">{description}</p>}
+      <h2 className="text-xl font-normal tracking-tight">{title}</h2>
+      {description && <p className="mt-1 text-pretty text-sm text-ink/50">{description}</p>}
     </div>
     <div className="grid content-start gap-4">{children}</div>
   </section>
@@ -187,7 +187,7 @@ const SettingsPage = () => {
             <a
               href={`${api.defaults.baseURL}/profile/export`}
               download
-              className="inline-flex h-11 items-center gap-2 justify-self-start rounded-full border border-ink/25 px-6 text-sm font-medium hover:border-ink/60"
+              className="inline-flex h-11 items-center gap-2 justify-self-start rounded-full bg-ink/[0.05] px-6 text-sm font-medium hover:bg-ink/10"
             >
               <Download aria-hidden className="size-4" />
               Download my data
@@ -208,7 +208,7 @@ const SettingsPage = () => {
       <Dialog open={closing} onOpenChange={(next) => !busyClose && setClosing(next)}>
         <DialogContent className="max-w-md">
           <form onSubmit={closeAccount} className="grid gap-4">
-            <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">Close your account?</DialogTitle>
+            <DialogTitle className="text-3xl font-light leading-tight tracking-tight">Close your account?</DialogTitle>
             <DialogDescription className="text-sm text-ink/75">
               You can't undo this. If you have a stay still to come, cancel it first.
             </DialogDescription>
@@ -223,7 +223,7 @@ const SettingsPage = () => {
               />
             </label>
             {closeError && (
-              <p role="alert" className="text-sm font-semibold text-red-800">
+              <p role="alert" className="text-sm font-medium text-red-800">
                 {closeError}
               </p>
             )}

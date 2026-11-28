@@ -27,6 +27,7 @@ module.exports = {
         paper: 'rgb(var(--paper) / <alpha-value>)',
         // The dashboard's one accent colour.
         brand: 'rgb(var(--brand) / <alpha-value>)',
+        gold: 'rgb(var(--gold) / <alpha-value>)',
         // Warm greys so inner pages match the sand and ink of the home page.
         gray: Object.fromEntries(
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((n) => [n, `rgb(var(--gray-${n}) / <alpha-value>)`]),

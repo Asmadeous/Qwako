@@ -35,11 +35,13 @@
 
     --radius: 1rem;
 
-    /* Tailwind's sand, ink, paper, gray and brand colours, as R G B. */
+    /* Tailwind's sand, ink, paper, gray, brand and gold colours, as R G B. */
     --sand: 237 230 214;
     --ink: 42 39 37;
     --paper: 247 243 234;
     --brand: 42 39 37;
+    /* The roof colour from the logo: the dashboard's highlight. */
+    --gold: 204 158 103;
     --btn: var(--ink);
     --btn-fg: var(--sand);
     --gray-50: 247 243 234;

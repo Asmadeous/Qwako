@@ -54,12 +54,12 @@ const InfoCard = ({ place, onChange }) => {
   };
 
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-ink/15 bg-paper/60 p-3 sm:flex-row">
+    <article className="flex flex-col gap-4 rounded-[28px] bg-paper p-3 sm:flex-row">
       <Link
         to={`/account/places/${place.id}`}
         tabIndex={-1}
         aria-hidden
-        className="h-40 w-full shrink-0 overflow-hidden rounded-xl bg-ink/10 sm:h-32 sm:w-44"
+        className="h-40 w-full shrink-0 overflow-hidden rounded-[20px] bg-ink/10 sm:h-32 sm:w-44"
       >
         <PlaceImg place={place} className="h-full w-full object-cover" />
       </Link>
@@ -67,14 +67,14 @@ const InfoCard = ({ place, onChange }) => {
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
             <p className="text-sm text-ink/60">{place.address}</p>
-            <h2 className="mt-0.5 text-xl font-bold leading-tight tracking-tight">
+            <h2 className="mt-0.5 text-xl font-normal leading-tight tracking-tight">
               <Link to={`/account/places/${place.id}`} className="hover:underline hover:underline-offset-4">
                 {place.title}
               </Link>
             </h2>
           </div>
           {!listed && (
-            <span className="rounded-full border border-ink/40 px-2.5 py-0.5 text-sm font-medium">
+            <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-medium text-ink">
               {place.status === 'draft' ? 'Draft' : 'Hidden from guests'}
             </span>
           )}
@@ -87,7 +87,7 @@ const InfoCard = ({ place, onChange }) => {
               {place.bookings_count} {place.bookings_count === 1 ? 'booking' : 'bookings'}
             </span>
             {place.category && (
-              <span className="rounded-full bg-ink/10 px-2 py-0.5 font-medium">{place.category.name}</span>
+              <span className="rounded-full bg-ink/[0.05] px-2 py-0.5 text-xs font-medium text-ink/70">{place.category.name}</span>
             )}
           </p>
           <div className="-mr-1 flex flex-wrap gap-1">

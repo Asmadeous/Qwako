@@ -55,11 +55,11 @@ const NotificationsPage = () => {
                   onClick={() => open(n)}
                   className="grid grid-cols-[0.75rem_minmax(0,1fr)_auto] items-start gap-3 py-4 hover:bg-ink/[0.03]"
                 >
-                  <span className={cn('mt-2 size-2 rounded-full', n.read_at ? '' : 'bg-red-700')}>
+                  <span className={cn('mt-2 size-2 rounded-full', n.read_at ? '' : 'bg-gold')}>
                     {!n.read_at && <span className="sr-only">New</span>}
                   </span>
                   <span className="min-w-0">
-                    <span className={cn('block', n.read_at ? 'font-medium' : 'font-bold')}>{n.title}</span>
+                    <span className={cn('block', n.read_at ? 'text-ink/70' : 'font-medium')}>{n.title}</span>
                     {n.body && <span className="block text-pretty text-sm text-ink/65">{n.body}</span>}
                   </span>
                   <span className="text-xs text-ink/55">{timeAgo(n.created_at)}</span>

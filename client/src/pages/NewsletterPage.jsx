@@ -59,8 +59,8 @@ const Readers = ({ onChanged }) => {
   };
 
   return (
-    <section aria-labelledby="readers-heading" className="mx-4 mt-12">
-      <h2 id="readers-heading" className="text-xl font-bold tracking-tight">
+    <section aria-labelledby="readers-heading" className="mx-4 mt-4">
+      <h2 id="readers-heading" className="text-xl font-normal tracking-tight">
         Readers
       </h2>
       <form onSubmit={add} className="mt-3 flex max-w-xl flex-wrap gap-2">
@@ -81,7 +81,7 @@ const Readers = ({ onChanged }) => {
         </Button>
       </form>
       <p className="mt-1.5 text-sm text-ink/65">They get an email and are only added once they confirm.</p>
-      {addError && <p role="alert" className="mt-2 text-sm font-semibold text-red-800">{addError}</p>}
+      {addError && <p role="alert" className="mt-2 text-sm font-medium text-red-800">{addError}</p>}
       {loading && !data && <div className="mt-4"><ListSkeleton rows={2} /></div>}
       {error && <div className="mt-4"><ErrorNote onRetry={reload}>{error}</ErrorNote></div>}
       {data && (data.subscribers.length === 0 ? (
@@ -230,7 +230,7 @@ const NewsletterPage = () => {
       {error && <ErrorNote onRetry={reload}>{error}</ErrorNote>}
 
       {editing && (
-        <form onSubmit={save} className="mx-4 mb-10 grid max-w-3xl gap-4 rounded-3xl border border-ink/15 bg-paper p-6">
+        <form onSubmit={save} className="mx-4 mb-4 grid max-w-3xl gap-4 rounded-[28px] bg-paper p-5 sm:p-6">
           <label className="grid gap-1.5">
             <span className="text-sm font-medium">Subject</span>
             <input
@@ -257,7 +257,7 @@ const NewsletterPage = () => {
             />
             {fieldErrors.body && <span className="text-sm text-red-800">{fieldErrors.body}</span>}
           </label>
-          {fieldErrors.base && <p role="alert" className="text-sm font-semibold text-red-800">{fieldErrors.base}</p>}
+          {fieldErrors.base && <p role="alert" className="text-sm font-medium text-red-800">{fieldErrors.base}</p>}
           <div className="flex flex-wrap gap-2">
             <Button type="submit" variant="outline" disabled={Boolean(busy)} aria-busy={busy === 'save'}>
               {busy === 'save' ? 'Saving...' : 'Save draft'}
@@ -322,7 +322,7 @@ const NewsletterPage = () => {
 
       <Dialog open={Boolean(viewing)} onOpenChange={(open) => !open && setViewing(null)}>
         <DialogContent className="max-h-[85dvh] max-w-2xl overflow-y-auto">
-          <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">{viewing?.subject}</DialogTitle>
+          <DialogTitle className="text-3xl font-light leading-tight tracking-tight">{viewing?.subject}</DialogTitle>
           <DialogDescription className="text-sm text-ink/65">
             Sent {viewing && formatDateTime(viewing.sent_at)}. A sent newsletter can't be changed or recalled.
           </DialogDescription>

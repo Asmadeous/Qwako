@@ -56,38 +56,38 @@ const BookingsPage = () => {
           shown.map((booking) => (
             <Link
               to={`/account/bookings/${booking.id}`}
-              className="group flex flex-col gap-4 overflow-hidden rounded-2xl border border-ink/20 p-3 transition-colors hover:bg-paper sm:flex-row sm:gap-5"
+              className="group flex flex-col gap-4 overflow-hidden rounded-[28px] bg-paper p-3 transition-colors hover:bg-paper/70 sm:flex-row sm:gap-5"
               key={booking.id}
             >
-              <div className="h-40 w-full shrink-0 overflow-hidden rounded-xl bg-ink/10 sm:h-36 sm:w-52">
+              <div className="h-40 w-full shrink-0 overflow-hidden rounded-[20px] bg-ink/10 sm:h-36 sm:w-52">
                 {booking.listing.photos[0] && (
                   <PlaceImg place={booking.listing} className="h-full w-full object-cover" />
                 )}
               </div>
               <div className="flex grow flex-col justify-between gap-3 px-1 pb-1 sm:py-1 sm:pr-2">
                 <div>
-                  <span className="text-sm font-medium text-ink/60">
+                  <span className="inline-flex min-h-7 items-center rounded-full bg-ink/[0.05] px-3 text-xs font-medium text-ink/70">
                     {bookingStatusLabel(booking.status)}
                   </span>
-                  <h2 className="mt-1 text-2xl font-bold leading-tight tracking-tight">{booking.listing.title}</h2>
-                  <BookingDates booking={booking} className="mt-2 text-sm text-ink/70" />
+                  <h2 className="mt-2 text-2xl font-light leading-tight tracking-tight">{booking.listing.title}</h2>
+                  <BookingDates booking={booking} className="mt-2 text-sm text-ink/55" />
                 </div>
                 <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                   <span>
-                    Total <strong className="font-semibold">{formatPrice(booking.total_cents, booking.currency)}</strong>
+                    Total <strong className="font-medium">{formatPrice(booking.total_cents, booking.currency)}</strong>
                   </span>
-                  {booking.reviewable && <span className="font-semibold underline underline-offset-4">Write a review</span>}
+                  {booking.reviewable && <span className="inline-flex min-h-7 items-center rounded-full bg-gold px-3 text-xs font-medium text-ink">Write a review</span>}
                 </span>
               </div>
             </Link>
           ))
         ) : (
-          <div className="rounded-3xl border border-ink/20 p-8 md:p-12">
-            <h2 className="text-2xl font-bold tracking-tight">{emptyText[view]}</h2>
-            <p className="mt-3 max-w-md text-sm text-ink/70">
+          <div className="rounded-[28px] bg-paper p-8 md:p-12">
+            <h2 className="text-2xl font-light tracking-tight">{emptyText[view]}</h2>
+            <p className="mt-3 max-w-md text-sm text-ink/55">
               Pick a home and your dates. Your bookings will show up here.
             </p>
-            <Link to="/homes" className={cn(buttonVariants(), 'mt-6')}>
+            <Link to="/homes" className={cn(buttonVariants(), 'mt-6 !bg-gold !text-ink hover:!bg-gold/85')}>
               Browse homes
             </Link>
           </div>

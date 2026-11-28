@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import {
   ArrowRight,
@@ -14,9 +14,12 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  Menu,
   MessageSquare,
   Newspaper,
   Luggage,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Settings,
   Star,
@@ -170,6 +173,38 @@ const SearchDialog = ({ open, onOpenChange, user }) => {
   );
 };
 
+// The dashboard pages as a list of icon links. `collapsed` shows the icons
+// alone, with the page name as a tooltip.
+const PageLinks = ({ links, collapsed = false, onPick }) => (
+  <ul className="grid gap-1">
+    {links.map(({ to, label, icon: Icon, end }) => (
+      <li key={to}>
+        <NavLink
+          to={to}
+          end={end}
+          onClick={onPick}
+          title={collapsed ? label : undefined}
+          aria-label={collapsed ? label : undefined}
+          className={({ isActive }) =>
+            cn(
+              'flex h-11 items-center gap-3 rounded-xl text-sm transition-colors',
+              collapsed ? 'justify-center' : 'px-3',
+              isActive ? 'bg-paper font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0/0.05)]' : 'text-ink/60 hover:bg-ink/[0.04] hover:text-ink',
+            )
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <Icon aria-hidden strokeWidth={1.75} className={cn('size-[18px] shrink-0', isActive && 'text-gold')} />
+              {!collapsed && <span className="truncate">{label}</span>}
+            </>
+          )}
+        </NavLink>
+      </li>
+    ))}
+  </ul>
+);
+
 const Avatar = ({ user, className }) => (
   <span className={cn('grid place-items-center overflow-hidden rounded-full bg-ink text-sm font-semibold text-sand', className)}>
     {user.avatar_url ? <img src={user.avatar_url} alt="" className="size-full object-cover" /> : user.name.slice(0, 1).toUpperCase()}
@@ -185,6 +220,7 @@ export const DashboardHeader = () => {
   const unread = notifications?.unread ?? 0;
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pagesOpen, setPagesOpen] = useState(false);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -230,6 +266,18 @@ export const DashboardHeader = () => {
           <button type="button" aria-label="Search" onClick={() => setSearchOpen(true)} className={cn(iconButton, 'md:hidden')}>
             <Search aria-hidden strokeWidth={1.75} className="size-5" />
           </button>
+          <Popover open={pagesOpen} onOpenChange={setPagesOpen}>
+            <PopoverTrigger asChild>
+              <button type="button" aria-label="Dashboard pages" className={cn(iconButton, 'lg:hidden')}>
+                <Menu aria-hidden strokeWidth={1.75} className="size-5" />
+              </button>
+            </PopoverTrigger>
+            <PopoverContent align="end" sideOffset={8} className="w-64 rounded-2xl border-ink/10 p-2 shadow-lg">
+              <nav aria-label="Dashboard pages">
+                <PageLinks links={linksFor(user)} onPick={() => setPagesOpen(false)} />
+              </nav>
+            </PopoverContent>
+          </Popover>
           <Link
             to="/account/notifications"
             aria-label={unread ? `Notifications, ${unread} new` : 'Notifications'}
@@ -319,68 +367,57 @@ const VerifyBanner = ({ email }) => {
   );
 };
 
-// Frame for every /account page: one row of pill tabs under the top bar. When
-// it doesn't fit it scrolls sideways: swipe on a phone, mouse wheel or the thin
-// scrollbar on a computer. Pages render their own <AccountNav /> heading.
+const SIDEBAR_KEY = 'tg_sidebar';
+
+// Frame for every /account page: the pages in a sidebar on the left, which
+// folds down to icons (remembered on this device). On smaller screens the
+// pages open from the menu button in the top bar instead. Pages render their
+// own <AccountNav /> heading.
 const DashboardLayout = () => {
   const { user } = useAuth();
   const links = linksFor(user);
-  const { pathname } = useLocation();
-  const navRef = useRef(null);
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(SIDEBAR_KEY) === 'collapsed');
 
-  // Keep the current page's tab in view when the row scrolls.
-  useEffect(() => {
-    const nav = navRef.current;
-    const active = nav?.querySelector('[aria-current="page"]');
-    if (nav && active && nav.scrollWidth > nav.clientWidth) {
-      nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
-    }
-  }, [pathname]);
-
-  // A mouse wheel only scrolls up and down, so turn it into sideways scrolling
-  // while the row has more tabs to show in that direction.
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return undefined;
-    const onWheel = (e) => {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      const max = nav.scrollWidth - nav.clientWidth;
-      const next = nav.scrollLeft + e.deltaY;
-      if (max <= 0 || (e.deltaY < 0 && nav.scrollLeft <= 0) || (e.deltaY > 0 && nav.scrollLeft >= max)) return;
-      e.preventDefault();
-      nav.scrollLeft = Math.max(0, Math.min(max, next));
-    };
-    nav.addEventListener('wheel', onWheel, { passive: false });
-    return () => nav.removeEventListener('wheel', onWheel);
-  }, []);
+  const toggle = () => {
+    setCollapsed((was) => {
+      localStorage.setItem(SIDEBAR_KEY, was ? 'open' : 'collapsed');
+      return !was;
+    });
+  };
 
   return (
-    <div className="grow pb-24 pt-1 md:px-4">
-      <div className="mx-4 mb-8 flex">
-        <nav
-          ref={navRef}
-          aria-label="Dashboard"
-          className="flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-paper p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] [scrollbar-width:thin] [scrollbar-color:rgb(var(--ink)/0.25)_transparent]"
-        >
-          {links.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                cn(
-                  'flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-sm transition-colors',
-                  isActive ? 'bg-brand text-sand shadow-[0_4px_12px_rgb(var(--brand)/0.35)]' : 'text-ink/65 hover:bg-ink/[0.05] hover:text-ink',
-                )
-              }
-            >
-              <Icon aria-hidden strokeWidth={1.75} className="size-4" />
-              {label}
-            </NavLink>
-          ))}
+    <div className="flex grow gap-6 pb-24 pt-1 md:px-4">
+      <aside
+        className={cn(
+          'sticky top-24 hidden h-[calc(100dvh-7rem)] shrink-0 flex-col self-start transition-[width] duration-200 lg:flex',
+          collapsed ? 'w-14' : 'w-56',
+        )}
+      >
+        <nav aria-label="Dashboard" className="min-h-0 grow overflow-y-auto">
+          <PageLinks links={links} collapsed={collapsed} />
         </nav>
-      </div>
-      <div className="min-w-0">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'}
+          title={collapsed ? 'Expand the sidebar' : 'Collapse the sidebar'}
+          className={cn(
+            'mt-3 flex h-11 shrink-0 items-center gap-3 rounded-xl text-sm text-ink/55 transition-colors hover:bg-ink/[0.04] hover:text-ink',
+            collapsed ? 'justify-center' : 'px-3',
+          )}
+        >
+          {collapsed ? (
+            <PanelLeftOpen aria-hidden strokeWidth={1.75} className="size-[18px]" />
+          ) : (
+            <>
+              <PanelLeftClose aria-hidden strokeWidth={1.75} className="size-[18px]" />
+              Collapse
+            </>
+          )}
+        </button>
+      </aside>
+      <div className="min-w-0 grow">
         {user && !user.email_verified && <VerifyBanner email={user.email} />}
         <Outlet />
       </div>

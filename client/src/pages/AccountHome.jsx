@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { differenceInCalendarDays, format, parseISO } from 'date-fns';
-import { AlertCircle, CalendarCheck, ChevronRight, Home as House, Plus, Undo2, Wallet } from 'lucide-react';
+import { ChevronRight, Plus } from 'lucide-react';
 
-import AccountNav from '@/components/ui/AccountNav';
 import { buttonVariants } from '@/components/ui/button';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom } from '@/utils/axios';
 import { formatPrice, formatPriceCompact } from '@/utils/currency';
-import { Card, DashBar, Legend, LineChart, PillLink, ShareBars, Toggle } from '@/components/ui/DashCards';
+import { Card, Gauge, MirrorBars, PillLink, Toggle } from '@/components/ui/DashCards';
+import { cn } from '@/lib/utils';
 import { isOwner, isTeam } from '@/utils/roles';
 import GuestOverview from './GuestOverview';
 
@@ -23,6 +23,14 @@ const whenLabel = (iso) => {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const Skeleton = ({ className }) => <div className={`animate-pulse rounded-lg bg-ink/[0.07] ${className}`} />;
+
+// A big figure with a note under it, at the foot of a card.
+const Figure = ({ value, note }) => (
+  <p className="mt-auto flex flex-wrap items-baseline gap-x-3">
+    <span className="tabular text-3xl font-light tracking-tight">{value}</span>
+    {note && <span className="text-xs text-ink/50">{note}</span>}
+  </p>
+);
 
 const occupancyWord = (percent) => (percent >= 70 ? 'Busy' : percent >= 40 ? 'Steady' : 'Quiet');
 
@@ -67,7 +75,6 @@ const OwnerOverview = ({ owner }) => {
   const noCategory = homes?.filter((h) => !h.category) ?? [];
   const live = homes?.filter((h) => h.status === 'published').length ?? 0;
   const months = main?.months ?? MONTHS.map((_, i) => ({ month: i + 1, received_cents: 0, refunded_cents: 0, net_cents: 0 }));
-  const bestMonth = Math.max(1, ...months.map((m) => m.net_cents));
   const byHome = (main?.homes ?? []).filter((h) => h.net_cents > 0).slice(0, 4);
   const todos = [
     ...(today?.requests ?? []).map((r) => ({
@@ -96,83 +103,28 @@ const OwnerOverview = ({ owner }) => {
     },
   ].filter(Boolean);
 
-  const occupancyCard = (
-    <Card
-      title="Occupancy"
-      kicker="Nights booked"
-      action={<PillLink to="/account/calendar">Calendar</PillLink>}
-      className={owner ? 'lg:col-span-4' : 'lg:col-span-6'}
-    >
-      {!today ? (
-        <Skeleton className="h-28 w-full" />
-      ) : (
-        <div className="grid grow content-end gap-5">
-          <div>
-            <DashBar value={today.occupancy_this_month} />
-            <p className="mt-3 flex items-baseline gap-2">
-              <span className="tabular text-3xl font-light tracking-tight">{today.occupancy_this_month}%</span>
-              <span className="text-sm text-ink/55">this month · {occupancyWord(today.occupancy_this_month)}</span>
-            </p>
-          </div>
-          <div>
-            <DashBar value={today.occupancy_next_30_days} color="rgb(var(--ink))" />
-            <p className="mt-3 flex items-baseline gap-2">
-              <span className="tabular text-3xl font-light tracking-tight">{today.occupancy_next_30_days}%</span>
-              <span className="text-sm text-ink/55">next 30 days · {occupancyWord(today.occupancy_next_30_days)}</span>
-            </p>
-          </div>
-        </div>
-      )}
-    </Card>
-  );
-
-  const todayCard = (
-    <Card title="Today" kicker={format(new Date(), 'EEEE d MMMM')} className={owner ? '' : 'lg:col-span-4'}>
-      {!today ? (
-        <Skeleton className="h-28 w-full" />
-      ) : (
-        <dl className="grid grow grid-cols-3 content-end gap-3">
-          {[
-            { label: 'Arriving', value: today.arrivals_today.length, names: today.arrivals_today },
-            { label: 'Leaving', value: today.departures_today.length, names: today.departures_today },
-            { label: 'Staying now', value: today.in_house },
-          ].map((item) => (
-            <div key={item.label} className="rounded-2xl bg-ink/[0.03] p-3">
-              <dt className="text-xs text-ink/55">{item.label}</dt>
-              <dd className="tabular mt-1 text-3xl font-light tracking-tight">{item.value}</dd>
-              {item.names?.length > 0 && (
-                <dd className="mt-0.5 truncate text-xs text-ink/55">{item.names.map((a) => a.guest_name).join(', ')}</dd>
-              )}
-            </div>
-          ))}
-        </dl>
-      )}
-    </Card>
-  );
+  const thisYear = new Date().getFullYear();
+  const shownYear = finances?.year ?? thisYear;
+  const loading = <span className="text-ink/30">…</span>;
+  const homesTotal = byHome.reduce((n, h) => n + h.net_cents, 0) || 1;
 
   return (
     <div className="pb-16">
-      <AccountNav
-        description={
-          owner
-            ? `Here is how your homes are doing in ${finances?.year ?? new Date().getFullYear()}.`
-            : "Today's arrivals, departures and what needs answering."
-        }
-        actions={
-          owner && (
-            <div className="flex flex-wrap gap-2">
-              <Link to="/account/reservations/new" className={buttonVariants({ variant: 'outline' })}>
-                <Plus aria-hidden className="size-4" />
-                New booking
-              </Link>
-              <Link to="/account/places/new" className={buttonVariants()}>
-                <Plus aria-hidden className="size-4" />
-                Add a home
-              </Link>
-            </div>
-          )
-        }
-      />
+      <header className="mx-4 mb-8 flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-3xl font-normal tracking-[-0.035em] md:text-[2.75rem] md:leading-[1.1]">Overview</h1>
+        {owner && (
+          <div className="flex flex-wrap gap-2">
+            <Link to="/account/reservations/new" className={buttonVariants({ variant: 'outline' })}>
+              <Plus aria-hidden className="size-4" />
+              New booking
+            </Link>
+            <Link to="/account/places/new" className={cn(buttonVariants(), '!bg-gold !text-ink hover:!bg-gold/85')}>
+              <Plus aria-hidden className="size-4" />
+              Add a home
+            </Link>
+          </div>
+        )}
+      </header>
 
       {error && (
         <p role="alert" className="mx-4 mb-6 rounded-2xl border border-red-700/30 bg-red-50 p-4 text-sm text-red-900">
@@ -182,95 +134,245 @@ const OwnerOverview = ({ owner }) => {
 
       <div className="mx-4 grid gap-4 lg:grid-cols-12">
         {owner && (
+          <section className="grid gap-8 rounded-[28px] bg-paper p-5 sm:p-8 lg:col-span-12 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+            <div className="flex flex-col">
+              <h2 className="text-lg font-normal leading-tight">Received this year</h2>
+              <p className="mt-1 text-sm text-ink/50">Payments in, refunds out, in {shownYear}.</p>
+              {!finances ? (
+                <Skeleton className="mt-8 h-16 w-48" />
+              ) : (
+                <p className="tabular mt-8 text-5xl font-extralight tracking-[-0.04em] sm:text-6xl">
+                  {formatPriceCompact(main?.net_cents ?? 0, currency)}
+                </p>
+              )}
+              <dl className="mt-auto grid gap-2.5 pt-8 text-sm">
+                {[
+                  {
+                    label: 'Received',
+                    value: main?.received_cents,
+                    dot: 'bg-gold',
+                  },
+                  {
+                    label: 'Refunded',
+                    value: main?.refunded_cents,
+                    dot: 'bg-ink/25',
+                  },
+                  {
+                    label: 'Booked ahead',
+                    value: main?.booked_ahead_cents,
+                    dot: 'border border-ink/30',
+                  },
+                ].map((row) => (
+                  <div key={row.label} className="flex items-center gap-3">
+                    <span aria-hidden className={cn('size-2 shrink-0 rounded-full', row.dot)} />
+                    <dt className="grow text-ink/60">{row.label}</dt>
+                    <dd className="tabular">{finances ? money(row.value ?? 0) : loading}</dd>
+                  </div>
+                ))}
+                <div className="flex items-center gap-3 border-t border-ink/[0.08] pt-2.5">
+                  <span aria-hidden className="size-2 shrink-0" />
+                  <dt className="grow text-ink/60">Payments</dt>
+                  <dd className="tabular">{finances ? main?.payments_count ?? 0 : loading}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="flex min-w-0 flex-col">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-ink/50">By month</p>
+                {finances?.years?.length > 1 && (
+                  <Toggle
+                    label="Year"
+                    value={finances.year}
+                    onChange={setYear}
+                    options={finances.years.slice(0, 3).map((y) => ({ value: y, label: String(y) }))}
+                  />
+                )}
+              </div>
+              {!finances ? (
+                <Skeleton className="h-56 w-full" />
+              ) : (
+                <MirrorBars
+                  ariaLabel={`Money received and refunded each month of ${finances.year}`}
+                  labels={MONTHS}
+                  titles={MONTHS.map((m) => `${m} ${finances.year}`)}
+                  up={months.map((m) => m.received_cents)}
+                  down={months.map((m) => m.refunded_cents)}
+                  upLabel="Received"
+                  downLabel="Refunded"
+                  highlight={finances.year === thisYear ? new Date().getMonth() : undefined}
+                  format={(v) => formatPriceCompact(v, currency)}
+                />
+              )}
+            </div>
+          </section>
+        )}
+
+        <Card
+          title="Occupancy"
+          kicker="Nights booked"
+          action={<PillLink to="/account/calendar">Calendar</PillLink>}
+          className={owner ? 'lg:col-span-4' : 'lg:col-span-6'}
+        >
+          {!today ? (
+            <Skeleton className="h-32 w-full" />
+          ) : (
+            <>
+              <Gauge value={today.occupancy_this_month} label={`this month · ${occupancyWord(today.occupancy_this_month)}`} />
+              <p className="mt-auto flex justify-between border-t border-ink/[0.08] pt-3 text-sm">
+                <span className="text-ink/60">Next 30 days</span>
+                <span className="tabular">
+                  {today.occupancy_next_30_days}% · {occupancyWord(today.occupancy_next_30_days)}
+                </span>
+              </p>
+            </>
+          )}
+        </Card>
+
+        <Card title="Today" kicker={format(new Date(), 'EEEE d MMMM')} className={owner ? 'lg:col-span-4' : 'lg:col-span-6'}>
+          {!today ? (
+            <Skeleton className="h-32 w-full" />
+          ) : (
+            <dl className="mt-auto grid">
+              {[
+                {
+                  label: 'Arriving',
+                  value: today.arrivals_today.length,
+                  names: today.arrivals_today,
+                },
+                {
+                  label: 'Leaving',
+                  value: today.departures_today.length,
+                  names: today.departures_today,
+                },
+                { label: 'Staying now', value: today.in_house },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-3 border-b border-ink/[0.08] py-2.5 first:pt-0 last:border-0 last:pb-0"
+                >
+                  <dt className="min-w-0 grow text-sm text-ink/60">
+                    {item.label}
+                    {item.names?.length > 0 && (
+                      <span className="block truncate text-xs text-ink/45">{item.names.map((a) => a.guest_name).join(', ')}</span>
+                    )}
+                  </dt>
+                  <dd className="tabular text-2xl font-light tracking-tight">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </Card>
+
+        {owner && (
+          <div className="grid gap-4 lg:col-span-4">
+            <Card title="Booked ahead" kicker="Confirmed stays to come" action={<PillLink to="/account/reservations">Bookings</PillLink>}>
+              <Figure
+                value={finances ? money(main?.booked_ahead_cents ?? 0) : loading}
+                note={finances && `${main?.booked_ahead_count ?? 0} confirmed ${main?.booked_ahead_count === 1 ? 'stay' : 'stays'}`}
+              />
+            </Card>
+            <Card title="Refunds due" kicker="Owed to guests" action={<PillLink to="/account/reservations?view=refunds">Refunds</PillLink>}>
+              <Figure
+                value={finances ? money(main?.refunds_due_cents ?? 0) : loading}
+                note={finances && (refundsDue ? `${refundsDue} to pay back` : 'Nothing owed')}
+              />
+            </Card>
+          </div>
+        )}
+
+        <Card
+          title="Next arrivals"
+          kicker="Upcoming stays"
+          action={<PillLink to="/account/reservations">All bookings</PillLink>}
+          className={owner ? 'lg:col-span-5' : 'lg:col-span-8'}
+        >
+          {!arrivals && !error ? (
+            <div className="grid gap-2">
+              {Array.from({ length: 3 }, (_, i) => (
+                <Skeleton key={i} className="h-12 w-full" />
+              ))}
+            </div>
+          ) : arrivals?.length ? (
+            <table className="w-full table-fixed text-sm">
+              <colgroup>
+                <col />
+                <col className="w-20" />
+                <col className="w-28" />
+              </colgroup>
+              <thead>
+                <tr className="border-b border-ink/[0.08] text-left text-xs text-ink/50">
+                  <th className="pb-2 font-normal">Guest</th>
+                  <th className="pb-2 font-normal">Arrives</th>
+                  <th className="pb-2 text-right font-normal">{owner ? 'Total' : 'Guests'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {arrivals.map((b) => (
+                  <tr key={b.id} className="group border-b border-ink/[0.05] last:border-0">
+                    <td className="py-2.5 pr-3">
+                      <Link to={`/account/reservations/${b.id}`} className="flex items-center gap-3">
+                        <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-sand text-xs font-medium">
+                          {b.guest.name.slice(0, 1).toUpperCase()}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate group-hover:underline">{b.guest.name}</span>
+                          <span className="block truncate text-xs text-ink/50">
+                            {b.listing.title}, {b.nights} {b.nights === 1 ? 'night' : 'nights'}
+                          </span>
+                        </span>
+                      </Link>
+                    </td>
+                    <td className="whitespace-nowrap py-2.5 pr-3 text-ink/70">{whenLabel(b.check_in)}</td>
+                    <td className="tabular whitespace-nowrap py-2.5 text-right">
+                      {owner ? formatPrice(b.total_cents, b.currency) : `${b.guests_count} ${b.guests_count === 1 ? 'guest' : 'guests'}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className="text-sm text-ink/55">No upcoming stays. New bookings show up here as soon as guests book.</p>
+          )}
+        </Card>
+
+        {owner && (
           <Card
             title="Money by home"
-            kicker={`Received in ${finances?.year ?? ''}, after refunds`}
-            action={
-              main && (
-                <span className="grid size-[76px] shrink-0 -rotate-6 content-center place-items-center gap-1 rounded-full bg-brand text-center text-sand shadow-[0_6px_16px_rgb(var(--brand)/0.35)]">
-                  <span className="text-[10px] leading-none opacity-80">Total</span>
-                  <span className="tabular text-xs font-semibold leading-none">{formatPriceCompact(main.net_cents, currency)}</span>
-                </span>
-              )
-            }
+            kicker={`Received in ${shownYear}, after refunds`}
+            action={<PillLink to="/account/transactions">Transactions</PillLink>}
             className="lg:col-span-4"
           >
             {!finances ? (
-              <Skeleton className="h-28 w-full" />
+              <Skeleton className="h-32 w-full" />
             ) : byHome.length ? (
-              <ShareBars items={byHome.map((h) => ({ label: h.title, value: h.net_cents }))} format={money} />
+              <ul className="grid gap-4">
+                {byHome.map((h) => {
+                  const share = Math.round((h.net_cents / homesTotal) * 100);
+                  return (
+                    <li key={h.listing_id}>
+                      <p className="flex items-baseline justify-between gap-3 text-sm">
+                        <span className="truncate" title={h.title}>
+                          {h.title}
+                        </span>
+                        <span className="tabular shrink-0">{money(h.net_cents)}</span>
+                      </p>
+                      <div className="mt-1.5 flex items-center gap-3">
+                        <span aria-hidden className="h-1.5 grow overflow-hidden rounded-full bg-ink/[0.07]">
+                          <span className="block h-full rounded-full bg-gold" style={{ width: `${share}%` }} />
+                        </span>
+                        <span className="tabular w-9 text-right text-xs text-ink/50">{share}%</span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             ) : (
               <p className="text-sm text-ink/55">No payments yet this year. Each home's share shows here once guests pay.</p>
             )}
-            <PillLink to="/account/transactions" className="mt-4 self-start">
-              Transactions
-            </PillLink>
-          </Card>
-        )}
-
-        {occupancyCard}
-
-        {owner && (
-          <Card title="Received this year" kicker="Payments in, refunds out" className="lg:col-span-4">
-            {!finances ? (
-              <Skeleton className="h-28 w-full" />
-            ) : (
-              <div className="grid grow content-end gap-4">
-                <p className="tabular text-4xl font-light tracking-tight">{money(main?.net_cents ?? 0)}</p>
-                <div aria-hidden className="flex gap-1">
-                  {months.map((m) => (
-                    <span
-                      key={m.month}
-                      title={`${MONTHS[m.month - 1]}: ${money(m.net_cents)}`}
-                      className="h-3 flex-1 rounded-full"
-                      style={{ background: m.net_cents > 0 ? `rgb(var(--brand) / ${0.2 + 0.8 * (m.net_cents / bestMonth)})` : 'rgb(var(--ink) / 0.07)' }}
-                    />
-                  ))}
-                </div>
-                <p className="text-xs text-ink/55">
-                  <span className="font-medium text-emerald-600">{main?.payments_count ?? 0} payments</span> · {money(main?.booked_ahead_cents ?? 0)} booked ahead
-                </p>
-              </div>
-            )}
-          </Card>
-        )}
-
-        {owner && (
-          <Card
-            title="Money flow"
-            kicker="Received and refunded, by month"
-            action={
-              finances?.years?.length > 1 && (
-                <Toggle
-                  label="Year"
-                  value={finances.year}
-                  onChange={setYear}
-                  options={finances.years.slice(0, 3).map((y) => ({ value: y, label: String(y) }))}
-                />
-              )
-            }
-            className="lg:col-span-8"
-          >
-            <Legend
-              items={[
-                { label: 'Received', color: '#22A75E' },
-                { label: 'Refunded', color: 'rgb(var(--brand))' },
-              ]}
-            />
-            {!finances ? (
-              <Skeleton className="mt-4 h-52 w-full" />
-            ) : (
-              <LineChart
-                ariaLabel={`Money received and refunded each month of ${finances.year}`}
-                labels={MONTHS}
-                bars={months.map((m) => Math.max(0, m.net_cents))}
-                series={[
-                  { label: 'Received', color: '#22A75E', values: months.map((m) => m.received_cents) },
-                  { label: 'Refunded', color: 'rgb(var(--brand))', values: months.map((m) => m.refunded_cents) },
-                ]}
-                format={(v) => formatPriceCompact(v, currency)}
-              />
-            )}
+            <p className="mt-auto pt-5 text-xs text-ink/50">
+              {homes ? `${homes.length} ${homes.length === 1 ? 'home' : 'homes'}, ${live} listed for guests` : ''}
+            </p>
           </Card>
         )}
 
@@ -279,10 +381,12 @@ const OwnerOverview = ({ owner }) => {
           kicker="To do"
           action={
             todos.length > 0 && (
-              <span className="tabular grid size-9 place-items-center rounded-full bg-brand text-sm font-semibold text-sand">{todos.length}</span>
+              <span className="tabular grid size-8 place-items-center rounded-full bg-gold text-sm font-medium text-ink">
+                {todos.length}
+              </span>
             )
           }
-          className={owner ? 'lg:col-span-4' : 'lg:col-span-6'}
+          className={owner ? 'lg:col-span-3' : 'lg:col-span-4'}
         >
           {today && (homes || !owner) && todos.length === 0 && (
             <p className="text-sm text-ink/55">
@@ -297,11 +401,8 @@ const OwnerOverview = ({ owner }) => {
                 <li key={todo.text}>
                   <Link
                     to={todo.to}
-                    className="flex min-h-12 items-center gap-3 rounded-2xl bg-ink/[0.03] px-4 py-3 text-sm transition-colors hover:bg-ink/[0.06]"
+                    className="flex min-h-12 items-center gap-3 rounded-2xl bg-sand/60 px-3.5 py-3 text-sm transition-colors hover:bg-sand"
                   >
-                    <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
-                      <AlertCircle className="size-4" />
-                    </span>
                     <span className="grow">{todo.text}</span>
                     <ChevronRight aria-hidden className="size-4 shrink-0 text-ink/40" />
                   </Link>
@@ -310,72 +411,6 @@ const OwnerOverview = ({ owner }) => {
             </ul>
           )}
         </Card>
-
-        <Card
-          title="Next arrivals"
-          kicker="Upcoming stays"
-          action={<PillLink to="/account/reservations">All bookings</PillLink>}
-          className="lg:col-span-8"
-        >
-          {!arrivals && !error ? (
-            <div className="grid gap-2">
-              {Array.from({ length: 3 }, (_, i) => (
-                <Skeleton key={i} className="h-14 w-full" />
-              ))}
-            </div>
-          ) : arrivals?.length ? (
-            <ul className="divide-y divide-ink/[0.06]">
-              {arrivals.map((b) => (
-                <li key={b.id}>
-                  <Link
-                    to={`/account/reservations/${b.id}`}
-                    className="-mx-2 grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-4 rounded-xl px-2 py-3 transition-colors hover:bg-ink/[0.03]"
-                  >
-                    <span className="w-fit rounded-full bg-ink/[0.05] px-2.5 py-1 text-xs font-medium">{whenLabel(b.check_in)}</span>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium">{b.guest.name}</span>
-                      <span className="block truncate text-xs text-ink/55">
-                        {b.listing.title}, {b.nights} {b.nights === 1 ? 'night' : 'nights'}
-                      </span>
-                    </span>
-                    <span className="tabular text-sm">
-                      {owner ? formatPrice(b.total_cents, b.currency) : `${b.guests_count} ${b.guests_count === 1 ? 'guest' : 'guests'}`}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-sm text-ink/55">No upcoming stays. New bookings show up here as soon as guests book.</p>
-          )}
-        </Card>
-
-        {owner ? (
-          <div className="grid content-start gap-4 lg:col-span-4">
-            {todayCard}
-            <Card title="At a glance" kicker="Right now">
-              <dl className="grid grid-cols-2 gap-3">
-                {[
-                  { label: 'Booked ahead', value: money(main?.booked_ahead_cents ?? 0), note: `${main?.booked_ahead_count ?? 0} confirmed stays`, to: '/account/reservations', icon: CalendarCheck },
-                  { label: 'Refunds due', value: money(main?.refunds_due_cents ?? 0), note: refundsDue ? `${refundsDue} to pay back` : 'Nothing owed', to: '/account/reservations?view=refunds', icon: Undo2 },
-                  { label: 'Homes', value: homes?.length ?? 0, note: `${live} listed for guests`, to: '/account/places', icon: House },
-                  { label: 'Payments', value: main?.payments_count ?? 0, note: `in ${finances?.year ?? ''}`, to: '/account/transactions', icon: Wallet },
-                ].map(({ icon: Icon, ...item }) => (
-                  <Link key={item.label} to={item.to} className="group rounded-2xl bg-ink/[0.03] p-4 transition-colors hover:bg-ink/[0.06]">
-                    <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-brand/10 text-brand">
-                      <Icon className="size-4" />
-                    </span>
-                    <dt className="mt-3 text-xs text-ink/55">{item.label}</dt>
-                    <dd className="tabular mt-0.5 truncate text-xl font-light tracking-tight">{finances || homes ? item.value : '…'}</dd>
-                    <dd className="truncate text-xs text-ink/50">{item.note}</dd>
-                  </Link>
-                ))}
-              </dl>
-            </Card>
-          </div>
-        ) : (
-          todayCard
-        )}
       </div>
     </div>
   );

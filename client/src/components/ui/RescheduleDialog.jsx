@@ -57,7 +57,7 @@ const RescheduleDialog = ({ booking, path, open, onOpenChange, onDone, byOwner =
   return (
     <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
       <DialogContent className="max-w-md">
-        <DialogTitle className="text-3xl font-bold leading-tight tracking-tight">Change dates</DialogTitle>
+        <DialogTitle className="text-3xl font-light leading-tight tracking-tight">Change dates</DialogTitle>
         <DialogDescription asChild>
           <div className="grid gap-3 text-sm text-ink/75">
             <p>

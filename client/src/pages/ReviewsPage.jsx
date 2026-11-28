@@ -53,10 +53,10 @@ const ReviewRow = ({ review, onChange, onDeleted, owner }) => {
   };
 
   return (
-    <li className={cn('rounded-2xl border p-5', review.hidden ? 'border-ink/10 bg-ink/[0.03]' : 'border-ink/20 bg-paper')}>
+    <li className={cn('rounded-[28px] p-5 sm:p-6', review.hidden ? 'bg-paper/50' : 'bg-paper')}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p>
-          <span className="font-semibold">{review.author_name}</span> on{' '}
+          <span className="font-medium">{review.author_name}</span> on{' '}
           <Link to={`/account/reservations/${review.booking_id}`} className="underline underline-offset-4">
             {review.listing_title}
           </Link>
@@ -65,7 +65,7 @@ const ReviewRow = ({ review, onChange, onDeleted, owner }) => {
       </div>
       <Stars value={review.rating} className="mt-1" />
       {review.comment && <p className="mt-2 text-pretty text-sm text-ink/85">{review.comment}</p>}
-      {review.hidden && <p className="mt-2 text-sm font-semibold">Hidden from the home's page.</p>}
+      {review.hidden && <p className="mt-2 text-sm font-medium text-ink/60">Hidden from the home's page.</p>}
       <form
         className="mt-4 grid gap-2"
         onSubmit={(e) => {
@@ -80,7 +80,7 @@ const ReviewRow = ({ review, onChange, onDeleted, owner }) => {
             onChange={(e) => setReply(e.target.value)}
             rows={2}
             maxLength={2000}
-            className="rounded-xl border border-ink/25 bg-sand/40 px-3 py-2 focus:border-ink focus:outline-none"
+            className="rounded-2xl border border-transparent bg-sand/60 px-3 py-2 focus:border-ink/30 focus:outline-none"
           />
         </label>
         <div className="flex flex-wrap gap-2">
