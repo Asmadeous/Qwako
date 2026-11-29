@@ -74,7 +74,7 @@ const Readers = ({ onChanged }) => {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="name@example.com"
-          className={`${input} h-11 grow`}
+          className={`${input} !my-0 h-11 min-w-0 !w-auto flex-1 basis-56`}
         />
         <Button type="submit" disabled={adding}>
           {adding ? 'Sending...' : 'Invite to subscribe'}

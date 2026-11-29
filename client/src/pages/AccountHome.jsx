@@ -71,8 +71,10 @@ const OwnerOverview = ({ owner }) => {
   const currency = main?.currency ?? 'KES';
   const money = (cents) => formatPrice(cents, currency);
   const refundsDue = finances?.currencies?.reduce((n, c) => n + c.refunds_due_count, 0) ?? 0;
-  const noPhotos = homes?.filter((h) => h.photos.length === 0) ?? [];
-  const noCategory = homes?.filter((h) => !h.category) ?? [];
+  // Coming-soon homes only fill the Homes page, so they need no photos list or category.
+  const realHomes = homes?.filter((h) => h.status !== 'coming_soon') ?? [];
+  const noPhotos = realHomes.filter((h) => h.photos.length === 0);
+  const noCategory = realHomes.filter((h) => !h.category);
   const live = homes?.filter((h) => h.status === 'published').length ?? 0;
   const months = main?.months ?? MONTHS.map((_, i) => ({ month: i + 1, received_cents: 0, refunded_cents: 0, net_cents: 0 }));
   const byHome = (main?.homes ?? []).filter((h) => h.net_cents > 0).slice(0, 4);

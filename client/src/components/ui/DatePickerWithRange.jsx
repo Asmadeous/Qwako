@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { addDays, format, isSameDay, parseISO, startOfToday } from 'date-fns';
 import { CalendarDays } from 'lucide-react';
 
@@ -7,6 +7,9 @@ import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 const day = (date) => format(date, 'EEE d MMM yyyy');
+const shortDay = (date) => format(date, 'd MMM');
+// The open calendar's height, with the gap above it and room for its footer.
+const CALENDAR_HEIGHT = 400;
 
 // Booked or blocked stays come as [{ from, to }] with `to` the check-out day,
 // so that day is still free to arrive on.
@@ -16,8 +19,20 @@ const toNights = (unavailable = []) =>
 // Controlled range picker: the booking form owns the dates. Taken nights are
 // greyed out; once check-in is picked, check-out can be any day up to the next
 // taken night, including the day another guest arrives.
-export default function DatePickerWithRange({ id, value, onChange, className, invalid, unavailable, placeholder }) {
+// `compact` shows short dates ("20 Dec – 23 Dec"), for a filter bar.
+export default function DatePickerWithRange({ id, value, onChange, className, invalid, unavailable, placeholder, compact = false }) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef(null);
+
+  // On a short screen, scroll first so the calendar fits below its box rather
+  // than flipping up behind the site's top bar.
+  const openChange = (next) => {
+    if (next && triggerRef.current) {
+      const shortBy = triggerRef.current.getBoundingClientRect().bottom + CALENDAR_HEIGHT - window.innerHeight;
+      if (shortBy > 0) window.scrollBy({ top: shortBy, behavior: 'instant' });
+    }
+    setOpen(next);
+  };
   const taken = useMemo(() => toNights(unavailable), [unavailable]);
 
   const disabled = useMemo(() => {
@@ -40,13 +55,14 @@ export default function DatePickerWithRange({ id, value, onChange, className, in
   };
 
   let label = placeholder || 'Choose your dates';
-  if (value?.from && value?.to) label = `${day(value.from)} to ${day(value.to)}`;
-  else if (value?.from) label = `${day(value.from)}, now pick check-out`;
+  if (value?.from && value?.to) label = compact ? `${shortDay(value.from)} – ${shortDay(value.to)}` : `${day(value.from)} to ${day(value.to)}`;
+  else if (value?.from) label = compact ? `${shortDay(value.from)} – check-out?` : `${day(value.from)}, now pick check-out`;
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={openChange}>
       <PopoverTrigger asChild>
         <button
+          ref={triggerRef}
           id={id}
           type="button"
           aria-invalid={invalid ? 'true' : undefined}
@@ -59,7 +75,13 @@ export default function DatePickerWithRange({ id, value, onChange, className, in
           <span className="tabular">{label}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto rounded-2xl border-ink/15 bg-paper p-0" align="start">
+      {/* Opens below; only flips up when it fits under the site's top bar. */}
+      <PopoverContent
+        className="w-auto rounded-2xl border-ink/15 bg-paper p-0"
+        align="start"
+        side="bottom"
+        collisionPadding={{ top: 88, bottom: 12, left: 12, right: 12 }}
+      >
         <Calendar
           initialFocus
           mode="range"

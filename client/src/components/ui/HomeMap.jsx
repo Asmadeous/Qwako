@@ -126,7 +126,7 @@ export const LocationPicker = ({ value, onChange, error }) => {
               search();
             }
           }}
-          className="min-w-0 flex-1"
+          className="!my-0 h-11 min-w-0 flex-1"
         />
         <Button type="button" variant="outline" onClick={search} disabled={searching}>
           <Search aria-hidden className="size-4" />

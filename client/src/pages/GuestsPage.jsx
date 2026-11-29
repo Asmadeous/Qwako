@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { ChevronLeft, Pencil, Search, UserPlus, UserX } from 'lucide-react';
+import { ChevronLeft, Pencil, UserPlus, UserX } from 'lucide-react';
 
 import AccountNav from '@/components/ui/AccountNav';
 import BookingDates from '@/components/ui/BookingDates';
@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { EmptyState, ErrorNote, ListSkeleton } from '@/components/ui/PageStates';
+import { SearchField } from '@/components/ui/filter-controls';
 import { api, errorMessageFrom, fullErrorFrom } from '@/utils/axios';
 import { bookingStatusLabel } from '@/utils/bookingStatus';
 import { formatPrice } from '@/utils/currency';
@@ -286,21 +287,8 @@ const GuestsPage = () => {
           setQuery(q.trim());
         }}
       >
-        <label htmlFor="guest-search" className="sr-only">
-          Search guests
-        </label>
-        <input
-          id="guest-search"
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Name, email or phone"
-          className="h-11 grow rounded-full border border-transparent bg-paper px-4 text-sm focus:border-ink/30 focus:outline-none"
-        />
-        <Button type="submit">
-          <Search aria-hidden className="size-4" />
-          Search
-        </Button>
+        <SearchField id="guest-search" label="Search guests" value={q} onChange={setQ} placeholder="Name, email or phone" className="grow" />
+        <Button type="submit">Search</Button>
       </form>
       {error && <ErrorNote>{error}</ErrorNote>}
       {!rows && !error && <ListSkeleton />}

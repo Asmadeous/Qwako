@@ -35,7 +35,8 @@ unless Rails.env.production?
     phone: staff.phone || "+254 700 000 001", email_verified_at: staff.email_verified_at || Time.current)
 end
 
-# The owner's real homes, priced in shillings. Addresses end with the country.
+# The owner's real homes, priced in shillings, and placeholder "coming soon" homes
+# (shown with a photo and town only, never bookable). Addresses end with the country.
 # Photos live in client/public/listings and are served by the site itself.
 { "kitchen" => "Fully fitted kitchen", "washing_machine" => "Washing machine",
   "dishwasher" => "Dishwasher", "balcony" => "Balcony",

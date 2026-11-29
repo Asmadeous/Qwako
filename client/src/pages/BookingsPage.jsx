@@ -87,7 +87,7 @@ const BookingsPage = () => {
             <p className="mt-3 max-w-md text-sm text-ink/55">
               Pick a home and your dates. Your bookings will show up here.
             </p>
-            <Link to="/homes" className={cn(buttonVariants(), 'mt-6 !bg-gold !text-ink hover:!bg-gold/85')}>
+            <Link to="/homes" className={cn(buttonVariants({ variant: 'accent' }), 'mt-6')}>
               Browse homes
             </Link>
           </div>

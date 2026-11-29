@@ -15,6 +15,7 @@ Rails.application.routes.draw do
       resources :contact_messages, only: :create
       resources :listings, only: %i[index show] do
         get :reviews, on: :member
+        get :coming_soon, on: :collection
       end
       resources :posts, only: %i[index show]
       resources :reviews, only: :index

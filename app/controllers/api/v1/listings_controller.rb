@@ -38,6 +38,17 @@ module Api
         }
       end
 
+      # Homes on their way: a photo, the place and a line about them. No price
+      # and no page of their own, so there is nothing to book.
+      def coming_soon
+        listings = Listing.coming_soon.kept.includes(:photos).order(:created_at)
+        render json: {
+          listings: listings.map do |listing|
+            listing.slice(:id, :title, :address, :property_type, :description).merge(photo: listing.current_photos.first&.url)
+          end
+        }
+      end
+
       # More of a home's reviews, newest first: ?page=2 onwards.
       def reviews
         resume_session

@@ -291,13 +291,9 @@ const CalendarPage = () => {
             action={
               <div className="flex items-center gap-1.5">
                 {!thisMonth && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchParams({})}
-                    className="min-h-10 rounded-full bg-ink/[0.05] px-4 text-sm font-medium transition-colors hover:bg-ink/10"
-                  >
+                  <Button variant="secondary" size="sm" onClick={() => setSearchParams({})}>
                     Today
-                  </button>
+                  </Button>
                 )}
                 <button
                   type="button"

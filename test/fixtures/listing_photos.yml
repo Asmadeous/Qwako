@@ -17,3 +17,8 @@ hidden_one:
   listing: hidden
   url: https://images.example.com/barn.jpg
   position: 0
+
+soon_one:
+  listing: soon
+  url: https://images.example.com/lakeside.jpg
+  position: 0

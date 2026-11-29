@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
-import { Download, Search, X } from 'lucide-react';
+import { Download, X } from 'lucide-react';
 
 import { ErrorNote } from '@/components/ui/PageStates';
 import AccountNav from '@/components/ui/AccountNav';
 import Pagination from '@/components/ui/Pagination';
 import { Button } from '@/components/ui/button';
+import { FilterDate, FilterSelect, SearchField } from '@/components/ui/filter-controls';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom } from '@/utils/axios';
 import { formatPrice } from '@/utils/currency';
@@ -243,9 +244,6 @@ const STATES = [
 
 const FILTER_KEYS = ['q', 'home', 'state', 'channel', 'from', 'to'];
 
-const control =
-  'h-10 rounded-full border border-transparent bg-ink/[0.05] px-4 text-sm text-ink focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/10';
-
 const StateBadge = ({ row }) => {
   const refund = row.refund_cents
     ? formatPrice(row.refund_cents, row.currency)
@@ -443,109 +441,68 @@ const TransactionsList = ({ endpoint, owner }) => {
         role="search"
         aria-label="Filter transactions"
         onSubmit={(e) => e.preventDefault()}
-        className="mt-4 flex flex-wrap items-end gap-2"
+        className="mt-4 flex flex-wrap items-center gap-2"
       >
-        <div className="relative min-w-[14rem] grow basis-64">
-          <Search
-            aria-hidden
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink/45"
-          />
-          <input
-            type="search"
-            aria-label="Search transactions"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              owner
-                ? 'Search guest, email, home or reference'
-                : 'Search home or reference'
-            }
-            className={cn(control, '!my-0 !min-h-0 !w-full !rounded-full !border-transparent !bg-ink/[0.05] !py-0 !pl-10 focus:!border-ink/40')}
-          />
-        </div>
+        <SearchField
+          label="Search transactions"
+          value={query}
+          onChange={setQuery}
+          placeholder={owner ? 'Search guest, email, home or reference' : 'Search home or reference'}
+          className="min-w-[14rem] grow basis-64"
+        />
         {owner && (
-          <select
-            aria-label="Home"
+          <FilterSelect
+            label="Home"
             value={filters.home}
-            onChange={(e) => update({ home: e.target.value })}
-            className={control}
-          >
-            <option value="">All homes</option>
-            {homes.map((home) => (
-              <option key={home.id} value={home.id}>
-                {home.title}
-              </option>
-            ))}
-          </select>
+            onChange={(home) => update({ home })}
+            options={[{ value: '', label: 'All homes' }, ...homes.filter((home) => home.status !== 'coming_soon').map((home) => ({ value: home.id, label: home.title }))]}
+          />
         )}
-        <select
-          aria-label="Status"
+        <FilterSelect
+          label="Status"
           value={filters.state}
-          onChange={(e) => update({ state: e.target.value })}
-          className={control}
-        >
-          <option value="">Any status</option>
-          {STATES.map((state) => (
-            <option key={state.value} value={state.value}>
-              {state.label}
-            </option>
-          ))}
-        </select>
+          onChange={(state) => update({ state })}
+          options={[{ value: '', label: 'Any status' }, ...STATES]}
+        />
         {(channels.length > 1 || filters.channel) && (
-          <select
-            aria-label="Paid with"
+          <FilterSelect
+            label="Paid with"
             value={filters.channel}
-            onChange={(e) => update({ channel: e.target.value })}
-            className={control}
-          >
-            <option value="">Any payment method</option>
-            {[...new Set([...channels, filters.channel].filter(Boolean))].map(
-              (channel) => (
-                <option key={channel} value={channel}>
-                  {paidWith(channel)}
-                </option>
-              ),
-            )}
-          </select>
+            onChange={(channel) => update({ channel })}
+            options={[
+              { value: '', label: 'Any payment method' },
+              ...[...new Set([...channels, filters.channel].filter(Boolean))].map((channel) => ({
+                value: channel,
+                label: paidWith(channel),
+              })),
+            ]}
+          />
         )}
-        <div className="grid gap-1">
-          <label htmlFor="tx-from" className="px-2 text-xs text-ink/55">
-            Paid from
-          </label>
-          <input
-            id="tx-from"
-            type="date"
-            value={filters.from}
-            max={filters.to || undefined}
-            onChange={(e) => update({ from: e.target.value })}
-            className={control}
-          />
-        </div>
-        <div className="grid gap-1">
-          <label htmlFor="tx-to" className="px-2 text-xs text-ink/55">
-            Paid to
-          </label>
-          <input
-            id="tx-to"
-            type="date"
-            value={filters.to}
-            min={filters.from || undefined}
-            onChange={(e) => update({ to: e.target.value })}
-            className={control}
-          />
-        </div>
+        <FilterDate
+          id="tx-from"
+          label="From"
+          value={filters.from}
+          max={filters.to || undefined}
+          onChange={(from) => update({ from })}
+        />
+        <FilterDate
+          id="tx-to"
+          label="To"
+          value={filters.to}
+          min={filters.from || undefined}
+          onChange={(to) => update({ to })}
+        />
         {filtered && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
             onClick={() => {
               setQuery('');
               update(Object.fromEntries(FILTER_KEYS.map((key) => [key, ''])));
             }}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink/70 hover:bg-ink/[0.05] hover:text-ink"
           >
-            <X aria-hidden className="size-4" />
+            <X aria-hidden />
             Clear filters
-          </button>
+          </Button>
         )}
       </form>
 
@@ -720,28 +677,22 @@ const OwnerTransactions = () => {
           data && (
             <div className="flex items-center gap-2 text-sm text-ink/60">
               <span aria-hidden>Summary for</span>
-              <select
-                id="finance-year"
-                aria-label="Year"
-                value={data.year}
-                onChange={(e) =>
+              <FilterSelect
+                label="Summary for"
+                value={String(data.year)}
+                onChange={(year) =>
                   setSearchParams(
                     (prev) => {
                       const next = new URLSearchParams(prev);
-                      next.set('year', e.target.value);
+                      next.set('year', year);
                       return next;
                     },
                     { replace: true },
                   )
                 }
-                className={cn(control, 'font-medium')}
-              >
-                {data.years.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </select>
+                options={data.years.map((y) => ({ value: String(y), label: String(y) }))}
+                className="min-w-[7rem] font-medium"
+              />
             </div>
           )
         }

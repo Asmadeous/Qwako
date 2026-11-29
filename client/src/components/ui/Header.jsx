@@ -34,7 +34,7 @@ export const Header = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-30 border-b transition-colors duration-200 ${
+      className={`right-scroll-bar-position fixed inset-x-0 top-0 z-30 border-b transition-colors duration-200 ${
         overPhoto
           ? 'border-transparent bg-transparent text-white'
           : `bg-sand/95 text-ink backdrop-blur ${scrolled ? 'border-ink/20' : 'border-transparent'}`

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_000001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -213,7 +213,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_000001) do
     t.check_constraint "max_guests > 0", name: "listings_max_guests_positive"
     t.check_constraint "min_nights >= 1 AND max_nights >= min_nights", name: "listings_nights_range"
     t.check_constraint "nightly_price_cents > 0", name: "listings_price_positive"
-    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying, 'unlisted'::character varying]::text[])", name: "listings_status_valid"
+    t.check_constraint "status::text = ANY (ARRAY['draft'::character varying, 'published'::character varying, 'unlisted'::character varying, 'coming_soon'::character varying]::text[])", name: "listings_status_valid"
   end
 
   create_table "messages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

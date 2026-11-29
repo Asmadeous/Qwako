@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronLeft, ChevronRight, LayoutGrid, X } from 'lucide-react';
 
+import { Button } from '@/components/ui/button';
+
 import { listingPhotoProps } from '@/utils/images';
 
 const Photo = ({ src, alt, className = '', onOpen, sizes, eager }) => (
@@ -106,13 +108,10 @@ const PlaceGallery = ({ place }) => {
         </div>
 
         {photos.length > 1 && (
-          <button
-            type="button"
-            onClick={() => show(0)}
-            className="absolute bottom-3 right-3 hidden h-10 items-center gap-2 rounded-full border border-ink/15 bg-paper px-4 text-sm text-ink shadow-sm transition-colors hover:bg-sand md:flex">
-            <LayoutGrid aria-hidden strokeWidth={1.5} className="size-4" />
+          <Button variant="secondary" size="sm" onClick={() => show(0)} className="absolute bottom-3 right-3 hidden md:inline-flex">
+            <LayoutGrid aria-hidden strokeWidth={1.5} />
             <span className="tabular">Show all {photos.length} photos</span>
-          </button>
+          </Button>
         )}
       </div>
 

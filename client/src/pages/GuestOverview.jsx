@@ -74,7 +74,7 @@ const GuestOverview = () => {
             <div className="p-3 sm:p-4">
               <p className="text-2xl font-light tracking-tight">No bookings coming up.</p>
               <p className="mt-2 text-sm text-ink/55">Pick a home and your dates; your next booking shows here.</p>
-              <Link to="/homes" className={cn(buttonVariants(), 'mt-5 !bg-gold !text-ink hover:!bg-gold/85')}>
+              <Link to="/homes" className={cn(buttonVariants({ variant: 'accent' }), 'mt-5')}>
                 Browse homes
               </Link>
             </div>

@@ -17,7 +17,7 @@ import ManageList from '@/components/ui/ManageList';
 import PhotosUploader from '@/components/ui/PhotosUploader';
 import VideosUploader from '@/components/ui/VideosUploader';
 import Spinner from '@/components/ui/Spinner';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import { LocationPicker } from '@/components/ui/HomeMap';
 import { POLICIES, PROPERTY_TYPES } from '@/utils/format';
@@ -548,6 +548,7 @@ const PlacesFormPage = () => {
                 <option value="unlisted">
                   Unlisted, hidden from the homes page
                 </option>
+                <option value="coming_soon">Coming soon, shown on the homes page but not bookable</option>
                 <option value="draft">Draft, not bookable</option>
               </select>,
             )}
@@ -555,13 +556,10 @@ const PlacesFormPage = () => {
         )}
 
         <div className="sticky bottom-3 z-20 flex items-center gap-3 rounded-full bg-paper p-2 shadow-[0_8px_24px_rgb(0_0_0/0.08)] sm:w-fit">
-          <Button type="submit" size="lg" disabled={saving} aria-busy={saving} className="!bg-gold !text-ink hover:!bg-gold/85">
+          <Button type="submit" variant="accent" size="lg" disabled={saving} aria-busy={saving}>
             {saving ? 'Saving...' : 'Save home'}
           </Button>
-          <Link
-            to="/account/places"
-            className="inline-flex h-12 items-center rounded-full px-5 text-sm text-ink/75 transition-colors hover:text-ink"
-          >
+          <Link to="/account/places" className={buttonVariants({ variant: 'ghost', size: 'lg' })}>
             Cancel
           </Link>
         </div>

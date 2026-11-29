@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { SlidersHorizontal, X } from 'lucide-react';
 
-import { Select } from '@/components/ui/select';
+import { Button } from '@/components/ui/button';
+import DatePickerWithRange from '@/components/ui/DatePickerWithRange';
+import { FilterButton, FilterChip, FilterSelect, SearchField, filterShell } from '@/components/ui/filter-controls';
+import { cn } from '@/lib/utils';
 
 import {
   DEFAULT_FILTERS,
@@ -15,11 +18,6 @@ import {
   moreFilterCount,
 } from '@/utils/listingFilters';
 
-const control =
-  'h-11 w-full min-w-0 rounded-full md:w-auto border border-ink/25 bg-paper px-4 text-sm text-ink transition-colors hover:border-ink/50 focus:border-ink focus:outline-none';
-
-// The dropdowns sit on the page background, so they get a visible border.
-const dropdown = 'rounded-full border-ink/25 px-4 md:w-auto md:min-w-[10rem]';
 const choices = (items) => items.map((c) => ({ value: c, label: c }));
 const GUESTS = [
   { value: '0', label: 'Any guests' },
@@ -29,14 +27,10 @@ const GUESTS = [
   })),
 ];
 
-const chip = (active) =>
-  `h-10 shrink-0 whitespace-nowrap rounded-full border px-4 text-sm transition-colors active:scale-[0.98] ${
-    active
-      ? 'border-ink bg-ink text-sand'
-      : 'border-ink/25 bg-transparent text-ink hover:border-ink/60'
-  }`;
-
-const Filters = ({ places, filters, setFilters, resultCount }) => {
+// The Homes page's search: one row of pills on a laptop; on a phone, the search
+// box and then a row of pills that scrolls sideways. `dates` and `onDates`
+// are the stay dates; `datesNote` says which homes are free for them.
+const Filters = ({ places, filters, setFilters, resultCount, dates, onDates, datesNote }) => {
   const [showMore, setShowMore] = useState(false);
   const set = (patch) => setFilters((f) => ({ ...f, ...patch }));
   const counties = countiesIn(places, filters.region);
@@ -57,121 +51,123 @@ const Filters = ({ places, filters, setFilters, resultCount }) => {
 
   return (
     <section aria-label="Search and filter homes" className="space-y-4">
-      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto]">
-        <label className="relative block">
-          <span className="sr-only">Search by name or place</span>
-          <Search
-            aria-hidden
-            className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/50"
-          />
-          <input
-            type="search"
-            value={filters.query}
-            onChange={(e) => set({ query: e.target.value })}
-            placeholder="Search by name, town or county"
-            className="!my-0 h-11 !rounded-full !pl-10"
-          />
-        </label>
+      <div className="flex flex-col gap-2 xl:flex-row xl:items-center">
+        <SearchField
+          label="Search by name or place"
+          value={filters.query}
+          onChange={(query) => set({ query })}
+          placeholder="Search by name, town or county"
+          className="xl:min-w-0 xl:flex-1"
+        />
 
-        <div className="grid grid-cols-2 gap-2 md:contents">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] xl:mx-0 xl:overflow-visible xl:px-0">
+          <div className="flex shrink-0 items-center">
+            <DatePickerWithRange
+              id="search-dates"
+              value={dates}
+              onChange={onDates}
+              placeholder="Any dates"
+              compact
+              className={cn(filterShell, 'min-h-0 w-[11.5rem] shrink-0 whitespace-nowrap border-0 px-4 py-0 hover:border-0')}
+            />
+            {/* Always takes its space, so picking a date never moves the calendar. */}
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Clear dates"
+              aria-hidden={!dates.from}
+              tabIndex={dates.from ? undefined : -1}
+              className={cn(!dates.from && 'invisible')}
+              onClick={() => onDates({ from: undefined, to: undefined })}
+            >
+              <X aria-hidden />
+            </Button>
+          </div>
+
           {manyCountries ? (
-            <Select
-              aria-label="Country"
-              className={dropdown}
+            <FilterSelect
+              label="Country"
               value={filters.region}
-              onValueChange={(v) => set({ region: v, county: 'all', budget: 'any' })}
+              onChange={(v) => set({ region: v, county: 'all', budget: 'any' })}
               options={[{ value: 'all', label: 'Everywhere' }, ...choices(countries)]}
             />
           ) : (
-            <Select
-              aria-label="County"
-              className={dropdown}
+            <FilterSelect
+              label="County"
               value={filters.county}
-              onValueChange={(v) => set({ county: v })}
-              options={[
-                { value: 'all', label: `All of ${countries[0] ?? 'Kenya'}` },
-                ...choices(counties),
-              ]}
+              onChange={(v) => set({ county: v })}
+              options={[{ value: 'all', label: `All of ${countries[0] ?? 'Kenya'}` }, ...choices(counties)]}
             />
           )}
 
-          <Select
-            aria-label="Guests"
-            className={dropdown}
+          <FilterSelect
+            label="Guests"
             value={String(filters.guests)}
-            onValueChange={(v) => set({ guests: Number(v) })}
+            onChange={(v) => set({ guests: Number(v) })}
             options={GUESTS}
+            className="min-w-[8.5rem]"
           />
 
-          <Select
-            aria-label="Sort by"
-            className={dropdown}
+          <FilterSelect
+            label="Sort by"
             value={filters.sort}
-            onValueChange={(v) => set({ sort: v })}
+            onChange={(v) => set({ sort: v })}
             options={SORTS.map((o) => ({ value: o.id, label: o.label }))}
           />
 
-          <button
-            type="button"
-            className={`${control} flex shrink-0 items-center gap-2 ${showMore ? 'border-ink' : ''}`}
+          <FilterButton
+            active={showMore}
+            count={moreCount}
             aria-expanded={showMore}
             aria-controls="more-filters"
             onClick={() => setShowMore((open) => !open)}
           >
             <SlidersHorizontal aria-hidden className="size-4" />
             More filters
-            {moreCount > 0 && (
-              <span className="tabular grid size-5 place-items-center rounded-full bg-ink text-[11px] text-sand">
-                {moreCount}
-              </span>
-            )}
-          </button>
+          </FilterButton>
         </div>
       </div>
 
+      {datesNote && (
+        <p aria-live="polite" className="px-1 text-sm text-ink/70">
+          {datesNote}
+        </p>
+      )}
+
       {showMore && (
-        <div
-          id="more-filters"
-          className="grid gap-5 rounded-2xl border border-ink/15 bg-paper p-5 md:grid-cols-[auto_auto_1fr]"
-        >
+        <div id="more-filters" className="grid gap-5 rounded-[28px] bg-paper p-5 shadow-[0_1px_2px_rgb(0_0_0/0.05)] sm:p-6 md:grid-cols-[auto_auto_1fr]">
           {manyCountries && counties.length > 1 && (
-            <div className="grid content-start gap-1.5 text-sm font-medium">
-              <label htmlFor="filter-county">County</label>
-              <Select
-                id="filter-county"
-                className="min-w-[12rem] border-ink/25 font-normal"
+            <div className="grid content-start gap-1.5">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">County</span>
+              <FilterSelect
+                label="County"
                 value={filters.county}
-                onValueChange={(v) => set({ county: v })}
+                onChange={(v) => set({ county: v })}
                 options={[{ value: 'all', label: 'Any county' }, ...choices(counties)]}
+                className="min-w-[12rem] bg-sand/50"
               />
             </div>
           )}
           {budgets && (
-            <div className="grid content-start gap-1.5 text-sm font-medium">
-              <label htmlFor="filter-budget">Price per night</label>
-              <Select
-                id="filter-budget"
-                className="min-w-[12rem] border-ink/25 font-normal"
+            <div className="grid content-start gap-1.5">
+              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">Price per night</span>
+              <FilterSelect
+                label="Price per night"
                 value={filters.budget}
-                onValueChange={(v) => set({ budget: v })}
+                onChange={(v) => set({ budget: v })}
                 options={budgets.map((b) => ({ value: b.id, label: b.label }))}
+                className="min-w-[12rem] bg-sand/50"
               />
             </div>
           )}
           {amenities.length > 0 && (
             <fieldset className="grid gap-1.5">
-              <legend className="mb-1.5 text-sm font-medium">Must have</legend>
+              <legend className="mb-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink/60">Must have</legend>
               <div className="flex flex-wrap gap-2">
                 {amenities.map((a) => (
-                  <button
-                    key={a.key}
-                    type="button"
-                    className={chip(filters.amenities.includes(a.key))}
-                    onClick={() => toggleAmenity(a.key)}
-                    aria-pressed={filters.amenities.includes(a.key)}
-                  >
+                  <FilterChip key={a.key} selected={filters.amenities.includes(a.key)} onClick={() => toggleAmenity(a.key)}>
                     {a.name}
-                  </button>
+                  </FilterChip>
                 ))}
               </div>
             </fieldset>
@@ -180,47 +176,37 @@ const Filters = ({ places, filters, setFilters, resultCount }) => {
       )}
 
       {categories.length > 0 && (
-        <div
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
-          role="group"
-          aria-label="Category"
-        >
-          <button
-            type="button"
-            className={chip(filters.category === 'all')}
-            aria-pressed={filters.category === 'all'}
-            onClick={() => set({ category: 'all' })}
-          >
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label="Home type">
+          <FilterChip selected={filters.category === 'all'} onClick={() => set({ category: 'all' })}>
             All homes
-          </button>
+          </FilterChip>
           {categories.map((c) => (
-            <button
+            <FilterChip
               key={c.slug}
-              type="button"
-              className={chip(filters.category === c.slug)}
-              aria-pressed={filters.category === c.slug}
-              onClick={() =>
-                set({ category: filters.category === c.slug ? 'all' : c.slug })
-              }
+              selected={filters.category === c.slug}
+              onClick={() => set({ category: filters.category === c.slug ? 'all' : c.slug })}
             >
               {c.name}
-            </button>
+            </FilterChip>
           ))}
         </div>
       )}
 
-      <div className="flex items-center justify-between border-t border-ink/15 pt-4 text-sm">
+      <div className="flex min-h-9 items-center justify-between border-t border-ink/10 pt-4 text-sm">
         <p aria-live="polite" className="tabular text-ink/70">
           {resultCount} {resultCount === 1 ? 'home' : 'homes'}
         </p>
-        {activeFilterCount(filters) > 0 && (
-          <button
-            type="button"
-            className="underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
-            onClick={() => setFilters(DEFAULT_FILTERS)}
+        {(activeFilterCount(filters) > 0 || dates.from) && (
+          <Button
+            variant="link"
+            size="sm"
+            onClick={() => {
+              setFilters(DEFAULT_FILTERS);
+              onDates({ from: undefined, to: undefined });
+            }}
           >
             Clear all
-          </button>
+          </Button>
         )}
       </div>
     </section>

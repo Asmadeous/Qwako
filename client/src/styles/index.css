@@ -134,11 +134,6 @@
       color: rgb(var(--text-gray-50));
     }
 
-    /* Gold buttons ("Browse homes", "Save") use !text-ink, so they need !important. */
-    .dash.dark [class~='!bg-gold'] {
-      color: rgb(var(--text-gray-50)) !important;
-    }
-
     .dash.dark :is(.bg-red-50, .bg-red-100) {
       background-color: rgb(127 29 29 / 0.35);
     }

@@ -31,3 +31,14 @@ hidden:
   max_guests: 2
   nightly_price_cents: 10000
   status: draft
+
+soon:
+  title: Lakeside Home
+  slug: lakeside-home
+  description: Opening soon.
+  address: Naivasha, Nakuru County, Kenya
+  country: Kenya
+  currency: KES
+  max_guests: 2
+  nightly_price_cents: 50000
+  status: coming_soon

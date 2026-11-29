@@ -40,4 +40,19 @@ class Api::V1::ListingsTest < ActionDispatch::IntegrationTest
     get api_v1_listing_path(listings(:hidden)), as: :json
     assert_response :ok
   end
+
+  test "coming-soon homes are listed apart, with a photo and no price, and have no page" do
+    get coming_soon_api_v1_listings_path, as: :json
+    assert_response :ok
+    soon = response.parsed_body["listings"]
+    assert_equal [ "Lakeside Home" ], soon.map { |listing| listing["title"] }
+    assert_equal "https://images.example.com/lakeside.jpg", soon.first["photo"]
+    assert_not soon.first.key?("nightly_price_cents")
+
+    get api_v1_listings_path, as: :json
+    assert_not_includes response.parsed_body["listings"].map { |listing| listing["title"] }, "Lakeside Home"
+
+    get api_v1_listing_path(listings(:soon)), as: :json
+    assert_error :not_found, "not_found"
+  end
 end

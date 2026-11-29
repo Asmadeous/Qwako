@@ -5,7 +5,8 @@ import { cn } from '@/lib/utils';
 import { api, errorMessageFrom } from '@/utils/axios';
 
 // Footer sign-up. A confirmation email is sent before anything else.
-// `dark` is for the dark footer: light text and a sand button.
+// One pill with the button inside its right end. `dark` is for the dark
+// footer: light text under the field.
 const NewsletterSignup = ({ dark = false }) => {
   const [email, setEmail] = useState('');
   const [state, setState] = useState({ status: 'idle', message: '' });
@@ -27,7 +28,7 @@ const NewsletterSignup = ({ dark = false }) => {
       <label htmlFor="newsletter-email" className="text-sm font-medium">
         News and offers by email
       </label>
-      <div className="flex gap-2">
+      <div className="relative">
         <input
           id="newsletter-email"
           type="email"
@@ -36,13 +37,17 @@ const NewsletterSignup = ({ dark = false }) => {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
           autoComplete="email"
-          className="h-11 min-w-0 flex-1 rounded-xl border border-ink/25 bg-paper px-3 text-sm focus:border-ink focus:outline-none"
+          className={cn(
+            '!my-0 !h-12 !min-h-0 w-full !rounded-full !border-0 !bg-paper !py-0 !pl-5 !pr-32 text-sm text-ink placeholder:text-ink/45 focus:!ring-2',
+            dark ? 'focus:!ring-gold/70' : 'focus:!ring-ink/45',
+          )}
         />
         <Button
           type="submit"
+          size="sm"
           disabled={state.status === 'sending'}
           aria-busy={state.status === 'sending'}
-          className={cn(dark && 'bg-sand text-ink hover:bg-sand/90 focus-visible:ring-sand focus-visible:ring-offset-ink')}
+          className="absolute right-1.5 top-1.5"
         >
           {state.status === 'sending' ? 'Signing up...' : 'Sign up'}
         </Button>

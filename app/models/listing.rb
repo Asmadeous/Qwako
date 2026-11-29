@@ -26,7 +26,9 @@ class Listing < ApplicationRecord
   has_many :saved_listings, dependent: :delete_all
   belongs_to :category, optional: true
 
-  enum :status, { draft: "draft", published: "published", unlisted: "unlisted" }, default: "published", validate: true
+  # coming_soon: shown on the Homes page with a photo and town, never bookable.
+  enum :status, { draft: "draft", published: "published", unlisted: "unlisted", coming_soon: "coming_soon" },
+    default: "published", validate: true
   enum :booking_type, { instant: "instant", request: "request" }, default: "instant", validate: true, prefix: :books
   enum :cancellation_policy, CANCELLATION_POLICIES.keys.index_by(&:itself), default: "flexible", validate: true,
     suffix: :policy

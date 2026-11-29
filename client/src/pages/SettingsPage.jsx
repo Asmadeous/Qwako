@@ -5,7 +5,8 @@ import { Download, MailCheck } from 'lucide-react';
 
 import AccountNav from '@/components/ui/AccountNav';
 import EditProfileDialog from '@/components/ui/EditProfileDialog';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom, fieldErrorsFrom } from '@/utils/axios';
@@ -187,9 +188,9 @@ const SettingsPage = () => {
             <a
               href={`${api.defaults.baseURL}/profile/export`}
               download
-              className="inline-flex h-11 items-center gap-2 justify-self-start rounded-full bg-ink/[0.05] px-6 text-sm font-medium hover:bg-ink/10"
+              className={cn(buttonVariants({ variant: 'secondary' }), 'justify-self-start')}
             >
-              <Download aria-hidden className="size-4" />
+              <Download aria-hidden />
               Download my data
             </a>
             <div className="grid gap-2 text-sm">

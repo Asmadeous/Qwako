@@ -70,5 +70,81 @@
     "bedrooms": 4,
     "beds": 1,
     "bathrooms": 4
+  },
+  {
+    "title": "Lakeside home, Naivasha",
+    "status": "coming_soon",
+    "address": "Naivasha, Nakuru County, Kenya",
+    "description": "A new TG-Homes stay near Lake Naivasha, opening for bookings soon.",
+    "house_rules": "",
+    "max_guests": 2,
+    "nightly_price_cents": 100000,
+    "cleaning_charge_cents": 0,
+    "amenity_keys": [],
+    "photo_urls": [
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&q=80&auto=format&fit=crop"
+    ],
+    "property_type": "house",
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1
+  },
+  {
+    "title": "Mountain-view cottage, Nanyuki",
+    "status": "coming_soon",
+    "address": "Nanyuki, Laikipia County, Kenya",
+    "description": "A new TG-Homes stay in Nanyuki, opening for bookings soon.",
+    "house_rules": "",
+    "max_guests": 2,
+    "nightly_price_cents": 100000,
+    "cleaning_charge_cents": 0,
+    "amenity_keys": [],
+    "photo_urls": [
+      "https://images.unsplash.com/photo-1595877244574-e90ce41ce089?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=80&auto=format&fit=crop"
+    ],
+    "property_type": "cottage",
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1
+  },
+  {
+    "title": "Beach house, Diani",
+    "status": "coming_soon",
+    "address": "Diani Beach, Kwale County, Kenya",
+    "description": "A new TG-Homes stay in Diani, opening for bookings soon.",
+    "house_rules": "",
+    "max_guests": 2,
+    "nightly_price_cents": 100000,
+    "cleaning_charge_cents": 0,
+    "amenity_keys": [],
+    "photo_urls": [
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=80&auto=format&fit=crop"
+    ],
+    "property_type": "house",
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1
+  },
+  {
+    "title": "Creekside home, Kilifi",
+    "status": "coming_soon",
+    "address": "Kilifi, Kilifi County, Kenya",
+    "description": "A new TG-Homes stay in Kilifi, opening for bookings soon.",
+    "house_rules": "",
+    "max_guests": 2,
+    "nightly_price_cents": 100000,
+    "cleaning_charge_cents": 0,
+    "amenity_keys": [],
+    "photo_urls": [
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=1200&q=80&auto=format&fit=crop"
+    ],
+    "property_type": "house",
+    "bedrooms": 1,
+    "beds": 1,
+    "bathrooms": 1
   }
 ]

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Settings2 } from 'lucide-react';
 
+import { Button } from '@/components/ui/button';
+
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import CategoryManager from '@/components/ui/CategoryManager';
 
@@ -22,14 +24,10 @@ const ManageList = ({ kind, onChanged }) => {
         }
       }}
     >
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 items-center gap-2 justify-self-start rounded-full text-sm font-medium underline underline-offset-4 hover:text-ink/70"
-      >
-        <Settings2 aria-hidden className="size-4" />
+      <Button variant="link" className="min-h-11 justify-self-start underline" onClick={() => setOpen(true)}>
+        <Settings2 aria-hidden />
         {label}
-      </button>
+      </Button>
       <DialogContent className="max-h-[85dvh] max-w-lg overflow-y-auto">
         <DialogTitle className="sr-only">{label}</DialogTitle>
         <DialogDescription className="sr-only">Add, rename or delete {kind}.</DialogDescription>

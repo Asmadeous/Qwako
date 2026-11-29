@@ -80,6 +80,14 @@ class Api::V1::BookingsTest < ActionDispatch::IntegrationTest
     assert response.parsed_body.dig("error", "details", "listing").present?
   end
 
+  test "coming-soon homes cannot be booked" do
+    sign_in_as users(:ada)
+    assert_no_difference -> { Booking.count } do
+      book(listing: listings(:soon))
+    end
+    assert response.parsed_body.dig("error", "details", "listing").present?
+  end
+
   test "guests see only their own bookings" do
     sign_in_as users(:grace)
     get api_v1_bookings_path, as: :json

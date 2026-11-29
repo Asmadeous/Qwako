@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
-import { ArrowRight, Plus, Search, Undo2 } from 'lucide-react';
+import { ArrowRight, Plus, Undo2 } from 'lucide-react';
 
-import { ErrorNote } from '@/components/ui/PageStates';
+import { ErrorNote, ViewTabs } from '@/components/ui/PageStates';
+import { SearchField } from '@/components/ui/filter-controls';
 import AccountNav from '@/components/ui/AccountNav';
 import { useAuth } from '../../hooks';
 import { api, errorMessageFrom } from '@/utils/axios';
@@ -153,37 +154,14 @@ const OwnerBookingsPage = () => {
       />
       <div className="mx-4 pb-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-ink/[0.05] p-1 [scrollbar-width:none]" role="group" aria-label="Show bookings">
-            {views.map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                aria-pressed={view === v.id}
-                onClick={() => updateParams({ view: v.id === 'upcoming' ? '' : v.id })}
-                className={`inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${
-                  view === v.id ? 'bg-paper text-ink shadow-[0_1px_2px_rgb(0_0_0/0.06)]' : 'text-ink/60 hover:text-ink'
-                }`}
-              >
-                {v.label}
-                {v.id === 'refunds' && refundsDue > 0 && (
-                  <span className="tabular grid min-w-5 place-items-center rounded-full bg-gold px-1.5 text-[11px] text-ink">
-                    {refundsDue}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-          <label className="relative block md:w-80">
-            <span className="sr-only">Search by guest or home</span>
-            <Search aria-hidden className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-ink/50" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by guest or home"
-              className="!my-0 h-11 !rounded-full !border-transparent !bg-paper !pl-10 focus:!border-ink/30"
-            />
-          </label>
+          <ViewTabs
+            label="Show bookings"
+            tabs={views.map((v) => ({ id: v.id, label: v.label, count: v.id === 'refunds' ? refundsDue : 0 }))}
+            current={view}
+            onChange={(id) => updateParams({ view: id === 'upcoming' ? '' : id })}
+            className="mx-0 mb-0 max-w-full"
+          />
+          <SearchField label="Search by guest or home" value={query} onChange={setQuery} placeholder="Search by guest or home" className="md:w-80" />
         </div>
 
         {owner && refundsDue > 0 && view !== 'refunds' && (
@@ -195,14 +173,10 @@ const OwnerBookingsPage = () => {
               <span className="tabular font-semibold">{refundsDue}</span>{' '}
               {refundsDue === 1 ? 'booking has a refund due' : 'bookings have a refund due'}
             </p>
-            <button
-              type="button"
-              onClick={() => updateParams({ view: 'refunds' })}
-              className="group inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-sm font-medium text-sand transition-colors hover:bg-ink/90"
-            >
+            <Button size="sm" className="group" onClick={() => updateParams({ view: 'refunds' })}>
               See refunds
-              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </button>
+              <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+            </Button>
           </div>
         )}
 

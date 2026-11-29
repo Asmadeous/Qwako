@@ -75,7 +75,7 @@ const InfoCard = ({ place, onChange }) => {
           </div>
           {!listed && (
             <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-medium text-ink">
-              {place.status === 'draft' ? 'Draft' : 'Hidden from guests'}
+              {{ draft: 'Draft', coming_soon: 'Coming soon' }[place.status] ?? 'Hidden from guests'}
             </span>
           )}
         </div>

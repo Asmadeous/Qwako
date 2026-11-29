@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 
-import { buttonVariants } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 export const Skeleton = ({ className }) => (
@@ -26,14 +26,10 @@ export const ErrorNote = ({ children, onRetry, className }) => (
     </span>
     <div className="min-w-0 grow basis-48 text-[15px] text-ink">{children}</div>
     {onRetry && (
-      <button
-        type="button"
-        onClick={onRetry}
-        className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-ink/15 bg-sand/60 px-4 text-sm font-medium text-ink transition-colors hover:bg-sand"
-      >
-        <RotateCcw aria-hidden className="size-4" />
+      <Button variant="secondary" size="sm" onClick={onRetry}>
+        <RotateCcw aria-hidden />
         Try again
-      </button>
+      </Button>
     )}
   </div>
 );
@@ -44,7 +40,7 @@ export const EmptyState = ({ title, children, action, to }) => (
     <h2 className="text-balance text-2xl font-light tracking-tight">{title}</h2>
     {children && <p className="mt-2 max-w-md text-pretty text-sm text-ink/55">{children}</p>}
     {action && to && (
-      <Link to={to} className={cn(buttonVariants(), 'mt-6 !bg-gold !text-ink hover:!bg-gold/85')}>
+      <Link to={to} className={cn(buttonVariants({ variant: 'accent' }), 'mt-6')}>
         {action}
       </Link>
     )}
@@ -52,8 +48,12 @@ export const EmptyState = ({ title, children, action, to }) => (
 );
 
 // Tabs that are links (?view=), so the browser back button and shared links work.
-export const ViewTabs = ({ tabs, current, onChange, label }) => (
-  <div role="tablist" aria-label={label} className="mx-4 mb-6 flex w-fit max-w-[calc(100%-2rem)] gap-1 overflow-x-auto rounded-full bg-ink/[0.05] p-1 [scrollbar-width:none]">
+export const ViewTabs = ({ tabs, current, onChange, label, className }) => (
+  <div
+    role="tablist"
+    aria-label={label}
+    className={cn('mx-4 mb-6 flex w-fit max-w-[calc(100%-2rem)] gap-1 overflow-x-auto rounded-full bg-ink/[0.05] p-1 [scrollbar-width:none]', className)}
+  >
     {tabs.map((tab) => (
       <button
         key={tab.id}

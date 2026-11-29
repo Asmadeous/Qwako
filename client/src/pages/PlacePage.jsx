@@ -294,7 +294,7 @@ const PlacePage = () => {
 
       {/* Phones: keep the price and a way to book in reach. */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-ink/15 bg-sand px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-200 md:hidden ${
+        className={`right-scroll-bar-position fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-ink/15 bg-sand px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-[transform,opacity] duration-200 md:hidden ${
           bookingInView ? 'pointer-events-none translate-y-full opacity-0' : ''
         }`}
         aria-hidden={bookingInView || undefined}

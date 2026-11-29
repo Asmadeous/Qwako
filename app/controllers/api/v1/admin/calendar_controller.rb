@@ -11,7 +11,8 @@ module Api
           first = month_start
           last = first.end_of_month
           to = last + 1
-          listings = Listing.kept.order(:title)
+          # Coming-soon homes are only shown on the Homes page; they never take bookings.
+          listings = Listing.kept.where.not(status: :coming_soon).order(:title)
           bookings = Booking.active.where("check_in < ? AND check_out > ?", to, first).includes(:guest).group_by(&:listing_id)
           blocks = AvailabilityBlock.where("starts_on < ? AND ends_on > ?", to, first).group_by(&:listing_id)
 

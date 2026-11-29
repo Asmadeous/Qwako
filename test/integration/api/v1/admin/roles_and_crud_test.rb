@@ -20,6 +20,15 @@ class Api::V1::Admin::RolesAndCrudTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the calendar leaves out coming-soon homes" do
+    sign_in_as users(:staff)
+    get api_v1_admin_calendar_path, as: :json
+    assert_response :ok
+    ids = response.parsed_body["homes"].map { |home| home["id"] }
+    assert_includes ids, listings(:cottage).id
+    assert_not_includes ids, listings(:soon).id
+  end
+
   test "staff see a booking without its payments and can't cancel, refund or delete" do
     booking = paid_booking(listing: listings(:loft), guest: users(:ada), check_in: Date.current + 5, check_out: Date.current + 7)
     sign_in_as users(:staff)
