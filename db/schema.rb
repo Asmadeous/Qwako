@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -125,7 +125,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_000001) do
   end
 
   create_table "conversations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "guest_id", null: false
+    t.uuid "guest_id"
     t.uuid "listing_id"
     t.uuid "booking_id"
     t.string "subject", null: false
@@ -134,9 +134,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_000001) do
     t.datetime "owner_read_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "visitor_name"
+    t.string "visitor_email"
+    t.string "visitor_token_digest"
     t.index ["booking_id"], name: "index_conversations_on_booking_id", unique: true
     t.index ["guest_id"], name: "index_conversations_on_guest_id"
     t.index ["listing_id"], name: "index_conversations_on_listing_id"
+    t.index ["visitor_token_digest"], name: "index_conversations_on_visitor_token_digest", unique: true
+    t.check_constraint "guest_id IS NOT NULL OR visitor_email IS NOT NULL AND visitor_token_digest IS NOT NULL", name: "conversations_guest_or_visitor"
   end
 
   create_table "listing_amenities", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -218,7 +223,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_000001) do
 
   create_table "messages", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "conversation_id", null: false
-    t.uuid "sender_id", null: false
+    t.uuid "sender_id"
     t.text "body", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false

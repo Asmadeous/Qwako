@@ -13,6 +13,9 @@ Rails.application.routes.draw do
       resource :email_verification, only: %i[create update]
       resource :password_reset, only: %i[create update]
       resources :contact_messages, only: :create
+      resource :chat, only: %i[show create], controller: "chat" do
+        post :read
+      end
       resources :listings, only: %i[index show] do
         get :reviews, on: :member
         get :coming_soon, on: :collection

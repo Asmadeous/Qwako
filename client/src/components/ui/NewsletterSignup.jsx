@@ -6,7 +6,7 @@ import { api, errorMessageFrom } from '@/utils/axios';
 
 // Footer sign-up. A confirmation email is sent before anything else.
 // One pill with the button inside its right end. `dark` is for the dark
-// footer: light text under the field.
+// footer: a see-through field, a gold button and light text.
 const NewsletterSignup = ({ dark = false }) => {
   const [email, setEmail] = useState('');
   const [state, setState] = useState({ status: 'idle', message: '' });
@@ -38,13 +38,16 @@ const NewsletterSignup = ({ dark = false }) => {
           placeholder="you@example.com"
           autoComplete="email"
           className={cn(
-            '!my-0 !h-12 !min-h-0 w-full !rounded-full !border-0 !bg-paper !py-0 !pl-5 !pr-32 text-sm text-ink placeholder:text-ink/45 focus:!ring-2',
-            dark ? 'focus:!ring-gold/70' : 'focus:!ring-ink/45',
+            '!my-0 !h-12 !min-h-0 w-full !rounded-full !border-0 !py-0 !pl-5 !pr-32 text-sm focus:!ring-2',
+            dark
+              ? '!bg-sand/[0.08] !text-sand ring-1 ring-inset ring-sand/20 placeholder:!text-sand/45 focus:!ring-gold/70'
+              : '!bg-paper text-ink placeholder:text-ink/45 focus:!ring-ink/45',
           )}
         />
         <Button
           type="submit"
           size="sm"
+          variant={dark ? 'accent' : 'default'}
           disabled={state.status === 'sending'}
           aria-busy={state.status === 'sending'}
           className="absolute right-1.5 top-1.5"

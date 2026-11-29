@@ -6,18 +6,18 @@ class ConversationChannelTest < ActionCable::Channel::TestCase
   end
 
   test "the guest and the owner's team can follow a conversation" do
-    stub_connection current_user: users(:ada)
+    stub_connection current_user: users(:ada), visitor_conversation: nil
     subscribe id: @conversation.id
     assert subscription.confirmed?
     assert_has_stream_for @conversation
 
-    stub_connection current_user: users(:owner)
+    stub_connection current_user: users(:owner), visitor_conversation: nil
     subscribe id: @conversation.id
     assert subscription.confirmed?
   end
 
   test "another guest cannot follow it" do
-    stub_connection current_user: users(:grace)
+    stub_connection current_user: users(:grace), visitor_conversation: nil
     subscribe id: @conversation.id
     assert subscription.rejected?
   end
@@ -28,5 +28,19 @@ class ConversationChannelTest < ActionCable::Channel::TestCase
         @conversation.post!(users(:ada), "Is parking free?")
       end
     end
+  end
+
+  test "a visitor follows only their own chat" do
+    visitor = Conversation.new(visitor_name: "Wanjiru", visitor_email: "wanjiru@example.com", subject: "Question for TG-Homes",
+      last_message_at: Time.current)
+    visitor.assign_visitor_token
+    visitor.save!
+
+    stub_connection current_user: nil, visitor_conversation: visitor
+    subscribe id: visitor.id
+    assert subscription.confirmed?
+
+    subscribe id: @conversation.id
+    assert subscription.rejected?
   end
 end

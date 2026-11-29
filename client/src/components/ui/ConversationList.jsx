@@ -17,7 +17,7 @@ const ConversationList = ({ conversations, linkBase, owner = false }) => (
           </span>
           <span className="min-w-0">
             <span className={cn('block truncate', c.unread ? 'font-medium' : 'text-ink/70')}>
-              {owner ? `${c.guest.name}: ${c.subject}` : c.subject}
+              {owner ? `${c.guest.name}${c.visitor ? ' (website visitor)' : ''}: ${c.subject}` : c.subject}
             </span>
             <span className="block truncate text-sm text-ink/65">{c.preview}</span>
           </span>

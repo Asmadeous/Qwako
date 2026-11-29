@@ -148,7 +148,10 @@ Deploy:
 - Client: Vercel project `tg-bnb` (https://tg-bnb-lake.vercel.app), deployed
   with `vercel deploy --prod` from `client/` (not yet connected to Git). `client/vercel.json` rewrites `/api/v1`
   and `/rails` to the Render API, so the browser stays same-origin and sign-in
-  cookies work. If the Render URL changes, update `vercel.json`.
+  cookies work. Websockets (live chat and notifications) can't pass through
+  Vercel, so the browser connects straight to `wss://<render>/cable`, set in
+  `client/src/utils/cable.js`. If the Render URL changes, update `vercel.json`
+  and that file.
 - Free-plan limits: the API sleeps after 15 idle minutes (first request then
   takes about a minute), and photos uploaded by the owner are stored on the
   service's temporary disk, so they disappear on each deploy or restart. Use

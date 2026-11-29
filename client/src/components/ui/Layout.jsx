@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { DashboardHeader } from './DashboardLayout';
 import SiteFooter from '@/pages/home/SiteFooter';
+import ChatBubble from './ChatBubble';
 import { setNoIndex } from '@/utils/seo';
 import { useDashboardTheme } from '@/utils/theme';
 
@@ -60,7 +61,8 @@ const Layout = () => {
         <Outlet />
       </main>
       {/* The marketing footer belongs to browsing pages, not the dashboard or sign-in. */}
-      {!APP_PAGES.test(pathname) && <SiteFooter />}
+      {!appPage && <SiteFooter />}
+      {!appPage && <ChatBubble />}
     </div>
   );
 };

@@ -33,7 +33,7 @@ module Api
           conversation = Conversation.find(params[:id])
           conversation.mark_read_by!(Current.user)
           render json: {
-            conversation: conversation_json(conversation, Current.user).merge(guest_phone: conversation.guest.phone),
+            conversation: conversation_json(conversation, Current.user).merge(guest_phone: conversation.guest&.phone),
             messages: conversation.messages.includes(:sender, files_attachments: :blob).map { |m| message_json(m) }
           }
         end
@@ -42,7 +42,7 @@ module Api
         def destroy
           conversation = Conversation.find(params[:id])
           conversation.destroy!
-          audit("delete_conversation", conversation, "Deleted the conversation \"#{conversation.subject}\" with #{conversation.guest.name}")
+          audit("delete_conversation", conversation, "Deleted the conversation \"#{conversation.subject}\" with #{conversation.guest_name}")
           head :no_content
         end
 

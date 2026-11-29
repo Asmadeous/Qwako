@@ -14,6 +14,7 @@ import Location from './Location';
 import Questions from './Questions';
 import StepInside from './StepInside';
 import SiteFooter from './SiteFooter';
+import ChatBubble from '@/components/ui/ChatBubble';
 import './home.css';
 
 const HomePage = () => {
@@ -36,6 +37,7 @@ const HomePage = () => {
       <Marquee />
       <StepInside />
       <SiteFooter />
+      <ChatBubble />
     </main>
   );
 };

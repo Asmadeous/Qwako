@@ -52,7 +52,11 @@ class ApplicationController < ActionController::API
         email_verified: user.email_verified?,
         marketing_consent: user.marketing_consent_at.present?,
         google_linked: user.google_uid.present?
-      )
+      ).tap do |json|
+        # For the live-updates websocket on the live site (see Session); only
+        # for the signed-in person's own details.
+        json[:cable_token] = Current.session.cable_token if Current.session&.user_id == user.id
+      end
     end
 
     # Records what an owner-side account changed, for the admin log.

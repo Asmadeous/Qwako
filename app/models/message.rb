@@ -5,7 +5,8 @@ class Message < ApplicationRecord
   PREVIEW_TYPES = %w[image/jpeg image/png image/webp image/gif].freeze
 
   belongs_to :conversation
-  belongs_to :sender, class_name: "User"
+  # No sender: written by the visitor of a visitor chat.
+  belongs_to :sender, class_name: "User", optional: true
   # Any kind of file (documents, photos, ID scans, PDFs); only the guest and
   # the owner's team can download them.
   has_many_attached :files
@@ -19,9 +20,11 @@ class Message < ApplicationRecord
 
   # What the website shows for a message, over the API and the websocket.
   def payload
-    slice(:id, :body, :created_at).merge(sender_name: sender.name, from_owner: sender.team?, sender_id:,
+    slice(:id, :body, :created_at).merge(sender_name: sender&.name || conversation.visitor_name, from_owner: from_owner?, sender_id:,
       files: files.map { |file| file_json(file) })
   end
+
+  def from_owner? = sender&.team? || false
 
   # The body, or what was sent when there's no text.
   def summary

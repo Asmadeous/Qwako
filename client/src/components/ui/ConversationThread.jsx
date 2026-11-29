@@ -8,7 +8,7 @@ import { api, errorMessageFrom } from '@/utils/axios';
 import { formatDateTime } from '@/utils/format';
 import { cn } from '@/lib/utils';
 import useFetch from '@/utils/useFetch';
-import { getConsumer } from '@/utils/cable';
+import { subscribe } from '@/utils/cable';
 
 // One conversation and a reply box. `base` is "/conversations" for guests or
 // "/admin/conversations" for the owner's team; `owner` flips whose side is "you".
@@ -71,20 +71,14 @@ const ConversationThread = ({ id, base, owner = false, backTo, backLabel, action
 
   // New messages appear as they are sent, from either side.
   useEffect(() => {
-    const subscription = getConsumer().subscriptions.create(
-      { channel: 'ConversationChannel', id },
-      {
-        received: ({ message }) => {
-          if (!message) return;
-          setData((current) =>
-            current && !current.messages.some((m) => m.id === message.id)
-              ? { ...current, messages: [...current.messages, message] }
-              : current,
-          );
-        },
-      },
-    );
-    return () => subscription.unsubscribe();
+    return subscribe({ channel: 'ConversationChannel', id }, ({ message }) => {
+      if (!message) return;
+      setData((current) =>
+        current && !current.messages.some((m) => m.id === message.id)
+          ? { ...current, messages: [...current.messages, message] }
+          : current,
+      );
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -133,6 +127,12 @@ const ConversationThread = ({ id, base, owner = false, backTo, backLabel, action
           <p className="mt-1 text-sm text-ink/70">
             {conversation.guest.name}, {conversation.guest.email}
             {conversation.guest_phone && `, ${conversation.guest_phone}`}
+          </p>
+        )}
+        {owner && conversation.visitor && (
+          <p className="mt-2 text-sm text-ink/70">
+            Website visitor without an account. Your replies show in their chat window and go to their email too. They
+            can't open files you send.
           </p>
         )}
         {conversation.booking_id && (

@@ -74,7 +74,8 @@ module JsonRenderers
     def conversation_json(conversation, viewer)
       last = conversation.messages.last
       conversation.slice(:id, :subject, :last_message_at, :booking_id, :listing_id).merge(
-        guest: conversation.guest.slice(:id, :name, :email),
+        guest: { id: conversation.guest_id, name: conversation.guest_name, email: conversation.guest_email },
+        visitor: conversation.visitor?,
         listing_title: conversation.listing&.title,
         unread: conversation.unread_for?(viewer),
         preview: last&.summary.to_s.truncate(120)
